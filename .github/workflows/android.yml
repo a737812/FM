@@ -45,7 +45,7 @@ jobs:
     - name: Verify permanent FM signing key
       run: |
         set -e
-        expected="1aab672fefc5326c54217adee25966168b5a446d8496fbbbcdfb40be9e24f8bbc"
+        expected="1aab672fefc5326c54217adee25966168b5a446d8496fbbcdfb40be9e24f8bbc"
         test -f keystore/fm.jks || { echo "::error::keystore/fm.jks is missing"; exit 1; }
         got=$(keytool -list -v -keystore keystore/fm.jks -storepass fmfilemanager 2>/dev/null | sed -n 's/^[[:space:]]*SHA256: //p' | head -1 | tr -d ':' | tr 'A-Z' 'a-z')
         echo "FM keystore SHA-256: $got"
@@ -71,7 +71,7 @@ jobs:
     - name: Verify APK signing certificate is the permanent FM key
       run: |
         set -e
-        expected="1aab672fefc5326c54217adee25966168b5a446d8496fbbbcdfb40be9e24f8bbc"
+        expected="1aab672fefc5326c54217adee25966168b5a446d8496fbbcdfb40be9e24f8bbc"
         bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
         for apk in app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/debug/app-debug.apk; do
           got=$("$bt/apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -1)
