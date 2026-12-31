@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <string name="om_web_link_format">%1$s: %2$s</string>
+    <string name="om_web_link_wifi">WLAN</string>
+    <string name="om_web_link_ethernet">有线网络</string>
+    <string name="om_web_link_hotspot">热点</string>
+    <string name="om_web_link_usb">USB 数据线</string>
+    <string name="om_web_link_bluetooth">蓝牙</string>
+    <string name="om_web_link_other">其他网络</string>
+    <string name="om_web_hotspot_title">应用热点</string>
+    <string name="om_web_hotspot_summary">附近没有 WLAN？可创建一个不带互联网的网络供其他设备加入。</string>
+    <string name="om_web_hotspot_explanation">Android 会创建一个不带互联网的 WLAN 网络，名称和密码由系统生成。部分手机在此期间会断开 WLAN。停止浏览器访问时热点会关闭。</string>
+    <string name="om_web_hotspot_permission_nearby">为此，Android 会请求“附近的设备”权限。</string>
+    <string name="om_web_hotspot_permission_location">为此，此版本的 Android 会请求位置权限。OpenManager 不会读取或保存您的位置。</string>
+    <string name="om_web_hotspot_denied">没有该权限，Android 不允许应用创建热点。您仍可在手机设置中开启热点。</string>
+    <string name="om_web_hotspot_location_off">此版本的 Android 仅在开启位置信息时才能创建热点。请开启后重试。</string>
+    <string name="om_web_hotspot_open_settings">打开设置</string>
+    <string name="om_web_hotspot_create">创建热点</string>
+    <string name="om_web_hotspot_stop">关闭热点</string>
+    <string name="om_web_hotspot_on">请让其他设备加入此网络（可用相机扫码），然后打开上方的热点地址。</string>
+    <string name="om_web_hotspot_failed">Android 无法创建热点。请关闭手机设置中的热点，或开启 WLAN，然后重试。</string>
+    <string name="om_web_hotspot_network_format">网络：%1$s\n密码：%2$s</string>
+    <string name="om_web_hotspot_qr">加入网络的二维码</string>
+    <string name="om_web_chat_title">与浏览器聊天</string>
+    <string name="om_web_chat_unread">新消息：%1$d</string>
+    <string name="om_web_chat_hint">消息</string>
+    <string name="om_web_chat_send">发送</string>
+    <string name="om_web_chat_attach">发送文件</string>
+    <string name="om_web_chat_empty">向浏览器发送文字或文件，网页中有同样的聊天。点按消息即可复制。\n\n来自浏览器的文件保存在 %1$s。消息不会保存：停止浏览器访问后即消失。</string>
+    <string name="om_web_chat_stopped">浏览器访问已停止。请启动后再聊天。</string>
+    <string name="om_web_chat_file_gone">文件已不存在</string>
+</resources>

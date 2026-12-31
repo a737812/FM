@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SOCKS5 proxy of the remote connections, and logging in to SSH servers. -->
+<resources>
+    <string name="om_remote_proxy_title">SOCKS5 代理</string>
+    <string name="om_remote_proxy_summary">SSH、Telnet、SFTP、FTP、WebDAV 和 SMB 连接都会经过此代理，服务器名称也由代理解析。</string>
+    <string name="om_remote_proxy_enable">使用代理</string>
+    <string name="om_remote_proxy_username">用户名（可选）</string>
+    <string name="om_remote_proxy_password">密码（可选）</string>
+    <string name="om_remote_proxy_password_helper">使用 Android Keystore 加密保存。SOCKS5 会以未加密的方式将其发送给代理。</string>
+    <string name="om_remote_proxy_save">保存</string>
+    <string name="om_remote_proxy_test">测试</string>
+    <string name="om_remote_proxy_testing">正在连接代理…</string>
+    <string name="om_remote_proxy_test_ok">代理接受连接（%1$d 毫秒）</string>
+    <string name="om_remote_proxy_saved_on">新连接将经过 %1$s</string>
+    <string name="om_remote_proxy_saved_off">新连接将不使用代理</string>
+    <string name="om_remote_proxy_error_credentials">填写密码时必须填写用户名，且两者均不能超过 255 字节</string>
+    <string name="om_remote_proxy_error_proxy_unreachable">无法连接到 SOCKS5 代理</string>
+    <string name="om_remote_proxy_error_timeout">SOCKS5 代理未及时响应</string>
+    <string name="om_remote_proxy_error_protocol">该地址上响应的不是 SOCKS5 代理</string>
+    <string name="om_remote_proxy_error_auth_required">SOCKS5 代理需要用户名和密码</string>
+    <string name="om_remote_proxy_error_auth_rejected">SOCKS5 代理拒绝了用户名或密码</string>
+    <string name="om_remote_proxy_error_not_allowed">SOCKS5 代理不允许连接到此服务器</string>
+    <string name="om_remote_proxy_error_unreachable">SOCKS5 代理无法访问服务器</string>
+    <string name="om_remote_proxy_error_refused">服务器拒绝了来自 SOCKS5 代理的连接</string>
+    <string name="om_remote_proxy_error_failed">SOCKS5 代理无法建立连接</string>
+    <string name="om_remote_error_auth_closed">%1$s 身份验证失败：服务器关闭了连接（%2$s）</string>
+</resources>

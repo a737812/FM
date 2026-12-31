@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <!--
+      ~ A format of "Create archive": the whole cell is the button. CreateArchiveTypeRadioGroup takes
+      ~ the circle away, as @null here would fall back to the one of the theme.
+      -->
+    <style name="Widget.OpenManager.CreateArchiveType" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/create_archive_type_background</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:padding">3dp</item>
+        <item name="android:textColor">@color/create_archive_type_text</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+</resources>

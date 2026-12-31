@@ -1,0 +1,4 @@
+• Editor keeps last search across files with a clean Light/Dark/AMOLED bar
+• Faster pipelined SFTP with live MB/s; VPS Home returns to phone storage
+• Smooth Vault thumbnails on scroll; PE (.exe/.dll) sections in Archive viewer
+• Light status bar fix, uninstall-to-downgrade APK, delete size & item count, dual-panel Back focus

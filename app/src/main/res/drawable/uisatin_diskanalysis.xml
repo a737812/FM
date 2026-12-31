@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/icons/satin/vectors.js from art.js, with drawings of Phosphor (MIT): edit those, not this file. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path android:pathData="M8,31C8,16.5,16.5,8,31,8L65,8C79.5,8,88,16.5,88,31L88,65C88,79.5,79.5,88,65,88L31,88C16.5,88,8,79.5,8,65Z"
+        android:fillColor="#404756" />
+    <path android:pathData="M8.9,31C8.9,17,17,8.9,31,8.9L65,8.9C79,8.9,87.1,17,87.1,31L87.1,65C87.1,79,79,87.1,65,87.1L31,87.1C17,87.1,8.9,79,8.9,65Z"
+        android:strokeColor="#3F97A2B9"
+        android:strokeWidth="1.8" />
+    <path android:pathData="M46.27,32.4A19.5,19.5,0,1,0,65.77,51.9L46.27,51.9Z"
+        android:fillColor="#0C0F15"
+        android:fillAlpha="0.21" />
+    <path android:pathData="M46.27,31.3A19.5,19.5,0,1,0,65.77,50.8L46.27,50.8Z"
+        android:fillColor="#0C0F15"
+        android:fillAlpha="0.36" />
+    <path android:pathData="M52.77,28.07A17.77,17.77,0,0,1,70.53,45.83L52.77,45.83Z"
+        android:fillColor="#0C0F15"
+        android:fillAlpha="0.21" />
+    <path android:pathData="M52.77,26.97A17.77,17.77,0,0,1,70.53,44.73L52.77,44.73Z"
+        android:fillColor="#0C0F15"
+        android:fillAlpha="0.36" />
+    <path android:pathData="M46.27,29.8A19.5,19.5,0,1,0,65.77,49.3L46.27,49.3Z"
+        android:fillColor="#B293E1" />
+    <path android:pathData="M52.77,25.47A17.77,17.77,0,0,1,70.53,43.23L52.77,43.23Z"
+        android:fillColor="#E4B971" />
+</vector>

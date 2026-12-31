@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_video_vertical_swipe_title">上下滑动</string>
+    <string name="om_video_vertical_swipe_brightness_volume">亮度和音量</string>
+    <string name="om_video_vertical_swipe_switch_videos">切换视频</string>
+    <string name="om_video_vertical_swipe_off">关闭</string>
+    <string name="om_video_swipe_single">此文件夹中没有其他视频</string>
+    <string name="om_video_hold_speed_title">长按倍速</string>
+    <string name="om_video_subtitles_title">字幕</string>
+    <string name="om_video_subtitles_off">关闭</string>
+    <string name="om_video_subtitles_pick">加载字幕文件…</string>
+    <string name="om_video_subtitles_loaded_format">字幕：%1$s</string>
+    <string name="om_video_subtitles_unsupported">不支持的字幕格式（.srt、.ass、.ssa、.vtt）</string>
+</resources>

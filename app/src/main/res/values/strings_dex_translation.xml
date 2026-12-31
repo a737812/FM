@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<resources>
+    <string name="om_dex_trans_mode">DEX Translation Mode</string>
+    <string name="om_dex_trans_mode_desc">Translate the texts written in the code, with auto-translate</string>
+    <string name="om_dex_trans_scope_text">Translatable (%1$d)</string>
+    <string name="om_dex_trans_scope_all">All (%1$d)</string>
+    <string name="om_dex_trans_warning">⚠ Code can use a string as a key or compare it, and changing it can affect how the app works. Check where it is used.</string>
+    <string name="om_dex_trans_technical_warning">⚠ This looks like a key or a technical value, not a text the user reads. Changing it can break the app.</string>
+    <string name="om_dex_trans_used_format">Used %1$d× · %2$s → %3$s()</string>
+    <string name="om_dex_trans_no_strings">The code of this DEX does not use any strings.</string>
+    <string name="om_dex_trans_unsafe_title">Format marks changed</string>
+    <string name="om_dex_trans_unsafe_message">Translations whose format marks differ from the original: %1$d. The app can crash when it shows them.</string>
+    <string name="om_dex_trans_unsafe_skip">Save the others</string>
+    <string name="om_dex_trans_unsafe_save">Save all</string>
+    <string name="om_dex_trans_no_reply">The translation service does not answer. Check the connection.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <string name="om_export_all_levels">包含文件夹内的所有层级</string>
+    <string name="om_export_progress">已列出 %1$d 项…</string>
+    <string name="om_export_tree_saved">已将 %1$d 项保存到 %2$s</string>
+    <string name="om_export_unreadable_mark">无法读取</string>
+    <string name="om_export_too_long_for_clipboard">列表太长，无法放入剪贴板。请保存到文件。</string>
+    <plurals name="om_export_unreadable">
+        <item quantity="other">有 %1$d 个文件夹无法读取</item>
+    </plurals>
+</resources>

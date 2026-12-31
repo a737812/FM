@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <string name="om_archive_type_om" translatable="false">.om</string>
+    <string name="om_archive_type_tar" translatable="false">.tar</string>
+    <string name="om_archive_type_tar_gz" translatable="false">.tar.gz</string>
+    <string name="om_archive_type_tar_zst" translatable="false">.tar.zst</string>
+    <string name="om_archive_type_tar_bz2" translatable="false">.tar.bz2</string>
+    <string name="om_archive_type_tar_lz4" translatable="false">.tar.lz4</string>
+    <string name="om_archive_type_gz" translatable="false">.gz</string>
+    <string name="om_archive_type_xz" translatable="false">.xz</string>
+    <string name="om_archive_type_zst" translatable="false">.zst</string>
+    <string name="om_archive_type_bz2" translatable="false">.bz2</string>
+    <string name="om_archive_type_lz4" translatable="false">.lz4</string>
+
+    <!-- The arrow next to the formats of "Create archive" -->
+    <string name="om_archive_types_more">Show more formats</string>
+    <string name="om_archive_types_fewer">Show fewer formats</string>
+
+    <string name="om_archive_split">Split into volumes</string>
+    <string name="om_archive_split_off">Off</string>
+    <string name="om_archive_split_custom">Custom…</string>
+    <string name="om_archive_split_size">Volume size</string>
+    <string name="om_archive_split_unit">Unit</string>
+    <string-array name="om_archive_split_units">
+        <item>KB</item>
+        <item>MB</item>
+        <item>GB</item>
+    </string-array>
+    <string name="om_archive_split_size_error">Enter a size from 64 KB to 1 TB</string>
+    <string name="om_archive_split_too_many_format">More than %1$d volumes would be needed: choose a bigger volume size</string>
+</resources>

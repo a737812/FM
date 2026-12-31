@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_editor_search_presets">Favorites and history</string>
+    <string name="om_editor_search_favorites">Favorites</string>
+    <string name="om_editor_search_add_favorite">Add to favorites</string>
+    <string name="om_editor_search_remove_favorite">Remove from favorites</string>
+    <string name="om_editor_search_favorite_label">Name (optional)</string>
+    <string name="om_editor_search_no_favorites">Nothing saved yet</string>
+    <string name="om_editor_search_history">Recent searches</string>
+    <string name="om_editor_replace_history">Recent replacements</string>
+    <string name="om_editor_search_no_history">Nothing yet</string>
+    <string name="om_editor_regex_too_complex">This regular expression is too complex for this text</string>
+    <string name="om_editor_part_file_changed">the file has changed outside the editor. Copy your changes and reload it</string>
+</resources>

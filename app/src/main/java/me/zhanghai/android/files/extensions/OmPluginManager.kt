@@ -1,0 +1,183 @@
+/*
+ * Copyright (c) 2026 OpenManager
+ * All Rights Reserved.
+ */
+
+package me.zhanghai.android.files.extensions
+
+import android.content.Context
+import java.io.File
+
+/**
+ * Fast, indexed runtime manager for `.omplugin` packages.
+ * Hot lookups (`fileActionsFor`, `editorSelectionActions`) are O(1) over an immutable volatile snapshot.
+ */
+object OmPluginManager {
+    private class Snapshot(
+        val records: List<OmExtensionStorage.InstalledPluginRecord>,
+        val byExtension: Map<String, List<Pair<OmPluginManifest, OmPluginAction>>>,
+        val wildcardFileActions: List<Pair<OmPluginManifest, OmPluginAction>>,
+        val editorActions: List<Pair<OmPluginManifest, OmPluginAction>>,
+        val folderActions: List<Pair<OmPluginManifest, OmPluginAction>>
+    ) {
+        companion object {
+            val EMPTY = Snapshot(emptyList(), emptyMap(), emptyList(), emptyList(), emptyList())
+        }
+    }
+
+    @Volatile
+    private var snapshot: Snapshot = Snapshot.EMPTY
+
+    @Volatile
+    var lastLoadDurationMs: Long = 0L
+        private set
+
+    @Synchronized
+    fun initialize(context: Context): Long {
+        val startNs = System.nanoTime()
+        rebuildFrom(OmExtensionStorage.getIndex(context.filesDir))
+        val elapsedMs = (System.nanoTime() - startNs) / 1_000_000L
+        lastLoadDurationMs = elapsedMs
+        return elapsedMs
+    }
+
+    internal fun rebuildFrom(index: OmExtensionStorage.ExtensionIndex) {
+        val byExt = HashMap<String, MutableList<Pair<OmPluginManifest, OmPluginAction>>>()
+        val wildcards = ArrayList<Pair<OmPluginManifest, OmPluginAction>>()
+        val editors = ArrayList<Pair<OmPluginManifest, OmPluginAction>>()
+        val folders = ArrayList<Pair<OmPluginManifest, OmPluginAction>>()
+        for (record in index.plugins) {
+            if (!record.enabled) continue
+            for (action in record.manifest.actions) {
+                val entry = record.manifest to action
+                when (action.type) {
+                    OmActionType.FILE_ACTION -> {
+                        if (action.extensions.isEmpty() || "*" in action.extensions) {
+                            wildcards.add(entry)
+                        } else {
+                            for (ext in action.extensions) {
+                                byExt.getOrPut(ext.lowercase()) { ArrayList() }.add(entry)
+                            }
+                        }
+                    }
+                    OmActionType.EDITOR_SELECTION -> editors.add(entry)
+                    OmActionType.FOLDER_ACTION -> folders.add(entry)
+                }
+            }
+        }
+        snapshot = Snapshot(index.plugins, byExt, wildcards, editors, folders)
+    }
+
+    /** Together, or two changes at once could leave the older one in memory. */
+    @Synchronized
+    private fun updateIndex(
+        filesDir: File,
+        transform: (OmExtensionStorage.ExtensionIndex) -> OmExtensionStorage.ExtensionIndex
+    ) = rebuildFrom(OmExtensionStorage.updateIndex(filesDir, transform))
+
+    fun installedPlugins(): List<OmExtensionStorage.InstalledPluginRecord> = snapshot.records
+
+    fun settingsFor(pluginId: String): Map<String, String> {
+        val rec = snapshot.records.firstOrNull { it.manifest.id == pluginId } ?: return emptyMap()
+        val result = LinkedHashMap<String, String>()
+        for (def in rec.manifest.settings) {
+            result[def.key] = rec.settingsValues[def.key] ?: def.defaultValue
+        }
+        return result
+    }
+
+    fun saveSettings(context: Context, pluginId: String, values: Map<String, String>) {
+        updateIndex(context.filesDir) { idx ->
+            idx.copy(
+                plugins = idx.plugins.map { rec ->
+                    if (rec.manifest.id == pluginId) rec.copy(settingsValues = values) else rec
+                }
+            )
+        }
+    }
+
+    fun localIconFile(context: Context, pluginId: String): File? {
+        val rec = snapshot.records.firstOrNull { it.manifest.id == pluginId } ?: return null
+        val rel = rec.manifest.icon.ifBlank { "icon.png" }
+        val file = File(OmExtensionStorage.pluginDir(context.filesDir, pluginId), rel)
+        return file.takeIf { it.isFile }
+    }
+
+    fun fileActionsFor(extension: String): List<Pair<OmPluginManifest, OmPluginAction>> {
+        val snap = snapshot
+        val clean = extension.trim().removePrefix(".").lowercase()
+        val specific = if (clean.isEmpty()) emptyList() else snap.byExtension[clean].orEmpty()
+        return when {
+            snap.wildcardFileActions.isEmpty() -> specific
+            specific.isEmpty() -> snap.wildcardFileActions
+            else -> specific + snap.wildcardFileActions
+        }
+    }
+
+    fun editorSelectionActions(): List<Pair<OmPluginManifest, OmPluginAction>> = snapshot.editorActions
+
+    fun folderActions(): List<Pair<OmPluginManifest, OmPluginAction>> = snapshot.folderActions
+
+    fun installFromBytes(
+        filesDir: File,
+        zipBytes: ByteArray,
+        expectedSha256: String? = null
+    ): Result<OmPluginManifest> = runCatching {
+        val pkg = OmPackageSecurity.readPackage(zipBytes, expectedSha256)
+        val manifest = pkg.plugin ?: throw OmFormatException("This package is a theme (.omtheme), not a plugin")
+        val targetDir = OmExtensionStorage.pluginDir(filesDir, manifest.id)
+        OmExtensionStorage.installPackageFiles(targetDir, pkg) { staging ->
+            if (manifest.code.isNotEmpty()) OmPluginCode.unpack(staging, manifest.code)
+        }
+        val sha = OmPackageSecurity.sha256Hex(zipBytes)
+        updateIndex(filesDir) { idx ->
+            val previous = idx.plugins.firstOrNull { it.manifest.id == manifest.id }
+            val rest = idx.plugins.filterNot { it.manifest.id == manifest.id }
+            idx.copy(
+                plugins = rest + OmExtensionStorage.InstalledPluginRecord(
+                    manifest = manifest,
+                    enabled = previous?.enabled ?: true,
+                    installedAtMs = System.currentTimeMillis(),
+                    sha256 = sha,
+                    settingsValues = previous?.settingsValues.orEmpty()
+                )
+            )
+        }
+        manifest
+    }
+
+    fun installFromFile(
+        context: Context,
+        file: File,
+        expectedSha256: String? = null
+    ): Result<OmPluginManifest> = runCatching {
+        if (file.length() > OmPackageSecurity.PLUGIN_MAX_BYTES + 256L * 1024) {
+            throw OmSecurityException("The plugin file is too big")
+        }
+        val bytes = file.readBytes()
+        installFromBytes(context.filesDir, bytes, expectedSha256).getOrThrow()
+    }
+
+    fun setEnabled(context: Context, pluginId: String, enabled: Boolean) {
+        if (!enabled) OmPluginService.stop(context, pluginId)
+        updateIndex(context.filesDir) { idx ->
+            idx.copy(
+                plugins = idx.plugins.map { rec ->
+                    if (rec.manifest.id == pluginId) rec.copy(enabled = enabled) else rec
+                }
+            )
+        }
+    }
+
+    fun uninstall(context: Context, pluginId: String) {
+        // First: without its plugin it would go on, with its notification and answering who connects.
+        OmPluginService.stop(context, pluginId)
+        val code = snapshot.records.firstOrNull { it.manifest.id == pluginId }?.manifest?.code.orEmpty()
+        runCatching { OmExtensionStorage.pluginDir(context.filesDir, pluginId).deleteRecursively() }
+        updateIndex(context.filesDir) { idx ->
+            idx.copy(plugins = idx.plugins.filterNot { it.manifest.id == pluginId })
+        }
+        OmTranslateApi.clear(context, pluginId)
+        if (code.isNotEmpty()) OmPluginCode.forget(context, code)
+    }
+}

@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2019 Hai Zhang <dreaming.in.code.zh@gmail.com>
+  ~ All Rights Reserved.
+  -->
+
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="vertical"
+        android:scrollIndicators="top|bottom">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="4dp">
+
+            <include layout="@layout/name_dialog_name_include" />
+
+            <me.zhanghai.android.files.filelist.CreateArchiveTypeRadioGroup
+                android:id="@+id/typeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:paddingStart="@dimen/dialog_padding_minus_4dp"
+                android:paddingEnd="@dimen/dialog_padding_minus_4dp">
+
+                <RadioButton
+                    android:id="@+id/zipRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/file_create_archive_type_zip" />
+
+                <RadioButton
+                    android:id="@+id/sevenZRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/file_create_archive_type_7z"
+                    android:visibility="@integer/create_archive_type_seven_z_visibility" />
+
+                <!-- A 7z too: it needs what that one does. -->
+                <RadioButton
+                    android:id="@+id/omRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_om"
+                    android:visibility="@integer/create_archive_type_seven_z_visibility" />
+
+                <RadioButton
+                    android:id="@+id/tarRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_tar" />
+
+                <RadioButton
+                    android:id="@+id/tarGzRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_tar_gz" />
+
+                <RadioButton
+                    android:id="@+id/tarXzRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/file_create_archive_type_tar_xz" />
+
+                <RadioButton
+                    android:id="@+id/tarZstRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_tar_zst" />
+
+                <RadioButton
+                    android:id="@+id/tarBz2Radio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_tar_bz2" />
+
+                <RadioButton
+                    android:id="@+id/tarLz4Radio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_tar_lz4" />
+
+                <!-- These hold one file: shown when only one is being compressed. -->
+                <RadioButton
+                    android:id="@+id/gzRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_gz" />
+
+                <RadioButton
+                    android:id="@+id/xzRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_xz" />
+
+                <RadioButton
+                    android:id="@+id/zstRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_zst" />
+
+                <RadioButton
+                    android:id="@+id/bz2Radio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_bz2" />
+
+                <RadioButton
+                    android:id="@+id/lz4Radio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/om_archive_type_lz4" />
+
+                <RadioButton
+                    android:id="@+id/mdictRadio"
+                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    android:text="@string/file_create_archive_type_mdict" />
+
+                <!-- Always the last cell of the first row, whatever is shown below. -->
+                <ImageButton
+                    android:id="@+id/moreTypesButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/create_archive_type_background"
+                    android:contentDescription="@string/om_archive_types_more"
+                    android:minHeight="40dp"
+                    android:padding="3dp"
+                    android:scaleType="center"
+                    app:srcCompat="@drawable/ic_expand_more"
+                    app:tint="?android:textColorPrimary" />
+            </me.zhanghai.android.files.filelist.CreateArchiveTypeRadioGroup>
+
+            <TextView
+                android:id="@+id/mdictHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="?dialogPreferredPadding"
+                android:layout_marginEnd="?dialogPreferredPadding"
+                android:layout_marginTop="4dp"
+                android:text="@string/om_mdict_pack_hint"
+                android:textAppearance="?textAppearanceBody2"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="?dialogPreferredPadding"
+                android:layout_marginEnd="?dialogPreferredPadding"
+                android:layout_marginTop="4dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:showDividers="middle"
+                android:divider="@drawable/create_archive_field_divider">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/levelLayout"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/file_create_archive_level">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/levelEdit"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:inputType="none"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/volumeLayout"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/om_archive_split">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/volumeEdit"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:inputType="none"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/volumeSizeRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="?dialogPreferredPadding"
+                android:layout_marginEnd="?dialogPreferredPadding"
+                android:layout_marginTop="4dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:showDividers="middle"
+                android:divider="@drawable/create_archive_field_divider"
+                android:visibility="gone">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/volumeSizeLayout"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:hint="@string/om_archive_split_size">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/volumeSizeEdit"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:digits="0123456789.,"
+                        android:importantForAutofill="no"
+                        android:inputType="numberDecimal"
+                        android:maxLength="9"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/volumeUnitLayout"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/om_archive_split_unit">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/volumeUnitEdit"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/passwordLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="?dialogPreferredPadding"
+                android:layout_marginEnd="?dialogPreferredPadding"
+                android:layout_marginTop="4dp"
+                android:hint="@string/file_create_archive_password"
+                app:passwordToggleEnabled="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/passwordEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

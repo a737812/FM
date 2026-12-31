@@ -1,0 +1,9 @@
+• New plugins: OCR, document converter, FFmpeg, yt-dlp, cloud drives, offline voices, Il2Cpp Dumper, Lua and Key Attestation Checker
+• Plugins and updates download in the background
+• Optional dual app storage in the menu
+• Share files by link or QR
+• Editor suggests words of the file
+• Python Runner and Text Translator come with the app
+• Smaller app: Java tools are a plugin (Android 7+)
+• Fixed: closing with thousands of files selected
+• Warns if an FTP or WebDAV server stops answering

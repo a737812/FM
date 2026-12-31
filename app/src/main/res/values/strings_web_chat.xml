@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <string name="om_web_link_format">%1$s: %2$s</string>
+    <string name="om_web_link_wifi">Wi-Fi</string>
+    <string name="om_web_link_ethernet">Cable (Ethernet)</string>
+    <string name="om_web_link_hotspot">Hotspot</string>
+    <string name="om_web_link_usb">USB cable</string>
+    <string name="om_web_link_bluetooth">Bluetooth</string>
+    <string name="om_web_link_other">Other network</string>
+    <string name="om_web_hotspot_title">Hotspot of the app</string>
+    <string name="om_web_hotspot_summary">No Wi-Fi nearby? Create a network for the other device to join, without internet.</string>
+    <string name="om_web_hotspot_explanation">Android creates a Wi-Fi network without internet, with its own name and password. On some phones Wi-Fi disconnects while it is on. It is turned off when the browser access stops.</string>
+    <string name="om_web_hotspot_permission_nearby">Android asks for the permission for nearby devices to do it.</string>
+    <string name="om_web_hotspot_permission_location">This version of Android asks for the location permission to do it. OpenManager does not read or store your location.</string>
+    <string name="om_web_hotspot_denied">Without the permission Android does not let the app create a hotspot. You can still turn on the one in the phone settings.</string>
+    <string name="om_web_hotspot_location_off">This version of Android only creates the hotspot with the location turned on. Turn it on and try again.</string>
+    <string name="om_web_hotspot_open_settings">Open settings</string>
+    <string name="om_web_hotspot_create">Create hotspot</string>
+    <string name="om_web_hotspot_stop">Turn off hotspot</string>
+    <string name="om_web_hotspot_on">Join this network on the other device (its camera can read the code), then open the hotspot address above.</string>
+    <string name="om_web_hotspot_failed">Android could not create it. Turn off the hotspot of the phone settings, or turn on Wi-Fi, and try again.</string>
+    <string name="om_web_hotspot_network_format">Network: %1$s\nPassword: %2$s</string>
+    <string name="om_web_hotspot_qr">QR code to join the network</string>
+    <string name="om_web_chat_title">Chat with the browser</string>
+    <string name="om_web_chat_unread">New messages: %1$d</string>
+    <string name="om_web_chat_hint">Message</string>
+    <string name="om_web_chat_send">Send</string>
+    <string name="om_web_chat_attach">Send a file</string>
+    <string name="om_web_chat_empty">Send text or files to the browser, which has the same chat in its page. Tap a message to copy it.\n\nFiles from the browser are saved in %1$s. The messages are not saved: they are gone when you stop the browser access.</string>
+    <string name="om_web_chat_stopped">The browser access is stopped. Start it to chat.</string>
+    <string name="om_web_chat_file_gone">The file is no longer there</string>
+</resources>

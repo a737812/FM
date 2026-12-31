@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<resources>
+    <string name="om_trans_import">导入翻译…</string>
+    <string name="om_trans_export">导出翻译…</string>
+    <string name="om_trans_exported_format">已导出 %1$d 条文本（%2$d 条未翻译）：\n%3$s</string>
+    <string name="om_trans_imported_format">已导入：%1$d 条。已有翻译：%2$d 条。因 %%s、{0} 或标签不一致而舍弃：%3$d 条</string>
+    <string name="om_trans_import_empty">文件中没有任何译文。</string>
+    <string name="om_trans_none_in_folder">此目录中没有 .json、.csv、.txt 或 .mtd 文件：\n%1$s</string>
+    <string name="om_trans_selected_format">已选 %1$d 条</string>
+    <string name="om_trans_translate_selected">翻译所选</string>
+    <string name="om_trans_dict_first">优先使用字典：%1$s ▾</string>
+    <string name="om_trans_dict_none">无</string>
+    <string name="om_trans_dict_inside">同时替换长文本中的词语和短语</string>
+    <string name="om_trans_dict_rules">字典中的一行也可以写成 partial:词语=译文（匹配文本中的词语），或 regex:(\\d+) files=$1 个文件（正则表达式）。</string>
+    <string name="om_trans_dict_used_format">来自字典：%1$d 条</string>
+    <string name="om_trans_dict_ignored_format">因无效或过慢而忽略的正则表达式：%1$d 个</string>
+</resources>

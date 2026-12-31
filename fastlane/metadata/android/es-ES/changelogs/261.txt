@@ -1,0 +1,4 @@
+• Se abren y extraen comprimidos por partes: .7z.001, .zip.001, .z01, .part1.rar y .r00. Toca cualquier parte; si falta una, la app dice cuál
+• Al extraer, un RAR completo se lee una sola vez: mucho más rápido con muchos archivos
+• Nuevo editor de la base de datos de ajustes de Android (Aplicaciones > menú), con root o Shizuku, y con el valor anterior para restaurarlo
+• Se puede cambiar y restaurar el ANDROID_ID de una app con root (Android 12 a 17)

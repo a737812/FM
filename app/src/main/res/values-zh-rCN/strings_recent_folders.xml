@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_recent_folders">最近访问的文件夹</string>
+    <string name="om_recent_folders_all">全部最近访问的文件夹</string>
+    <string name="om_recent_folders_clear">清除最近记录</string>
+</resources>

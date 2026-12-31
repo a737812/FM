@@ -1,0 +1,4 @@
+• DOCX/EPUB/FB2 与 PDF 朗读（TTS，语速与引擎选择）及电子书自动滚动
+• 视频播放器：文件夹列表、上/下一个、随机、重力旋转与选择返回
+• DEX 包操作；Apktool 突破 64K 自动分 DEX 及 512 MB 内存优化
+• XML/Manifest 与 Smali 类 MT 自动补全；超长行高亮与长正则修复

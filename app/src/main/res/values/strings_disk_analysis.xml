@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <string name="om_disk_analysis_title">Disk analysis</string>
+    <string name="om_disk_choose">Storage or folder to analyze</string>
+    <string name="om_disk_current_folder">Current folder: %1$s</string>
+    <string name="om_disk_analyzing">Analyzing…</string>
+    <string name="om_disk_cancelled">Analysis cancelled</string>
+    <string name="om_disk_analyzed">Analyzed</string>
+    <string name="om_disk_progress">Files: %1$s · Folders: %2$s</string>
+    <string name="om_disk_used_of">The storage has %1$s used of %2$s</string>
+    <string name="om_disk_unreadable_title">Folders that could not be read</string>
+    <string name="om_disk_unreadable_note">Their size is not counted. Tap to see which.</string>
+    <string name="om_disk_unreadable_rest">Not counted, together with the system and the apps: %1$s. Tap to see which.</string>
+    <string name="om_disk_category_detail">Files: %1$s · %2$s</string>
+    <string name="om_disk_images">Images</string>
+    <string name="om_disk_video">Video</string>
+    <string name="om_disk_audio">Audio</string>
+    <string name="om_disk_documents">Documents</string>
+    <string name="om_disk_apks">Apps (APK)</string>
+    <string name="om_disk_archives">Archives</string>
+    <string name="om_disk_other">Other</string>
+    <string name="om_disk_largest_folders">Largest folders</string>
+    <string name="om_disk_folders_hint">Tap a folder to see inside; hold it to open its location or delete it.</string>
+    <string name="om_disk_other_folders">Other folders (%1$s)</string>
+    <string name="om_disk_own_files">Files directly here</string>
+    <string name="om_disk_largest_files">Largest files</string>
+    <string name="om_disk_no_files">No files</string>
+    <plurals name="om_disk_unreadable">
+        <item quantity="one">%1$d folder could not be read</item>
+        <item quantity="other">%1$d folders could not be read</item>
+    </plurals>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<resources>
+    <string name="om_so_title">原生库分析器</string>
+    <string name="om_so_analyze">分析 / 反编译 (r2 + Ghidra)</string>
+    <string name="om_so_plugin_needed">此功能使用 radare2 和 Ghidra，它们位于可选插件 r2-decompiler 中。它们不属于应用本身，在你从插件商店安装之前占用 0 KB。安装后无需 root，也无需联网。</string>
+    <string name="om_so_plugin_off">插件 r2-decompiler 已关闭。</string>
+    <string name="om_so_plugin_missing">插件 r2-decompiler 未安装或已关闭</string>
+    <string name="om_so_open_store">打开插件商店</string>
+    <string name="om_so_tab_structure">结构</string>
+    <string name="om_so_tab_functions">函数</string>
+    <string name="om_so_tab_strings">字符串</string>
+    <string name="om_so_search_functions">搜索函数</string>
+    <string name="om_so_search_strings">搜索字符串</string>
+    <string name="om_so_working">正在分析… 较大的库可能需要几分钟。</string>
+    <string name="om_so_timeout">分析耗时过长，已停止</string>
+    <string name="om_so_too_big">内容过大，无法显示</string>
+    <string name="om_so_bad_answer">无法读取插件的结果，请尝试更新插件。</string>
+    <string name="om_so_architecture">架构</string>
+    <string name="om_so_format">格式</string>
+    <string name="om_so_byte_order">字节序</string>
+    <string name="om_so_entry">入口点</string>
+    <string name="om_so_sections">节区 (%1$d)</string>
+    <string name="om_so_imports">导入 (%1$d)</string>
+    <string name="om_so_exports">导出 (%1$d)</string>
+    <string name="om_so_xrefs_to">被引用 (%1$d)</string>
+    <string name="om_so_xrefs_from">引用 (%1$d)</string>
+    <string name="om_so_no_xrefs">未找到引用</string>
+    <string name="om_so_cut">此处仅显示第一部分。复制按钮会复制全部内容。</string>
+</resources>

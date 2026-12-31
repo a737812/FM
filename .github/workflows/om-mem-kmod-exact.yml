@@ -1,0 +1,331 @@
+name: Build exact GKI om-mem-kmod (read-only)
+
+on:
+  push:
+    branches: [ feature/om-mem ]
+    paths:
+      - '.github/workflows/om-mem-kmod-exact.yml'
+      - 'native/om-mem-kmod/**'
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: 'Official ci.android.com GKI build ID (e.g. 13771415)'
+        required: true
+        default: '13771415'
+        type: string
+      kernel_commit:
+        description: 'Exact kernel/common commit SHA from manifest_<build_id>.xml'
+        required: true
+        default: '5a0ffb447c1dbd82e8e3af7a98c4a629f4b6d143'
+        type: string
+      clang_revision:
+        description: 'platform/prebuilts/clang/host/linux-x86 commit SHA from manifest'
+        required: true
+        default: '7061673283909f372f4938e45149d23bd10cbd40'
+        type: string
+      clang_dir:
+        description: 'Clang prebuilt directory name (e.g. clang-r510928)'
+        required: true
+        default: 'clang-r510928'
+        type: string
+      target:
+        description: 'ci.android.com target name'
+        required: false
+        default: 'kernel_aarch64'
+        type: string
+
+permissions:
+  contents: read
+
+# inputs.* is empty on push events, so every value needs a fallback.
+env:
+  BUILD_ID: ${{ inputs.build_id || '13771415' }}
+  KERNEL_COMMIT: ${{ inputs.kernel_commit || '5a0ffb447c1dbd82e8e3af7a98c4a629f4b6d143' }}
+  CLANG_REV: ${{ inputs.clang_revision || '7061673283909f372f4938e45149d23bd10cbd40' }}
+  CLANG_DIR: ${{ inputs.clang_dir || 'clang-r510928' }}
+  TARGET: ${{ inputs.target || 'kernel_aarch64' }}
+
+jobs:
+  build-exact-gki:
+    name: Exact GKI ${{ inputs.build_id || '13771415' }} (read-only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: native/om-mem-kmod
+
+      - name: Security audit (strictly read-only source)
+        run: |
+          set -euo pipefail
+          CODE="${RUNNER_TEMP}/om_mem_kmod.nocomments.c"
+          gcc -fpreprocessed -dD -E native/om-mem-kmod/om_mem_kmod.c > "${CODE}"
+          test -s "${CODE}"
+          if grep -nE '\b(FOLL_WRITE|copy_to_user_page|vm_write|ptrace_attach|access_process_vm|access_remote_vm|kallsyms_lookup_name|pin_user_pages_remote)\b' "${CODE}"; then
+            echo "ERROR: write primitive found in read-only module"
+            exit 1
+          fi
+          if grep -nE '\.(write|write_iter|mmap)[[:space:]]*=' "${CODE}"; then
+            echo "ERROR: write/mmap file operation found in read-only module"
+            exit 1
+          fi
+          FOLL=$(grep -oE '\bFOLL_[A-Z_]+' "${CODE}" | sort -u | tr '\n' ' ')
+          echo "FOLL flags in use: ${FOLL}"
+          test "${FOLL}" = "FOLL_FORCE "
+          echo "OK: zero write primitives in om_mem_kmod.c (comments stripped)"
+
+      - name: Install host build dependencies
+        run: |
+          sudo apt-get update -qq
+          # pahole is mandatory: without it olddefconfig drops
+          # CONFIG_DEBUG_INFO_BTF_MODULES and struct module changes size.
+          sudo apt-get install -y -qq bc bison flex libelf-dev libssl-dev zlib1g-dev \
+            lz4 python3 cpio zstd kmod binutils pahole
+          pahole --version
+
+      - name: Download official Google GKI build artifacts and sources
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gki/{src,out,clang,art,dl}
+          BASE="https://ci.android.com/builds/submitted/${BUILD_ID}/${TARGET}/latest/raw"
+          fetch() { curl -fsSL --retry 6 --retry-delay 15 --retry-all-errors -o "$2" "$1"; }
+
+          echo "Downloading ci.android.com artifacts for build ${BUILD_ID}..."
+          for f in BUILD_INFO kernel-headers.tar.gz vmlinux.symvers Image.lz4 abi_symbollist.raw zram.ko; do
+            fetch "${BASE}/${f}" "/tmp/gki/art/${f}"
+          done
+          sha256sum /tmp/gki/art/*
+
+          # Source and toolchain revisions must be the ones Google recorded.
+          python3 -I - /tmp/gki/art/BUILD_INFO <<'PY'
+          import json, os, sys
+          info = json.load(open(sys.argv[1]))
+          repos = info["repo-dict"]
+          want = {
+              "bid": (info["bid"], os.environ["BUILD_ID"]),
+              "kernel/common": (repos["kernel/common"], os.environ["KERNEL_COMMIT"]),
+              "clang": (repos["platform/prebuilts/clang/host/linux-x86"], os.environ["CLANG_REV"]),
+          }
+          for name, (official, ours) in want.items():
+              if official != ours:
+                  sys.exit(f"ERROR: {name}: official={official} requested={ours}")
+              print(f"OK: {name} = {official}")
+          PY
+
+          tar -xzf /tmp/gki/art/kernel-headers.tar.gz -C /tmp/gki/art kernel-headers/include/generated
+          UTS_RELEASE=$(sed -n 's/.*UTS_RELEASE[[:space:]]*"\([^"]*\)".*/\1/p' \
+            /tmp/gki/art/kernel-headers/include/generated/utsrelease.h)
+          case "${UTS_RELEASE}" in
+            *-g"${KERNEL_COMMIT:0:12}"-ab"${BUILD_ID}"*) echo "OK: UTS_RELEASE=${UTS_RELEASE}" ;;
+            *) echo "ERROR: UTS_RELEASE '${UTS_RELEASE}' does not match commit/build"; exit 1 ;;
+          esac
+          echo "UTS_RELEASE=${UTS_RELEASE}" >> "$GITHUB_ENV"
+
+          lz4 -dc /tmp/gki/art/Image.lz4 > /tmp/gki/art/Image
+
+          echo "Downloading kernel/common@${KERNEL_COMMIT} and ${CLANG_DIR}@${CLANG_REV} in parallel..."
+          GITILES=https://android.googlesource.com
+          { fetch "${GITILES}/kernel/common/+archive/${KERNEL_COMMIT}.tar.gz" /tmp/gki/dl/src.tar.gz \
+              && tar -xzf /tmp/gki/dl/src.tar.gz -C /tmp/gki/src; } &
+          SRC_PID=$!
+          { fetch "${GITILES}/platform/prebuilts/clang/host/linux-x86/+archive/${CLANG_REV}/${CLANG_DIR}.tar.gz" /tmp/gki/dl/clang.tar.gz \
+              && tar -xzf /tmp/gki/dl/clang.tar.gz -C /tmp/gki/clang; } &
+          CLANG_PID=$!
+          wait "${SRC_PID}"
+          wait "${CLANG_PID}"
+          rm -rf /tmp/gki/dl
+
+          /tmp/gki/clang/bin/clang --version
+
+      - name: Prepare kernel tree with the exact official configuration
+        run: |
+          set -euo pipefail
+          export PATH="/tmp/gki/clang/bin:$PATH"
+
+          # Exact .config embedded in Google's Image (CONFIG_IKCONFIG=y)
+          /tmp/gki/src/scripts/extract-ikconfig /tmp/gki/art/Image > /tmp/gki/out/.config
+          test -s /tmp/gki/out/.config
+          if grep -q '^CONFIG_MODULE_SIG_FORCE=y' /tmp/gki/out/.config; then
+            echo "ERROR: kernel enforces MODULE_SIG_FORCE"
+            exit 1
+          fi
+
+          # CONFIG_TRIM_UNUSED_KSYMS makes modpost depend on this official list.
+          cp /tmp/gki/art/abi_symbollist.raw /tmp/gki/out/abi_symbollist.raw
+
+          kmake() {
+            make -C /tmp/gki/src O=/tmp/gki/out ARCH=arm64 LLVM=1 LLVM_IAS=1 \
+              KBUILD_BUILD_USER=kleaf KBUILD_BUILD_HOST=build-host \
+              KERNELRELEASE="${UTS_RELEASE}" "$@"
+          }
+          kmake olddefconfig
+          kmake -j"$(nproc)" modules_prepare
+
+          # Official symvers: modpost takes every kernel CRC from here.
+          cp /tmp/gki/art/vmlinux.symvers /tmp/gki/out/Module.symvers
+          echo "${UTS_RELEASE}" > /tmp/gki/out/include/config/kernel.release
+
+          # Prove that config and struct layouts are identical to Google's build.
+          OFFICIAL=/tmp/gki/art/kernel-headers/include/generated
+          OURS=/tmp/gki/out/include/generated
+          # Only exception: probes for whether the host can link arm64 userspace
+          # programs (no arm64 libc on the runner). They never reach module code.
+          HOST_ONLY='^#define CONFIG_(CC_CAN_LINK|CC_CAN_LINK_STATIC|UAPI_HEADER_TEST) 1$'
+          defines() { grep '^#define' "$1" | grep -vE "${HOST_ONLY}" | LC_ALL=C sort; }
+          FAILED=0
+          for h in autoconf.h asm-offsets.h bounds.h utsrelease.h; do
+            if diff <(defines "${OFFICIAL}/${h}") <(defines "${OURS}/${h}"); then
+              echo "OK: ${h} identical to the official build ($(defines "${OURS}/${h}" | wc -l) defines)"
+            else
+              echo "ERROR: ${h} differs from the official build"
+              FAILED=1
+            fi
+          done
+          test "${FAILED}" = 0
+
+      - name: Build om_mem_kmod.ko against exact GKI headers and symvers
+        run: |
+          set -euo pipefail
+          export PATH="/tmp/gki/clang/bin:$PATH"
+          mkdir -p /tmp/gki/mod
+          cp native/om-mem-kmod/{Makefile,om_mem_kmod.c,om_mem_uapi.h} /tmp/gki/mod/
+
+          # KBUILD_MODPOST_WARN must stay unset: kbuild only tests whether it is
+          # non-empty, so even "0" would downgrade modpost errors to warnings.
+          unset KBUILD_MODPOST_WARN
+          make -C /tmp/gki/out M=/tmp/gki/mod \
+            ARCH=arm64 LLVM=1 LLVM_IAS=1 \
+            KBUILD_BUILD_USER=kleaf KBUILD_BUILD_HOST=build-host \
+            KERNELRELEASE="${UTS_RELEASE}" \
+            modules 2>&1 | tee /tmp/gki/build.log
+
+          if grep -nE 'WARNING|ERROR|warning:|undefined!' /tmp/gki/build.log; then
+            echo "ERROR: the module build must be free of warnings"
+            exit 1
+          fi
+          test -f /tmp/gki/mod/om_mem_kmod.ko
+          echo "OK: build and modpost without warnings"
+
+      - name: Verify vermagic, depends, CRCs, namespaces and read-only imports
+        run: |
+          set -euo pipefail
+          KO=/tmp/gki/mod/om_mem_kmod.ko
+          modinfo "${KO}"
+
+          # Full string comparison against a module built by Google in the same build.
+          OFFICIAL_VERMAGIC=$(modinfo -F vermagic /tmp/gki/art/zram.ko)
+          ACTUAL_VERMAGIC=$(modinfo -F vermagic "${KO}")
+          echo "official=${OFFICIAL_VERMAGIC}"
+          echo "actual  =${ACTUAL_VERMAGIC}"
+          test "${ACTUAL_VERMAGIC}" = "${OFFICIAL_VERMAGIC}"
+          test "${ACTUAL_VERMAGIC%% *}" = "${UTS_RELEASE}"
+          echo "OK: vermagic identical to the official zram.ko"
+
+          test -z "$(modinfo -F depends "${KO}")"
+          echo "OK: depends is empty"
+
+          mkdir -p /tmp/artifact
+          python3 -I - "${KO}" /tmp/gki/art/vmlinux.symvers /tmp/gki/art/zram.ko <<'PY' | tee /tmp/artifact/crc-check.txt
+          import re, struct, sys
+
+          class Elf:
+              """Minimal ELF64 little-endian reader (host binutils lacks aarch64 BFD)."""
+              def __init__(self, path):
+                  self.data = d = open(path, "rb").read()
+                  if d[:6] != b"\x7fELF\x02\x01":
+                      sys.exit(f"ERROR: {path} is not ELF64 little-endian")
+                  shoff = struct.unpack_from("<Q", d, 0x28)[0]
+                  entsize, num, strndx = struct.unpack_from("<HHH", d, 0x3A)
+                  hdrs = [struct.unpack_from("<IIQQQQIIQQ", d, shoff + i * entsize) for i in range(num)]
+                  names = self.body(hdrs[strndx])
+                  self.sections = {self.cstr(names, h[0]): h for h in hdrs}
+
+              def body(self, h):
+                  return b"" if h[1] == 8 else self.data[h[4]:h[4] + h[5]]
+
+              @staticmethod
+              def cstr(buf, off):
+                  return buf[off:buf.index(b"\0", off)].decode()
+
+              def section(self, name):
+                  if name not in self.sections:
+                      sys.exit(f"ERROR: section {name} not found")
+                  return self.body(self.sections[name])
+
+              def undefined(self):
+                  tab, strs = self.section(".symtab"), self.section(".strtab")
+                  out = set()
+                  for off in range(0, len(tab), 24):
+                      name, _info, _other, shndx = struct.unpack_from("<IBBH", tab, off)
+                      if name and shndx == 0:
+                          out.add(self.cstr(strs, name))
+                  return out
+
+          ko, official = Elf(sys.argv[1]), Elf(sys.argv[3])
+
+          symvers = {}
+          for line in open(sys.argv[2]):
+              cols = line.rstrip("\n").split("\t")
+              symvers[cols[1]] = (int(cols[0], 16), cols[4] if len(cols) > 4 else "")
+
+          # struct modversion_info { unsigned long crc; char name[56]; }
+          raw = ko.section("__versions")
+          if not raw or len(raw) % 64:
+              sys.exit(f"ERROR: unexpected __versions size: {len(raw)}")
+          versions = {}
+          for off in range(0, len(raw), 64):
+              crc = struct.unpack_from("<Q", raw, off)[0]
+              versions[raw[off + 8:off + 64].split(b"\0", 1)[0].decode()] = crc
+
+          for name, crc in sorted(versions.items()):
+              if name not in symvers:
+                  sys.exit(f"ERROR: {name} missing from official vmlinux.symvers")
+              if symvers[name][0] != crc:
+                  sys.exit(f"ERROR: CRC mismatch for {name}: ko=0x{crc:08x} gki=0x{symvers[name][0]:08x}")
+              print(f"  0x{crc:08x} {name}")
+          undefined = ko.undefined()
+          missing = (undefined | {"module_layout"}) - versions.keys()
+          if missing:
+              sys.exit(f"ERROR: symbols without CRC: {sorted(missing)}")
+          print(f"OK: {len(versions)}/{len(versions)} __versions CRCs match official vmlinux.symvers")
+          print(f"OK: all {len(undefined)} imported symbols have a CRC")
+
+          infos = ko.section(".modinfo").split(b"\0")
+          imported = {i[len(b"import_ns="):].decode() for i in infos if i.startswith(b"import_ns=")}
+          needed = {symvers[n][1] for n in undefined} - {""}
+          if needed - imported:
+              sys.exit(f"ERROR: namespaces not imported: {sorted(needed - imported)}")
+          print(f"OK: symbol namespaces needed={sorted(needed)} imported={sorted(imported)}")
+
+          size, ref = (len(e.section(".gnu.linkonce.this_module")) for e in (ko, official))
+          if size != ref:
+              sys.exit(f"ERROR: struct module is {size} bytes, official modules use {ref}")
+          print(f"OK: struct module size {size} matches official zram.ko")
+
+          forbidden = re.compile(
+              r"access_process_vm|access_remote_vm|copy_to_user_page|pin_user_pages|set_page_dirty"
+              r"|folio_mark_dirty|kallsyms|kprobe|ftrace_set|text_poke|insn_patch|set_memory_"
+              r"|kernel_write|vfs_write|filp_open|call_usermodehelper|ptrace|send_sig|commit_creds"
+              r"|prepare_kernel_cred|override_creds|remap_pfn")
+          bad = sorted(n for n in undefined if forbidden.search(n))
+          if bad:
+              sys.exit(f"ERROR: write/hook primitives imported: {bad}")
+          print("OK: zero write, hook or credential primitives among imported symbols")
+          PY
+
+          OUT_NAME="om_mem_kmod-${UTS_RELEASE}.ko"
+          cp "${KO}" "/tmp/artifact/${OUT_NAME}"
+          modinfo "${KO}" > "/tmp/artifact/${OUT_NAME}.modinfo.txt"
+          cd /tmp/artifact
+          sha256sum "${OUT_NAME}" | tee "${OUT_NAME}.sha256"
+
+      - name: Upload exact GKI module artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: om-mem-kmod-exact-${{ env.BUILD_ID }}
+          path: /tmp/artifact/*
+          if-no-files-found: error
+          retention-days: 14

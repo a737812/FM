@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <string name="settings_folder_stats_title">Items and size of folders</string>
+    <string name="settings_folder_stats_summary">In the list view, show how many items each folder holds and the space it takes. They are measured in the background for the folders on screen, only on this phone, never on servers.</string>
+    <plurals name="om_folder_items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+</resources>

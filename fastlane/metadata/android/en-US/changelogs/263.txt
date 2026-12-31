@@ -1,0 +1,2 @@
+• MCP server plugin: connect Claude Code, OpenCode or another AI assistant, and it works with your phone using OpenManager's tools: files, APKs, databases, apps, terminal and more.
+• It is off until you turn it on, each assistant has its own key and permissions, and it asks you before deleting, installing or running.

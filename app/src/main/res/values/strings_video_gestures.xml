@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_video_vertical_swipe_title">Vertical swipe</string>
+    <string name="om_video_vertical_swipe_brightness_volume">Brightness and volume</string>
+    <string name="om_video_vertical_swipe_switch_videos">Switch videos</string>
+    <string name="om_video_vertical_swipe_off">Off</string>
+    <string name="om_video_swipe_single">No other videos in this folder</string>
+    <string name="om_video_hold_speed_title">Long-press speed</string>
+    <string name="om_video_subtitles_title">Subtitles</string>
+    <string name="om_video_subtitles_off">Off</string>
+    <string name="om_video_subtitles_pick">Load subtitle file…</string>
+    <string name="om_video_subtitles_loaded_format">Subtitles: %1$s</string>
+    <string name="om_video_subtitles_unsupported">Unsupported subtitle file (.srt, .ass, .ssa, .vtt)</string>
+</resources>

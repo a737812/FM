@@ -1,0 +1,5 @@
+• Nueva pantalla Actividad de la app (root): en vivo, los archivos que abre cualquier app, a dónde se conecta, qué ejecuta y a qué servicios de Android llama, visto desde el kernel con eBPF y sin apenas frenarla
+• Terminal se abre desde dentro de un comprimido o de un servidor; antes no pasaba nada
+• Instalar un APK usa Shizuku antes que root, como dice Ajustes
+• Python: escribir un archivo de texto ya no falla de vez en cuando, y open(ruta) funciona sin modo
+• El APK pesa lo mismo

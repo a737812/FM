@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<!-- Own task for files from other apps (issue #36) and swipe actions on files (issue #40). -->
+<resources>
+
+    <string name="pref_key_external_intent_new_task" translatable="false">key_external_intent_new_task</string>
+    <bool name="pref_default_value_external_intent_new_task">true</bool>
+    <string name="settings_external_new_task_title">Open external files in separate task</string>
+    <string name="settings_external_new_task_summary">A file opened from another app gets its own entry in the recent apps, instead of staying inside that app.</string>
+
+    <string name="pref_key_file_swipe_left_to_right" translatable="false">key_file_swipe_left_to_right</string>
+    <string name="pref_default_value_file_swipe_left_to_right" translatable="false">select</string>
+    <string name="settings_swipe_right_title">Swipe a file left → right</string>
+
+    <string name="pref_key_file_swipe_right_to_left" translatable="false">key_file_swipe_right_to_left</string>
+    <string name="pref_default_value_file_swipe_right_to_left" translatable="false">none</string>
+    <string name="settings_swipe_left_title">Swipe a file right → left</string>
+
+    <!-- Both arrays in the order of FileSwipeAction. -->
+    <string-array name="om_swipe_action_values" translatable="false">
+        <item>none</item>
+        <item>select</item>
+        <item>delete</item>
+        <item>copy_to_other_panel</item>
+        <item>move_to_other_panel</item>
+        <item>share</item>
+        <item>bookmark</item>
+        <item>menu</item>
+        <item>properties</item>
+    </string-array>
+    <string-array name="om_swipe_action_entries" translatable="false">
+        <item>@string/om_swipe_action_none</item>
+        <item>@string/om_swipe_action_select</item>
+        <item>@string/om_swipe_action_delete</item>
+        <item>@string/om_swipe_action_copy</item>
+        <item>@string/om_swipe_action_move</item>
+        <item>@string/om_swipe_action_share</item>
+        <item>@string/om_swipe_action_bookmark</item>
+        <item>@string/om_swipe_action_menu</item>
+        <item>@string/om_swipe_action_properties</item>
+    </string-array>
+
+    <string name="om_swipe_action_none">Nothing</string>
+    <string name="om_swipe_action_select">Select</string>
+    <string name="om_swipe_action_select_desc">With one panel at a time, swipe on the file\'s icon to select</string>
+    <string name="om_swipe_action_delete">Delete</string>
+    <string name="om_swipe_action_delete_desc">Always asks first</string>
+    <string name="om_swipe_action_copy">Copy to the other panel</string>
+    <string name="om_swipe_action_move">Move to the other panel</string>
+    <string name="om_swipe_action_share">Share</string>
+    <string name="om_swipe_action_bookmark">Add to bookmarks</string>
+    <string name="om_swipe_action_menu">Open the file menu</string>
+    <string name="om_swipe_action_properties">Show properties</string>
+</resources>

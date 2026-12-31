@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <string name="settings_external_new_task_title">在独立任务中打开外部文件</string>
+    <string name="settings_external_new_task_summary">从其他应用打开的文件会在最近任务中单独显示，而不是停留在该应用内。</string>
+    <string name="settings_swipe_right_title">从左向右滑动文件</string>
+    <string name="settings_swipe_left_title">从右向左滑动文件</string>
+
+    <string name="om_swipe_action_none">无操作</string>
+    <string name="om_swipe_action_select">选择</string>
+    <string name="om_swipe_action_select_desc">单面板模式下，请在文件图标上滑动来选择</string>
+    <string name="om_swipe_action_delete">删除</string>
+    <string name="om_swipe_action_delete_desc">始终先询问</string>
+    <string name="om_swipe_action_copy">复制到另一面板</string>
+    <string name="om_swipe_action_move">移动到另一面板</string>
+    <string name="om_swipe_action_share">分享</string>
+    <string name="om_swipe_action_bookmark">添加到书签</string>
+    <string name="om_swipe_action_menu">打开文件菜单</string>
+    <string name="om_swipe_action_properties">查看属性</string>
+</resources>

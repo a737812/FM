@@ -1,0 +1,4 @@
+• Split archives open and extract: .7z.001, .zip.001, .z01, .part1.rar and .r00. Tap any part; if one is missing, the app says which
+• A whole RAR is read only once when extracting: much faster with many files
+• New Android settings database editor (Applications > menu), with root or Shizuku, and the value before to restore it
+• The ANDROID_ID of an app can be changed and restored with root (Android 12 to 17)

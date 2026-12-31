@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<resources>
+    <string name="om_so_title">Native library analyzer</string>
+    <string name="om_so_analyze">Analyze / Decompile (r2 + Ghidra)</string>
+    <string name="om_so_plugin_needed">This uses radare2 and Ghidra, which are in the optional plugin r2-decompiler. They are not part of the app, so they take up 0 KB until you install them from the plugin store. After that they work without root and without a connection.</string>
+    <string name="om_so_plugin_off">The plugin r2-decompiler is turned off.</string>
+    <string name="om_so_plugin_missing">The plugin r2-decompiler is not installed or is turned off</string>
+    <string name="om_so_open_store">Open plugin store</string>
+    <string name="om_so_tab_structure">Structure</string>
+    <string name="om_so_tab_functions">Functions</string>
+    <string name="om_so_tab_strings">Strings</string>
+    <string name="om_so_search_functions">Search functions</string>
+    <string name="om_so_search_strings">Search strings</string>
+    <string name="om_so_working">Analyzing… With a big library it can take a few minutes.</string>
+    <string name="om_so_timeout">The analysis took too long and was stopped</string>
+    <string name="om_so_too_big">It is too big to show</string>
+    <string name="om_so_bad_answer">The answer of the plugin cannot be read. Try updating it.</string>
+    <string name="om_so_architecture">Architecture</string>
+    <string name="om_so_format">Format</string>
+    <string name="om_so_byte_order">Byte order</string>
+    <string name="om_so_entry">Entry point</string>
+    <string name="om_so_sections">Sections (%1$d)</string>
+    <string name="om_so_imports">Imports (%1$d)</string>
+    <string name="om_so_exports">Exports (%1$d)</string>
+    <string name="om_so_xrefs_to">Used by (%1$d)</string>
+    <string name="om_so_xrefs_from">Uses (%1$d)</string>
+    <string name="om_so_no_xrefs">No references found</string>
+    <string name="om_so_cut">Only the first part is shown here. The copy button takes all of it.</string>
+</resources>

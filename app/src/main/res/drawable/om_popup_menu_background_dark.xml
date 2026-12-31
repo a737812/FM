@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<!-- Menus with white text whatever the day or night mode: no color here may depend on it. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <shape>
+            <solid android:color="@color/color_surface_dark" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+
+    <!-- Raised over the black behind the viewers. -->
+    <item>
+        <shape>
+            <solid android:color="#1CFFFFFF" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+</layer-list>

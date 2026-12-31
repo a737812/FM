@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SOCKS5 proxy of the remote connections, and logging in to SSH servers. -->
+<resources>
+    <string name="om_remote_proxy_title">SOCKS5 proxy</string>
+    <string name="om_remote_proxy_summary">SSH, Telnet, SFTP, FTP, WebDAV and SMB connections go through this proxy, which also resolves the server names.</string>
+    <string name="om_remote_proxy_enable">Use the proxy</string>
+    <string name="om_remote_proxy_username">User (optional)</string>
+    <string name="om_remote_proxy_password">Password (optional)</string>
+    <string name="om_remote_proxy_password_helper">Stored encrypted with the Android Keystore. SOCKS5 sends it to the proxy unencrypted.</string>
+    <string name="om_remote_proxy_save">Save</string>
+    <string name="om_remote_proxy_test">Test</string>
+    <string name="om_remote_proxy_testing">Connecting to the proxy…</string>
+    <string name="om_remote_proxy_test_ok">The proxy accepts the connection (%1$d ms)</string>
+    <string name="om_remote_proxy_saved_on">New connections will go through %1$s</string>
+    <string name="om_remote_proxy_saved_off">New connections will not use a proxy</string>
+    <string name="om_remote_proxy_error_credentials">A password needs a user, and neither can be longer than 255 bytes</string>
+    <string name="om_remote_proxy_error_proxy_unreachable">Cannot connect to the SOCKS5 proxy</string>
+    <string name="om_remote_proxy_error_timeout">The SOCKS5 proxy did not answer in time</string>
+    <string name="om_remote_proxy_error_protocol">What answers at that address is not a SOCKS5 proxy</string>
+    <string name="om_remote_proxy_error_auth_required">The SOCKS5 proxy asks for a user and password</string>
+    <string name="om_remote_proxy_error_auth_rejected">The SOCKS5 proxy refused the user or password</string>
+    <string name="om_remote_proxy_error_not_allowed">The SOCKS5 proxy does not allow connecting to this server</string>
+    <string name="om_remote_proxy_error_unreachable">The SOCKS5 proxy cannot reach the server</string>
+    <string name="om_remote_proxy_error_refused">The server refused the connection from the SOCKS5 proxy</string>
+    <string name="om_remote_proxy_error_failed">The SOCKS5 proxy could not open the connection</string>
+    <string name="om_remote_error_auth_closed">Authentication failed for %1$s: the server closed the connection (%2$s)</string>
+</resources>

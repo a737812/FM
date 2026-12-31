@@ -1,0 +1,5 @@
+• TTS (DOCX/EPUB/FB2 y PDF, velocidad y motor) + desplazamiento automático en libros
+• Video: lista de carpeta, Anterior/Siguiente, aleatorio, rotación y Seleccionar
+• Editor DEX: acciones de paquete + auto-división Apktool ante límite 64K y fix 512 MB
+• Autocompletado MT en XML/Manifest y Smali
+• Colores en archivos con líneas enormes y regex largas sin fallos

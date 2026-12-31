@@ -1,0 +1,632 @@
+/*
+ * Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
+ * All Rights Reserved.
+ */
+
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-parcelize'
+
+apply from: '../signing.gradle'
+
+
+android {
+    namespace 'me.zhanghai.android.files'
+    buildToolsVersion = '37.0.0'
+    compileSdk = 37
+    compileSdkMinor = 2
+    ndkVersion '30.0.16248370'
+    defaultConfig {
+        applicationId 'com.y.om'
+        minSdk 23
+        // Not supporting the ACCESS_LOCAL_NETWORK runtime permission yet.
+        //noinspection OldTargetApi
+        targetSdk 36
+        // -PomVersionCode / -PomVersionName let CI build an "older" app to test self-updates.
+        versionCode project.hasProperty('omVersionCode') ? project.property('omVersionCode').toInteger() : 277
+        versionName project.hasProperty('omVersionName') ? project.property('omVersionName').toString() : '3.8.38'
+        resValue 'string', 'app_version', versionName + ' (' + versionCode + ')'
+        buildConfigField 'String', 'FILE_PROVIDIER_AUTHORITY', 'APPLICATION_ID + ".file_provider"'
+        resValue 'string', 'app_provider_authority', applicationId + '.app_provider'
+        resValue 'string', 'file_provider_authority', applicationId + '.file_provider'
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_static'
+            }
+        }
+    }
+    buildFeatures {
+        aidl true
+        buildConfig true
+        resValues true
+        viewBinding true
+    }
+    androidResources {
+        generateLocaleConfig true
+        // Only the languages OpenManager itself is translated into. Libraries ship ~85 locales of
+        // their own strings; the extra ~50 only grew resources.arsc (the app is English there).
+        localeFilters += ['en', 'ar', 'bg', 'ca', 'cs', 'da', 'de', 'el', 'es', 'eu', 'fa', 'fi',
+                          'fr', 'gl', 'hu', 'in', 'is', 'it', 'iw', 'ja', 'ko', 'lt', 'nb', 'nl',
+                          'pl', 'pt-rBR', 'pt-rPT', 'ro', 'ru', 'tr', 'uk', 'vi', 'zh-rCN', 'zh-rTW']
+    }
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    externalNativeBuild {
+        cmake {
+            path 'CMakeLists.txt'
+        }
+    }
+    lint {
+        // For "Invalid package reference in library; not included in Android: javax.security.sasl.
+        // Referenced from org.apache.mina.proxy.ProxyAuthException."
+        warning 'InvalidPackage', 'MissingTranslation', 'ExtraTranslation'
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    buildTypes {
+        debug {
+            // Same shrinking as the release, so the E2E (debug builds) tests the code users get.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro', 'proguard-plugins.pro'
+        }
+        release {
+            // Published APK: ARM only (phones). x86/x86_64 (PC emulators, old Intel phones) were
+            // ~2.5 MB of native code nobody installs; the debug build keeps x86_64 for the CI
+            // emulator.
+            ndk {
+                // -PomAllAbis: x86_64 too, for the Baseline Profile run on the CI emulator.
+                if (project.hasProperty('omAllAbis')) {
+                    abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86_64'
+                } else {
+                    abiFilters 'armeabi-v7a', 'arm64-v8a'
+                }
+            }
+            // R8 removes the unused part of the libraries (~half of the dex). See proguard-rules.pro.
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro', 'proguard-plugins.pro'
+            if (signingConfigs.release.storeFile != null && signingConfigs.release.storeFile.exists()) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+        }
+    }
+    // No Google-encrypted dependency metadata block in the APK or bundle (F-Droid, IzzyOnDroid).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+        }
+        resources {
+            excludes += [
+                    // https://github.com/kotlin/kotlinx.coroutines#avoiding-including-the-debug-infrastructure-in-the-resulting-apk
+                    '/DebugProbesKt.bin',
+                    '/META-INF/DEPENDENCIES',
+                    '/META-INF/INDEX.LIST',
+                    'META-INF/*.version',
+                    // What ANTLR's tool writes parsers in other languages with: smali only runs one.
+                    '/org/antlr/codegen/**',
+                    '/org/antlr/tool/templates/**',
+            ]
+            pickFirsts += [
+                    '**/*.txt',
+                    '**/*.xml',
+                    '**/*.properties',
+            ]
+        }
+    }
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+}
+
+repositories {
+    maven {
+        url 'https://jitpack.io'
+    }
+}
+// om-sentinel (native/om-sentinel, Rust): the root sentinel that runs protected scripts and
+// binaries under seccomp + ptrace. Built for every ABI with the NDK's clang as linker and packaged
+// as lib/<abi>/libomsentinel.so, so Android installs it executable in nativeLibraryDir.
+interface OmSentinelServices {
+    @javax.inject.Inject
+    org.gradle.process.ExecOperations getExecOps()
+
+    @javax.inject.Inject
+    org.gradle.api.file.FileSystemOperations getFs()
+}
+def omSentinelServices = objects.newInstance(OmSentinelServices)
+def omSentinelOut = layout.buildDirectory.dir('generated/omSentinel/jniLibs')
+// The NDK of `ndkVersion` (AGP installs it if missing), resolved when the task runs.
+def omSentinelNdk = androidComponents.sdkComponents.ndkDirectory
+android.sourceSets.main.jniLibs.srcDirs += omSentinelOut
+android.sourceSets.test.java.srcDir rootProject.file('tools/java-tools/src')
+// The MCP plugin (tools/mcp) uses the engines of the app: it is compiled with the tests, against it.
+android.sourceSets.test.kotlin.srcDir rootProject.file('tools/mcp/src')
+tasks.register('buildOmSentinel') {
+    def crateDir = rootProject.file('native/om-sentinel')
+    inputs.dir(new File(crateDir, 'src'))
+    inputs.file(new File(crateDir, 'Cargo.toml'))
+    inputs.file(new File(crateDir, 'Cargo.lock'))
+    outputs.dir(omSentinelOut)
+    doLast {
+        def abis = [
+                'arm64-v8a'  : ['aarch64-linux-android', 'aarch64-linux-android'],
+                'armeabi-v7a': ['armv7-linux-androideabi', 'armv7a-linux-androideabi'],
+                'x86_64'     : ['x86_64-linux-android', 'x86_64-linux-android'],
+                'x86'        : ['i686-linux-android', 'i686-linux-android'],
+        ]
+        def home = System.getProperty('user.home')
+        def cargo = new File(home, '.cargo/bin/cargo').exists() ? new File(home, '.cargo/bin/cargo').path : 'cargo'
+        def rustup = new File(home, '.cargo/bin/rustup').exists() ? new File(home, '.cargo/bin/rustup').path : 'rustup'
+        def ndk = omSentinelNdk.get().asFile
+        def host = org.gradle.internal.os.OperatingSystem.current().isMacOsX() ? 'darwin-x86_64' : 'linux-x86_64'
+        def bin = new File(ndk, "toolchains/llvm/prebuilt/${host}/bin")
+        def api = android.defaultConfig.minSdk
+        omSentinelServices.execOps.exec {
+            commandLine([rustup, 'target', 'add'] + abis.values().collect { it[0] })
+        }
+        abis.each { abi, t ->
+            def triple = t[0]
+            def envName = triple.toUpperCase().replace('-', '_')
+            omSentinelServices.execOps.exec {
+                workingDir crateDir
+                environment "CARGO_TARGET_${envName}_LINKER", new File(bin, "${t[1]}${api}-clang").path
+                environment "CARGO_TARGET_${envName}_AR", new File(bin, 'llvm-ar').path
+                commandLine cargo, 'build', '--release', '--locked', '--target', triple
+            }
+            def outDir = omSentinelOut.get().dir(abi).asFile
+            outDir.mkdirs()
+            omSentinelServices.fs.copy {
+                from new File(crateDir, "target/${triple}/release/om-sentinel")
+                into outDir
+                rename { 'libomsentinel.so' }
+            }
+        }
+    }
+}
+// om-extract (native/om-extract, Rust): unified native core bundling extractor/walker, vault
+// (.om4 engine), terminal PTY (replacing term.c), safe AXML/ARSC parser, and om-box tools.
+// Packaged as lib/<abi>/libomextract.so (loaded through JNI) plus tiny ~6 KB C launchers
+// (libomextractbin.so and libom_box.so) that dlopen libomextract.so for root/terminal shells.
+def omExtractOut = layout.buildDirectory.dir('generated/omExtract/jniLibs')
+android.sourceSets.main.jniLibs.srcDirs += omExtractOut
+tasks.register('buildOmExtract') {
+    def crateDir = rootProject.file('native/om-extract')
+    def vaultDir = rootProject.file('native/om-vault')
+    def boxDir = rootProject.file('native/om-box')
+    def krakatauDir = rootProject.file('native/krakatau2')
+    def launcherSrc = rootProject.file('native/om-launcher/om_launcher.c')
+    def attrsTxt = rootProject.file('app/src/main/resources/me/zhanghai/android/files/file/android_attrs.txt')
+    inputs.dir(new File(crateDir, 'src'))
+    inputs.file(new File(crateDir, 'Cargo.toml'))
+    inputs.file(new File(crateDir, 'Cargo.lock'))
+    inputs.dir(new File(vaultDir, 'src'))
+    inputs.file(new File(vaultDir, 'Cargo.toml'))
+    inputs.dir(new File(boxDir, 'src'))
+    inputs.file(new File(boxDir, 'Cargo.toml'))
+    inputs.dir(new File(krakatauDir, 'src'))
+    inputs.file(new File(krakatauDir, 'Cargo.toml'))
+    inputs.file(launcherSrc)
+    inputs.file(attrsTxt)
+    outputs.dir(omExtractOut)
+    doLast {
+        def abis = [
+                'arm64-v8a'  : ['aarch64-linux-android', 'aarch64-linux-android'],
+                'armeabi-v7a': ['armv7-linux-androideabi', 'armv7a-linux-androideabi'],
+                'x86_64'     : ['x86_64-linux-android', 'x86_64-linux-android'],
+                'x86'        : ['i686-linux-android', 'i686-linux-android'],
+        ]
+        def home = System.getProperty('user.home')
+        def cargo = new File(home, '.cargo/bin/cargo').exists() ? new File(home, '.cargo/bin/cargo').path : 'cargo'
+        def rustup = new File(home, '.cargo/bin/rustup').exists() ? new File(home, '.cargo/bin/rustup').path : 'rustup'
+        def ndk = omSentinelNdk.get().asFile
+        def host = org.gradle.internal.os.OperatingSystem.current().isMacOsX() ? 'darwin-x86_64' : 'linux-x86_64'
+        def bin = new File(ndk, "toolchains/llvm/prebuilt/${host}/bin")
+        def api = android.defaultConfig.minSdk
+        omSentinelServices.execOps.exec {
+            commandLine([rustup, 'target', 'add'] + abis.values().collect { it[0] })
+        }
+        abis.each { abi, t ->
+            def triple = t[0]
+            def envName = triple.toUpperCase().replace('-', '_')
+            def clang = new File(bin, "${t[1]}${api}-clang").path
+            omSentinelServices.execOps.exec {
+                workingDir crateDir
+                environment "CARGO_TARGET_${envName}_LINKER", clang
+                environment "CARGO_TARGET_${envName}_AR", new File(bin, 'llvm-ar').path
+                // C parts of crates (BLAKE3's NEON/SSE code) build with the NDK's clang too.
+                environment "CC_${triple.replace('-', '_')}", clang
+                environment "AR_${triple.replace('-', '_')}", new File(bin, 'llvm-ar').path
+                // 16 KB pages (Android 15+ devices that use them).
+                environment "CARGO_TARGET_${envName}_RUSTFLAGS", '-C link-arg=-Wl,-z,max-page-size=16384'
+                commandLine cargo, 'build', '--release', '--locked', '--lib', '--target', triple
+            }
+            def outDir = omExtractOut.get().dir(abi).asFile
+            outDir.mkdirs()
+            omSentinelServices.fs.copy {
+                from new File(crateDir, "target/${triple}/release/libomextract.so")
+                into outDir
+            }
+            def extractLauncher = new File(outDir, 'libomextractbin.so')
+            omSentinelServices.execOps.exec {
+                commandLine clang, '-Os', '-fPIE', '-pie', '-Wall', '-Werror',
+                        '-Wl,-z,max-page-size=16384', '-Wl,--gc-sections', '-s',
+                        '-o', extractLauncher.path, launcherSrc.path, '-ldl'
+            }
+            omSentinelServices.fs.copy {
+                from extractLauncher
+                into outDir
+                rename { 'libom_box.so' }
+            }
+        }
+    }
+}
+// om-py (native/om-py, PocketPy v2.2.1 MIT): ~470 KB native Python 3 runner compiled as
+// lib/<abi>/libom_py.so (16 KB page aligned, no root/Termux needed, W^X safe in nativeLibraryDir).
+def omPyOut = layout.buildDirectory.dir('generated/omPy/jniLibs')
+android.sourceSets.main.jniLibs.srcDirs += omPyOut
+tasks.register('buildOmPy') {
+    def pyDir = rootProject.file('native/om-py')
+    def mainSrc = new File(pyDir, 'om_py_main.c')
+    def pkSrc = new File(pyDir, 'pocketpy.c')
+    def pkHdr = new File(pyDir, 'pocketpy.h')
+    inputs.file(mainSrc)
+    inputs.file(pkSrc)
+    inputs.file(pkHdr)
+    outputs.dir(omPyOut)
+    doLast {
+        def abis = [
+                'arm64-v8a'  : 'aarch64-linux-android',
+                'armeabi-v7a': 'armv7a-linux-androideabi',
+                'x86_64'     : 'x86_64-linux-android',
+                'x86'        : 'i686-linux-android',
+        ]
+        def ndk = omSentinelNdk.get().asFile
+        def host = org.gradle.internal.os.OperatingSystem.current().isMacOsX() ? 'darwin-x86_64' : 'linux-x86_64'
+        def bin = new File(ndk, "toolchains/llvm/prebuilt/${host}/bin")
+        def api = android.defaultConfig.minSdk
+        abis.each { abi, clangPrefix ->
+            def clang = new File(bin, "${clangPrefix}${api}-clang").path
+            def outDir = omPyOut.get().dir(abi).asFile
+            outDir.mkdirs()
+            def outBin = new File(outDir, 'libom_py.so')
+            omSentinelServices.execOps.exec {
+                commandLine clang, '-Os', '-fPIE', '-pie', '-DNDEBUG', '-std=c11',
+                        '-ffunction-sections', '-fdata-sections',
+                        '-Wl,-z,max-page-size=16384', '-Wl,--gc-sections', '-s',
+                        '-I', pyDir.path,
+                        '-o', outBin.path, mainSrc.path, pkSrc.path, '-lm', '-ldl'
+            }
+        }
+    }
+}
+// om-proot (native/om-proot, PRoot from Termux + talloc, GPL-2.0+/LGPL-3.0+): ~350 KB that run the
+// Linux tools of the plugins (Alpine, opencode, uv...) without root. Android 10+ only runs programs
+// from nativeLibraryDir, so proot and its loader are packaged as lib/<abi>/libom_proot*.so.
+def omProotOut = layout.buildDirectory.dir('generated/omProot/jniLibs')
+android.sourceSets.main.jniLibs.srcDirs += omProotOut
+tasks.register('buildOmProot') {
+    def srcDir = rootProject.file('native/om-proot')
+    inputs.dir(srcDir)
+    outputs.dir(omProotOut)
+    doLast {
+        // 64-bit only, like the tools.
+        def abis = [
+                'arm64-v8a': 'aarch64-linux-android',
+                'x86_64'   : 'x86_64-linux-android',
+        ]
+        def ndk = omSentinelNdk.get().asFile
+        def host = org.gradle.internal.os.OperatingSystem.current().isMacOsX() ? 'darwin-x86_64' : 'linux-x86_64'
+        def bin = new File(ndk, "toolchains/llvm/prebuilt/${host}/bin")
+        // proot needs getifaddrs(), new in Android 7: OmLinux does not offer the tools before.
+        def api = 24
+        abis.each { abi, clangPrefix ->
+            omSentinelServices.execOps.exec {
+                commandLine 'sh', new File(srcDir, 'build.sh').path,
+                        new File(bin, "${clangPrefix}${api}-clang").path,
+                        new File(bin, 'llvm-readelf').path,
+                        omProotOut.get().dir(abi).asFile.path
+            }
+        }
+    }
+}
+// om-kernel (native/om-kernel, Rust + eBPF): what an app does, seen from inside the kernel with
+// root. Only for 64 bits, packaged as lib/<abi>/libomkernel.so.
+def omKernelOut = layout.buildDirectory.dir('generated/omKernel/jniLibs')
+android.sourceSets.main.jniLibs.srcDirs += omKernelOut
+tasks.register('buildOmKernel') {
+    def crateDir = rootProject.file('native/om-kernel')
+    inputs.dir(new File(crateDir, 'src'))
+    inputs.dir(new File(crateDir, 'bpf'))
+    inputs.file(new File(crateDir, 'Cargo.toml'))
+    inputs.file(new File(crateDir, 'Cargo.lock'))
+    inputs.file(new File(crateDir, 'build.sh'))
+    outputs.dir(omKernelOut)
+    doLast {
+        def host = org.gradle.internal.os.OperatingSystem.current().isMacOsX() ? 'darwin-x86_64' : 'linux-x86_64'
+        omSentinelServices.execOps.exec {
+            commandLine 'bash', new File(crateDir, 'build.sh').path,
+                    new File(omSentinelNdk.get().asFile, "toolchains/llvm/prebuilt/${host}/bin").path,
+                    android.defaultConfig.minSdk.toString(), omKernelOut.get().asFile.path
+        }
+    }
+}
+// om-mem (native/om-mem, Rust): reads the memory of a running app, with root. Read only. Packaged
+// as lib/<abi>/libommem.so, so Android installs it executable in nativeLibraryDir.
+def omMemOut = layout.buildDirectory.dir('generated/omMem/jniLibs')
+android.sourceSets.main.jniLibs.srcDirs += omMemOut
+tasks.register('buildOmMem') {
+    def crateDir = rootProject.file('native/om-mem')
+    inputs.dir(new File(crateDir, 'src'))
+    inputs.file(new File(crateDir, 'Cargo.toml'))
+    inputs.file(new File(crateDir, 'Cargo.lock'))
+    outputs.dir(omMemOut)
+    doLast {
+        def abis = [
+                'arm64-v8a'  : ['aarch64-linux-android', 'aarch64-linux-android'],
+                'armeabi-v7a': ['armv7-linux-androideabi', 'armv7a-linux-androideabi'],
+                'x86_64'     : ['x86_64-linux-android', 'x86_64-linux-android'],
+                'x86'        : ['i686-linux-android', 'i686-linux-android'],
+        ]
+        def home = System.getProperty('user.home')
+        def cargo = new File(home, '.cargo/bin/cargo').exists() ? new File(home, '.cargo/bin/cargo').path : 'cargo'
+        def rustup = new File(home, '.cargo/bin/rustup').exists() ? new File(home, '.cargo/bin/rustup').path : 'rustup'
+        def ndk = omSentinelNdk.get().asFile
+        def host = org.gradle.internal.os.OperatingSystem.current().isMacOsX() ? 'darwin-x86_64' : 'linux-x86_64'
+        def bin = new File(ndk, "toolchains/llvm/prebuilt/${host}/bin")
+        def api = android.defaultConfig.minSdk
+        omSentinelServices.execOps.exec {
+            commandLine([rustup, 'target', 'add'] + abis.values().collect { it[0] })
+        }
+        abis.each { abi, t ->
+            def triple = t[0]
+            def envName = triple.toUpperCase().replace('-', '_')
+            omSentinelServices.execOps.exec {
+                workingDir crateDir
+                environment "CARGO_TARGET_${envName}_LINKER", new File(bin, "${t[1]}${api}-clang").path
+                environment "CARGO_TARGET_${envName}_AR", new File(bin, 'llvm-ar').path
+                environment "CARGO_TARGET_${envName}_RUSTFLAGS", '-C link-arg=-Wl,-z,max-page-size=16384'
+                commandLine cargo, 'build', '--release', '--locked', '--target', triple
+            }
+            def outDir = omMemOut.get().dir(abi).asFile
+            outDir.mkdirs()
+            omSentinelServices.fs.copy {
+                from new File(crateDir, "target/${triple}/release/om-mem")
+                into outDir
+                rename { 'libommem.so' }
+            }
+        }
+    }
+}
+// om-fw (native/om-fw, Rust): the firewall of the apps and their sockets, with root. Packaged as
+// lib/<abi>/libomfw.so, so Android installs it executable in nativeLibraryDir.
+def omFwOut = layout.buildDirectory.dir('generated/omFw/jniLibs')
+android.sourceSets.main.jniLibs.srcDirs += omFwOut
+tasks.register('buildOmFw') {
+    def crateDir = rootProject.file('native/om-fw')
+    inputs.dir(new File(crateDir, 'src'))
+    inputs.file(new File(crateDir, 'Cargo.toml'))
+    inputs.file(new File(crateDir, 'Cargo.lock'))
+    outputs.dir(omFwOut)
+    doLast {
+        def abis = [
+                'arm64-v8a'  : ['aarch64-linux-android', 'aarch64-linux-android'],
+                'armeabi-v7a': ['armv7-linux-androideabi', 'armv7a-linux-androideabi'],
+                'x86_64'     : ['x86_64-linux-android', 'x86_64-linux-android'],
+        ]
+        def home = System.getProperty('user.home')
+        def cargo = new File(home, '.cargo/bin/cargo').exists() ? new File(home, '.cargo/bin/cargo').path : 'cargo'
+        def rustup = new File(home, '.cargo/bin/rustup').exists() ? new File(home, '.cargo/bin/rustup').path : 'rustup'
+        def ndk = omSentinelNdk.get().asFile
+        def host = org.gradle.internal.os.OperatingSystem.current().isMacOsX() ? 'darwin-x86_64' : 'linux-x86_64'
+        def bin = new File(ndk, "toolchains/llvm/prebuilt/${host}/bin")
+        def api = android.defaultConfig.minSdk
+        omSentinelServices.execOps.exec {
+            commandLine([rustup, 'target', 'add'] + abis.values().collect { it[0] })
+        }
+        abis.each { abi, t ->
+            def triple = t[0]
+            def envName = triple.toUpperCase().replace('-', '_')
+            omSentinelServices.execOps.exec {
+                workingDir crateDir
+                environment "CARGO_TARGET_${envName}_LINKER", new File(bin, "${t[1]}${api}-clang").path
+                environment "CARGO_TARGET_${envName}_AR", new File(bin, 'llvm-ar').path
+                environment "CARGO_TARGET_${envName}_RUSTFLAGS", '-C link-arg=-Wl,-z,max-page-size=16384'
+                commandLine cargo, 'build', '--release', '--locked', '--target', triple
+            }
+            def outDir = omFwOut.get().dir(abi).asFile
+            outDir.mkdirs()
+            omSentinelServices.fs.copy {
+                from new File(crateDir, "target/${triple}/release/om-fw")
+                into outDir
+                rename { 'libomfw.so' }
+            }
+        }
+    }
+}
+// Only the APK needs them (unit tests do not): before the native libraries are merged.
+tasks.configureEach { task ->
+    if (task.name.startsWith('merge') && task.name.endsWith('JniLibFolders')) {
+        task.dependsOn 'buildOmSentinel'
+        task.dependsOn 'buildOmExtract'
+        task.dependsOn 'buildOmPy'
+        task.dependsOn 'buildOmProot'
+        task.dependsOn 'buildOmKernel'
+        task.dependsOn 'buildOmMem'
+        task.dependsOn 'buildOmFw'
+    }
+}
+
+dependencies {
+    // We need
+    // https://github.com/bitfireAT/dav4jvm/commit/c1bc14348831bcdb00f3a6eec4859b81c7dc3728 , but we
+    // don't want
+    // https://github.com/bitfireAT/dav4jvm/commit/37c2bde745b166383efe108568506c8905723d91 .
+    implementation('com.github.bitfireAT:dav4jvm:02fe1a95e6b86e323bec3784d7d2fe2d4081dde6') {
+        exclude group: 'org.ogce', module: 'xpp3'
+    }
+    implementation 'com.github.chrisbanes:PhotoView:2.3.0'
+    // Video player: hardware decoding with fallback, SurfaceView output (no UI module, own controls).
+    implementation 'androidx.media3:media3-exoplayer:1.11.1'
+    implementation 'androidx.media3:media3-session:1.11.1'
+    // Vault: the player's controls, HEVC re-encoding of imported videos, fingerprint unlock.
+    implementation 'androidx.media3:media3-ui:1.11.1'
+    implementation 'androidx.media3:media3-datasource:1.11.1'
+    implementation 'androidx.media3:media3-transformer:1.11.1'
+    implementation 'androidx.biometric:biometric:1.1.0'
+    implementation 'com.github.topjohnwu.libsu:service:5.2.2'
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    // Code editor engine (LGPL-2.1): draws only the visible lines, fast on huge files.
+    implementation 'io.github.Rosemoe.sora-editor:editor:0.23.6'
+
+    // kotlinx-coroutines-android depends on kotlin-stdlib-jdk8
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
+    def kotlinx_coroutines_version = '1.11.0'
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$kotlinx_coroutines_version"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$kotlinx_coroutines_version"
+
+    implementation 'androidx.activity:activity-ktx:1.13.0'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'androidx.core:core-ktx:1.19.1'
+    // Installs the Baseline Profile (src/main/baseline-prof.txt) on phones that did not get the app from Play.
+    implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
+    implementation 'androidx.drawerlayout:drawerlayout:1.2.0'
+    implementation 'androidx.exifinterface:exifinterface:1.4.2'
+    implementation 'androidx.fragment:fragment-ktx:1.9.1'
+    def androidx_lifecycle_version = '2.11.0'
+    implementation "androidx.lifecycle:lifecycle-common-java8:$androidx_lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-livedata-ktx:$androidx_lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-process:$androidx_lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$androidx_lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$androidx_lifecycle_version"
+    implementation 'androidx.preference:preference-ktx:1.2.1'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
+    implementation 'com.google.android.material:material:1.14.0'
+
+    implementation 'com.caverock:androidsvg-aar:1.4'
+    implementation 'com.davemorrissey.labs:subsampling-scale-image-view-androidx:3.10.0'
+    implementation 'com.drakeet.drawer:drawer:1.0.3'
+    implementation 'com.h6ah4i.android.materialshadowninepatch:materialshadowninepatch:1.0.0'
+    implementation 'com.h6ah4i.android.widget.advrecyclerview:advrecyclerview:1.0.0'
+    // SMBJ 0.12.0 broke anonymous authentication: https://github.com/hierynomus/smbj/issues/792 ,
+    // and it's still an issue in 0.14.0 according to
+    // https://github.com/hierynomus/smbj/issues/792#issuecomment-2548018378 .
+    //noinspection NewerVersionAvailable
+    implementation ('com.hierynomus:smbj:0.11.5') {
+        // org.bouncycastle:bcprov-jdk15on uses bytecode version unsupported by Jetifier, so use
+        // org.bouncycastle:bcprov-jdk15to18 instead.
+        exclude group: 'org.bouncycastle', module: 'bcprov-jdk15on'
+    }
+    // Comes with SMBJ, and OmNtlmAuthenticator uses it.
+    implementation 'com.hierynomus:asn-one:0.6.0'
+    def bouncy_castle_version = '1.86'
+    implementation "org.bouncycastle:bcprov-jdk15to18:$bouncy_castle_version"
+    implementation ('com.hierynomus:sshj:0.40.0') {
+        exclude group: 'org.bouncycastle', module: 'bcprov-jdk18on'
+        exclude group: 'org.bouncycastle', module: 'bcpkix-jdk18on'
+    }
+    implementation "org.bouncycastle:bcpkix-jdk15to18:$bouncy_castle_version"
+    implementation 'com.android.tools.build:apksig:9.4.1'
+    implementation 'com.leinardi.android:speed-dial:3.3.0'
+    implementation ('com.rapid7.client:dcerpc:0.12.13') {
+        // SMBJ-RPC depends on the JRE flavor of Guava which targets Java 8.
+        exclude group: 'com.google.guava', module: 'guava'
+        // Prevent promotion of SMBJ version to 0.12.2.
+        exclude group: 'com.hierynomus', module: 'smbj'
+        exclude group: 'org.bouncycastle', module: 'bcprov-jdk18on'
+    }
+    implementation 'com.google.guava:guava:33.7.1-android'
+    // Guava conflicts with com.google.guava:listenablefuture:1.0 pulled in by AndroidX Core
+    implementation 'com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava'
+    implementation 'com.takisoft.preferencex:preferencex:1.1.0'
+    implementation 'commons-net:commons-net:3.13.0'
+    // LicensesDialog 2.2.0 pulls in androidx.webkit and uses setForceDark() instead of correctly
+    // setting colors.
+    //noinspection NewerVersionAvailable
+    implementation 'de.psdev.licensesdialog:licensesdialog:2.1.0'
+    // dev.chrisbanesinsetter:insetter:0.6.0 makes inset unstable when entering immersive.
+    implementation 'dev.chrisbanes:insetter-ktx:0.3.1'
+    implementation 'dev.rikka.rikkax.preference:simplemenu-preference:1.0.3'
+    def shizuku_version = '13.1.5'
+    implementation "dev.rikka.shizuku:api:$shizuku_version"
+    implementation "dev.rikka.shizuku:provider:$shizuku_version"
+    // Installs APKs as the device owner (Settings > Install APKs with > Dhizuku).
+    implementation 'io.github.iamr0s:Dhizuku-API:2.9.0'
+    // Only for the hidden constructor and fields of PackageInstaller that Dhizuku needs.
+    implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.2'
+    implementation ('eu.agno3.jcifs:jcifs-ng:2.1.10') {
+        exclude group: 'org.bouncycastle', module: 'bcprov-jdk18on'
+    }
+    implementation platform('io.coil-kt:coil-bom:2.7.0')
+    implementation 'io.coil-kt:coil'
+    implementation 'io.coil-kt:coil-gif'
+    implementation 'io.coil-kt:coil-svg'
+    implementation 'io.coil-kt:coil-video'
+    implementation 'me.zhanghai.android.appiconloader:appiconloader:1.5.0'
+    implementation 'me.zhanghai.android.fastscroll:library:1.3.0'
+    implementation 'me.zhanghai.android.foregroundcompat:library:1.0.2'
+    implementation 'me.zhanghai.android.libarchive:library:1.1.7'
+    implementation 'me.zhanghai.android.libselinux:library:2.1.1'
+    implementation 'me.zhanghai.android.retrofile:library:1.2.0'
+    implementation 'me.zhanghai.android.systemuihelper:library:1.0.0'
+    // CVE-2024-52046: ftpserver-core depends on mina-core. MINA 2.1.4+ is incompatible before
+    // API 24 (DIRMINA-1123, DIRMINA-1130), while standard 2.1.3 contains CVE-2024-52046 in
+    // ObjectSerializationDecoder. We exclude the transitive mina-core dependency and provide
+    // app/libs/mina-core-2.1.3-sanitized.jar where org.apache.mina.filter.codec.serialization.*
+    // has been permanently stripped, eliminating the RCE gadget while preserving API < 24 compatibility.
+    implementation ('org.apache.ftpserver:ftpserver-core:1.2.1') {
+        exclude group: 'org.apache.mina', module: 'mina-core'
+    }
+    // Also a dependency of jCIFS-NG.
+    implementation 'org.slf4j:slf4j-android:1.7.36'
+    // QR codes of the FTP server address (Nayuki's encoder: one small class, no Android deps).
+    implementation 'io.nayuki:qrcodegen:1.8.0'
+    // Markdown preview: the parser and GitHub's tables, strikethrough, task lists and bare links.
+    def commonmark_version = '0.33.0'
+    implementation "org.commonmark:commonmark:$commonmark_version"
+    implementation "org.commonmark:commonmark-ext-gfm-tables:$commonmark_version"
+    implementation "org.commonmark:commonmark-ext-gfm-strikethrough:$commonmark_version"
+    implementation "org.commonmark:commonmark-ext-task-list-items:$commonmark_version"
+    implementation "org.commonmark:commonmark-ext-autolink:$commonmark_version"
+
+    // Dex Editor Plus: smali-dexlib2, smali-baksmali, and smali
+    def smali_version = '3.0.9'
+    implementation ("com.android.tools.smali:smali-dexlib2:$smali_version") {
+        exclude group: 'com.google.guava', module: 'guava'
+    }
+    implementation ("com.android.tools.smali:smali-baksmali:$smali_version") {
+        exclude group: 'com.google.guava', module: 'guava'
+    }
+    implementation ("com.android.tools.smali:smali:$smali_version") {
+        exclude group: 'com.google.guava', module: 'guava'
+    }
+
+    testImplementation 'junit:junit:4.13.2'
+    // The Java tools plugin (tools/java-tools), which the app downloads: the JVM tests use its source.
+    testImplementation('de.femtopedia.dex2jar:dex-translator:2.4.39') {
+        exclude group: 'de.femtopedia.dex2jar', module: 'd2j-external'
+        exclude group: 'de.femtopedia.dex2jar', module: 'd2j-base-cmd'
+        exclude group: 'org.ow2.asm', module: 'asm-util'
+    }
+    testImplementation 'org.ow2.asm:asm:9.11.1'
+    testImplementation 'org.benf:cfr:0.152'
+    testImplementation 'com.android.tools:r8:8.13.19'
+    // The real org.json for JVM tests (android.jar only has stubs that throw).
+    testImplementation 'org.json:json:20240303'
+}
+

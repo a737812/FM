@@ -1,0 +1,5 @@
+• TTS read aloud (DOCX/EPUB/FB2/PDF, speed & engine picker) + book auto-scroll
+• Video player: folder playlist, prev/next, shuffle, auto-rotate & Select
+• DEX package actions & Apktool auto-split on 64K DEX overflow + 512 MB fix
+• MT-style XML/Manifest & Smali autocomplete
+• Keep syntax colors on huge-line files; long regex fix

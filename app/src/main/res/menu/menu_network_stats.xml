@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_refresh"
+        android:title="@string/refresh"
+        app:showAsAction="ifRoom"
+        android:icon="@drawable/reset_icon_white_24dp" />
+
+    <item
+        android:id="@+id/action_close_all"
+        android:title="@string/om_net_close_all"
+        app:showAsAction="ifRoom"
+        android:icon="@drawable/close_icon_white_24dp" />
+</menu>

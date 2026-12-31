@@ -1,0 +1,3 @@
+• Programas de los plugins: en NetVex y Antigravity, Actualizar solo aparece si hay una versión nueva
+• Desinstalar cierra el programa y borra todo lo que guardó, también Alpine Linux si nada más lo usa
+• NetVex da créditos a su autor, drag-team

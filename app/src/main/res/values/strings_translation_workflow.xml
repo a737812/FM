@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<resources>
+    <string name="om_trans_import">Import translations…</string>
+    <string name="om_trans_export">Export translations…</string>
+    <string name="om_trans_exported_format">Exported %1$d texts (%2$d untranslated):\n%3$s</string>
+    <string name="om_trans_imported_format">Imported: %1$d. Already translated: %2$d. Left out because %%s, {0} or the tags did not match: %3$d</string>
+    <string name="om_trans_import_empty">There is nothing translated in the file.</string>
+    <string name="om_trans_none_in_folder">There are no .json, .csv, .txt or .mtd files in:\n%1$s</string>
+    <string name="om_trans_selected_format">%1$d selected</string>
+    <string name="om_trans_translate_selected">Translate selected</string>
+    <string name="om_trans_dict_first">Dictionary first: %1$s ▾</string>
+    <string name="om_trans_dict_none">None</string>
+    <string name="om_trans_dict_inside">Also replace words and phrases inside longer texts</string>
+    <string name="om_trans_dict_rules">A line of the dictionary can also be partial:word=translation, for a word inside a text, or regex:(\\d+) files=$1 archivos, for a regular expression.</string>
+    <string name="om_trans_dict_used_format">From the dictionary: %1$d</string>
+    <string name="om_trans_dict_ignored_format">Regular expressions ignored because they are invalid or too slow: %1$d</string>
+</resources>

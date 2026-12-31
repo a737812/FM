@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        android:title="@string/search"
+        app:showAsAction="always|collapseActionView"
+        android:icon="@drawable/search_icon_control_normal_24dp"
+        app:actionViewClass="androidx.appcompat.widget.SearchView" />
+
+    <item
+        android:id="@+id/action_refresh"
+        android:title="@string/refresh"
+        app:showAsAction="ifRoom"
+        android:icon="@drawable/reset_icon_white_24dp" />
+
+    <item
+        android:id="@+id/action_log_connections"
+        android:title="@string/om_net_log_background"
+        app:showAsAction="never"
+        android:checkable="true" />
+
+    <item
+        android:id="@+id/action_offline"
+        android:title="@string/om_net_offline"
+        app:showAsAction="never"
+        android:checkable="true" />
+
+    <item
+        android:id="@+id/action_blocklists"
+        android:title="@string/om_bl_title"
+        app:showAsAction="never" />
+</menu>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+<resources>
+    <string name="om_dex_trans_mode">DEX 翻译模式</string>
+    <string name="om_dex_trans_mode_desc">翻译写在代码中的文本，支持自动翻译</string>
+    <string name="om_dex_trans_scope_text">仅可翻译 (%1$d)</string>
+    <string name="om_dex_trans_scope_all">显示全部字符串 (%1$d)</string>
+    <string name="om_dex_trans_warning">⚠ 代码可能把字符串用作键或进行比较，修改后可能影响应用的运行。请先查看它的使用位置。</string>
+    <string name="om_dex_trans_technical_warning">⚠ 这看起来是键或技术值，而不是给用户看的文本。修改它可能导致应用无法正常运行。</string>
+    <string name="om_dex_trans_used_format">使用 %1$d 次 · %2$s → %3$s()</string>
+    <string name="om_dex_trans_no_strings">此 DEX 的代码没有使用任何字符串。</string>
+    <string name="om_dex_trans_unsafe_title">格式标记已改变</string>
+    <string name="om_dex_trans_unsafe_message">格式标记与原文不同的翻译：%1$d 条。应用显示它们时可能会崩溃。</string>
+    <string name="om_dex_trans_unsafe_skip">保存其余翻译</string>
+    <string name="om_dex_trans_unsafe_save">全部保存</string>
+    <string name="om_dex_trans_no_reply">翻译服务没有响应，请检查网络连接。</string>
+</resources>

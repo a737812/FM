@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <string name="settings_drawer_swipe_title">Swipe right to open the side menu</string>
+    <string name="settings_drawer_swipe_summary">From anywhere in the file list, in either panel. The action chosen below for swiping a file from left to right stops working (by default, selecting it): swipe across its icon instead. While files are selected, swiping goes on selecting. With one panel at a time, the swipe goes back to the first panel before it opens the menu. At the edge of the screen, Android\'s back gesture comes first.</string>
+</resources>

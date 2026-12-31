@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="title">OpenManager: gestor de archivos y editor de APK Android</title>
+  <meta name="description" data-i18n-content="desc" content="Gestor de archivos Android de doble panel, alternativa de código abierto a MT Manager. Editor APK y DEX/Smali, SMB, SFTP, WebDAV, root y Shizuku. Sin anuncios.">
+  <meta property="og:image:alt" data-i18n-content="og_alt" content="Logo de OpenManager junto a dos móviles con el editor Smali y el menú de herramientas">
+  <!-- build:head (tools/web-build.mjs adds the canonical, the languages, the social tags and the structured data) -->
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="image" href="screenshots/01_home_dark.webp" imagesrcset="screenshots/01_home_dark.webp 540w, screenshots/hd/01_home_dark.webp 1080w" imagesizes="300px" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=370">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="flag-mx" viewBox="0 0 30 20"><rect width="10" height="20" fill="#006847"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce1126"/><circle cx="15" cy="10" r="3.1" fill="#8c5a2b"/><path d="M12.4 11.6q2.6 2.2 5.2 0" stroke="#006847" stroke-width="1" fill="none"/></symbol>
+  <symbol id="flag-us" viewBox="0 0 30 20"><rect width="30" height="20" fill="#b22234"/><rect y="1.538" width="30" height="1.538" fill="#fff"/><rect y="4.615" width="30" height="1.538" fill="#fff"/><rect y="7.692" width="30" height="1.538" fill="#fff"/><rect y="10.769" width="30" height="1.538" fill="#fff"/><rect y="13.846" width="30" height="1.538" fill="#fff"/><rect y="16.923" width="30" height="1.538" fill="#fff"/><rect width="13" height="10.769" fill="#3c3b6e"/></symbol>
+  <symbol id="flag-cn" viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><polygon points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07" fill="#ffde00"/><g fill="#ffde00"><circle cx="10" cy="2" r=".7"/><circle cx="12" cy="4" r=".7"/><circle cx="12" cy="7" r=".7"/><circle cx="10" cy="9" r=".7"/></g></symbol>
+  <symbol id="flag-ru" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="6.667" width="30" height="6.667" fill="#0039a6"/><rect y="13.333" width="30" height="6.667" fill="#d52b1e"/></symbol>
+  <symbol id="flag-br" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.4,10 15,17.8 2.6,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.4" fill="#002776"/><path d="M10.8 9.1q4.4-1.2 8.4 1.6" stroke="#fff" stroke-width=".7" fill="none"/></symbol>
+  <symbol id="flag-id" viewBox="0 0 30 20"><rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/></symbol>
+  <symbol id="flag-vn" viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><polygon points="15.00,4.00 16.35,8.15 20.71,8.15 17.18,10.71 18.53,14.85 15.00,12.29 11.47,14.85 12.82,10.71 9.29,8.15 13.65,8.15" fill="#ffcd00"/></symbol>
+  <symbol id="flag-fr" viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></symbol>
+  <symbol id="flag-de" viewBox="0 0 30 20"><rect width="30" height="6.667" fill="#000"/><rect y="6.667" width="30" height="6.667" fill="#dd0000"/><rect y="13.333" width="30" height="6.667" fill="#ffce00"/></symbol>
+  <symbol id="flag-it" viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></symbol>
+  <symbol id="flag-jp" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></symbol>
+  <symbol id="flag-kr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="rotate(33.7 15 10)"><path d="M10 10a5 5 0 0 1 10 0z" fill="#cd2e3a"/><path d="M10 10a5 5 0 0 0 10 0z" fill="#0047a0"/><circle cx="12.5" cy="10" r="2.5" fill="#cd2e3a"/><circle cx="17.5" cy="10" r="2.5" fill="#0047a0"/></g><g stroke="#000" stroke-width="1"><path d="M4 5.2l2.6-3.4M5.2 6l2.6-3.4M6.4 6.8l2.6-3.4M21 3.4l2.6 3.4M22.2 2.6l2.6 3.4M23.4 1.8l2.6 3.4M4 14.8l2.6 3.4M5.2 14l2.6 3.4M6.4 13.2l2.6 3.4M21 16.6l2.6-3.4M22.2 17.4l2.6-3.4M23.4 18.2l2.6-3.4"/></g></symbol>
+  <symbol id="flag-tr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.5" cy="10" r="5" fill="#fff"/><circle cx="12.75" cy="10" r="4" fill="#e30a17"/><polygon points="16.20,10.00 17.83,9.44 17.86,7.72 18.89,9.10 20.54,8.59 19.55,10.00 20.54,11.41 18.89,10.90 17.86,12.28 17.83,10.56" fill="#fff"/></symbol>
+  <symbol id="flag-pl" viewBox="0 0 30 20"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/></symbol>
+  <symbol id="flag-ua" viewBox="0 0 30 20"><rect width="30" height="10" fill="#0057b7"/><rect y="10" width="30" height="10" fill="#ffd700"/></symbol>
+  <symbol id="flag-ar" viewBox="0 0 30 20"><rect width="30" height="20" fill="#007a3d"/><text x="15" y="15" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="sans-serif">ع</text></symbol>
+  <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16 6.3 10.3l1.4-1.4L11 12.2zM5 18h14v2H5z"/></symbol>
+  <symbol id="bug" viewBox="0 0 24 24"><path fill="currentColor" d="M14.6 4.2 16.3 2.5l1 1-1.6 1.6A5 5 0 0 1 17 8h2v2h-2v2h2v2h-2v1a5 5 0 0 1-10 0v-1H5v-2h2v-2H5V8h2a5 5 0 0 1 1.3-2.9L6.7 3.5l1-1 1.7 1.7a5 5 0 0 1 5.2 0zM9 9v6a3 3 0 0 0 6 0V9zm1 1h4v2h-4zm0 3h4v2h-4z"/></symbol>
+</svg>
+<a href="#main" class="skip" data-i18n="skip">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand">
+      <img src="icons/om-icon-64.webp" alt="" width="32" height="32">
+      <span>OpenManager</span>
+    </a>
+    <nav class="links" id="links">
+      <a href="#video" data-i18n="nav_video">Vídeo</a>
+      <a href="#temas" data-i18n="nav_themes">Temas</a>
+      <a href="#funciones" data-i18n="nav_features">Funciones</a>
+      <a href="#novedades" data-i18n="nav_new">Novedades</a>
+      <a href="#zonas" data-i18n="nav_zones">Zonas</a>
+      <a href="#idiomas" data-i18n="nav_languages">Idiomas</a>
+      <a href="#descargar" class="btn small" data-i18n="nav_download">Descargar</a>
+    </nav>
+    <div class="langpick">
+      <button id="langBtn" class="iconbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" data-i18n-label="nav_languages" aria-label="Idiomas" title="Idiomas">
+        <svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-mx"/></svg>
+        <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      </button>
+      <div id="langMenu" class="langmenu" role="menu">
+        <a href="./" hreflang="es" role="menuitemradio" aria-checked="true" data-lang="es" lang="es" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-mx"/></svg>Español</a>
+        <a href="en/" hreflang="en" role="menuitemradio" aria-checked="false" data-lang="en" lang="en" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-us"/></svg>English</a>
+        <a href="zh-CN/" hreflang="zh-CN" role="menuitemradio" aria-checked="false" data-lang="zh" lang="zh-CN" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-cn"/></svg>简体中文</a>
+        <a href="ru/" hreflang="ru" role="menuitemradio" aria-checked="false" data-lang="ru" lang="ru" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-ru"/></svg>Русский</a>
+        <a href="pt-BR/" hreflang="pt-BR" role="menuitemradio" aria-checked="false" data-lang="pt" lang="pt-BR" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-br"/></svg>Português (Brasil)</a>
+        <a href="id/" hreflang="id" role="menuitemradio" aria-checked="false" data-lang="id" lang="id" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-id"/></svg>Bahasa Indonesia</a>
+        <a href="vi/" hreflang="vi" role="menuitemradio" aria-checked="false" data-lang="vi" lang="vi" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-vn"/></svg>Tiếng Việt</a>
+        <a href="fr/" hreflang="fr" role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-fr"/></svg>Français</a>
+        <a href="de/" hreflang="de" role="menuitemradio" aria-checked="false" data-lang="de" lang="de" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-de"/></svg>Deutsch</a>
+        <a href="it/" hreflang="it" role="menuitemradio" aria-checked="false" data-lang="it" lang="it" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-it"/></svg>Italiano</a>
+        <a href="ja/" hreflang="ja" role="menuitemradio" aria-checked="false" data-lang="ja" lang="ja" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-jp"/></svg>日本語</a>
+        <a href="ko/" hreflang="ko" role="menuitemradio" aria-checked="false" data-lang="ko" lang="ko" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-kr"/></svg>한국어</a>
+        <a href="tr/" hreflang="tr" role="menuitemradio" aria-checked="false" data-lang="tr" lang="tr" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-tr"/></svg>Türkçe</a>
+        <a href="pl/" hreflang="pl" role="menuitemradio" aria-checked="false" data-lang="pl" lang="pl" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-pl"/></svg>Polski</a>
+        <a href="uk/" hreflang="uk" role="menuitemradio" aria-checked="false" data-lang="uk" lang="uk" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-ua"/></svg>Українська</a>
+        <a href="ar/" hreflang="ar" role="menuitemradio" aria-checked="false" data-lang="ar" lang="ar" tabindex="-1"><svg class="flag" width="30" height="20" aria-hidden="true"><use href="#flag-ar"/></svg>العربية</a>
+      </div>
+    </div>
+    <button class="menu" id="menu" type="button" data-i18n-label="nav_menu" aria-label="Menú" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="tag"><span id="ver">v3.8.37</span> · <span data-i18n="hero_tag">Libre · Sin anuncios · GPLv3</span></p>
+      <h1 data-i18n="hero_title">Gestor de archivos de doble panel y editor de APK para Android</h1>
+      <p class="lead" data-i18n="hero_lead">La alternativa de código abierto a MT Manager: tus archivos, tu servidor y tus APK en una sola app, con editor DEX/Smali, terminal SSH, lector de PDF y, si quieres, root o Shizuku.</p>
+      <ul class="chips">
+        <li>APK</li><li>DEX/Smali</li><li>Apktool</li><li>SMB · SFTP · WebDAV</li><li>SSH</li><li>Root · Shizuku</li><li>MCP</li>
+      </ul>
+      <div class="cta">
+        <a class="btn big" href="https://github.com/uamo11/OpenManager/releases/latest"><svg width="24" height="24" aria-hidden="true"><use href="#dl"/></svg><span data-i18n="btn_download">Descargar APK</span></a>
+        <a class="btn ghost icon" href="https://github.com/uamo11/OpenManager" data-i18n-label="btn_source" aria-label="Código fuente en GitHub" title="Código fuente en GitHub"><svg width="24" height="24" aria-hidden="true"><use href="#gh"/></svg></a>
+      </div>
+      <ul class="facts">
+        <li><b id="apkSize">~32 MB</b> <span data-i18n="fact_size">APK</span></li>
+        <li><b>7</b> <span data-i18n="fact_langs">idiomas</span></li>
+        <li><b>8</b> <span data-i18n="fact_icons">estilos de iconos</span></li>
+        <li><b>0</b> <span data-i18n="fact_ads">anuncios</span></li>
+        <li><b>Android 6+</b></li>
+      </ul>
+    </div>
+    <div class="hero-shots">
+    <figure class="phone hero-phone">
+      <img src="screenshots/01_home_dark.webp" srcset="screenshots/01_home_dark.webp 540w, screenshots/hd/01_home_dark.webp 1080w" sizes="300px" width="540" height="1200" data-i18n-alt="a_hero" alt="OpenManager con dos carpetas abiertas a la vez, en tema oscuro" fetchpriority="high" decoding="async">
+    </figure>
+    <figure class="phone hero-back">
+      <img src="screenshots/65_smali.webp" srcset="screenshots/65_smali.webp 540w, screenshots/hd/65_smali.webp 720w" sizes="240px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="a_smali" alt="Código Smali con colores en el editor de OpenManager">
+    </figure>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="sec alt">
+  <div class="wrap vid-sec">
+    <h2 data-i18n="video_title">Míralo en acción</h2>
+    <p class="sub" data-i18n="video_sub">Un minuto con el doble panel, la edición de APK, el root seguro, la terminal y la bóveda .om4.</p>
+    <div class="seg" role="tablist" id="vidFmt"><span class="pill" aria-hidden="true"></span>
+      <button type="button" role="tab" aria-selected="true" data-fmt="16x9" data-i18n="v_wide">Horizontal</button>
+      <button type="button" role="tab" aria-selected="false" data-fmt="9x16" data-i18n="v_tall">Vertical</button>
+    </div>
+    <div class="vid" id="vid">
+      <img src="video/poster-es-16x9.webp" width="1280" height="720" data-i18n-alt="video_sub" alt="Un minuto con el doble panel, la edición de APK, el root seguro, la terminal y la bóveda .om4." loading="lazy" decoding="async">
+      <button type="button" class="play" data-i18n-label="video_play" aria-label="Reproducir el vídeo" title="Reproducir el vídeo"><span><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+    </div>
+    <p class="vid-dl"><a id="vidDl" href="video/OpenManager-promo-es-16x9.mp4" download><svg width="18" height="18" aria-hidden="true"><use href="#dl"/></svg><span data-i18n="video_dl">Descargar MP4</span></a></p>
+  </div>
+</section>
+
+<section id="temas" class="sec">
+  <div class="wrap two">
+    <div class="rv">
+      <h2 data-i18n="themes_title">Temas: oscuro, AMOLED, claro y Material 3</h2>
+      <p class="sub" data-i18n="themes_sub">Cambia el aspecto con un toque en Ajustes → Apariencia. El modo AMOLED usa negro puro para ahorrar batería en pantallas OLED.</p>
+      <div class="seg" role="tablist" data-target="themeShot"><span class="pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/01_home_dark.webp" data-i18n="t_dark">Oscuro</button>
+          <button type="button" role="tab" aria-selected="true" data-src="screenshots/02_home_amoled.webp">AMOLED</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/03_home_light.webp" data-i18n="t_light">Claro</button>
+        </div>
+      <h3 class="mini" data-i18n="md3_title">Material 3 con tu color</h3>
+      <div class="swatches" role="tablist" data-target="themeShot">
+        <button type="button" role="tab" aria-selected="false" class="sw" style="--c:#1976d2" data-src="screenshots/04_md3_blue.webp" data-i18n-label="c_blue" aria-label="Material 3 azul"></button>
+        <button type="button" role="tab" aria-selected="false" class="sw" style="--c:#d32f2f" data-src="screenshots/05_md3_red.webp" data-i18n-label="c_red" aria-label="Material 3 rojo"></button>
+        <button type="button" role="tab" aria-selected="false" class="sw" style="--c:#00796b" data-src="screenshots/06_md3_teal.webp" data-i18n-label="c_teal" aria-label="Material 3 verde azulado"></button>
+        <button type="button" role="tab" aria-selected="false" class="sw" style="--c:#512da8" data-src="screenshots/07_md3_purple.webp" data-i18n-label="c_purple" aria-label="Material 3 morado"></button>
+      </div>
+    </div>
+    <figure class="phone rv"><img id="themeShot" src="screenshots/02_home_amoled.webp" srcset="screenshots/02_home_amoled.webp 540w, screenshots/hd/02_home_amoled.webp 1080w" sizes="280px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="a_theme" alt="OpenManager con el tema elegido"></figure>
+  </div>
+</section>
+
+<section id="iconos" class="sec alt">
+  <div class="wrap two flip">
+    <figure class="phone rv"><img id="iconShot" src="screenshots/41_icons_3d.webp" srcset="screenshots/41_icons_3d.webp 540w, screenshots/hd/41_icons_3d.webp 1080w" sizes="280px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="a_icon" alt="Lista de archivos con el estilo de iconos elegido"></figure>
+    <div class="rv">
+      <h2 data-i18n="icons_title">Ocho estilos de iconos</h2>
+      <p class="sub" data-i18n="icons_sub">Cada tipo de archivo tiene su propio icono dibujado para OpenManager: APK, DEX, .so, bases de datos, fuentes, libros, hojas de cálculo… Elige el estilo y la barra inferior y el menú lateral lo siguen.</p>
+        <div class="seg wide" role="tablist" data-target="iconShot"><span class="pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/40_icons_classic.webp" data-i18n="is_classic">Clásico</button>
+          <button type="button" role="tab" aria-selected="true" data-src="screenshots/41_icons_3d.webp">3D</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/42_icons_paper.webp" data-i18n="is_paper">Papel</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/43_icons_desktop.webp" data-i18n="is_desktop">Escritorio</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/44_icons_material.webp">Material</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/45_icons_you.webp">Material You</button>
+        </div>
+      <ul class="icon-row" aria-hidden="true">
+        <li><svg width="40" height="40"><use href="icons/features.svg#i-apk"/></svg></li>
+        <li><svg width="40" height="40"><use href="icons/features.svg#i-dex"/></svg></li>
+        <li><svg width="40" height="40"><use href="icons/features.svg#i-archive"/></svg></li>
+        <li><svg width="40" height="40"><use href="icons/features.svg#i-db"/></svg></li>
+        <li><svg width="40" height="40"><use href="icons/features.svg#i-elf"/></svg></li>
+        <li><svg width="40" height="40"><use href="icons/features.svg#i-image"/></svg></li>
+        <li><svg width="40" height="40"><use href="icons/features.svg#i-video"/></svg></li>
+        <li><svg width="40" height="40"><use href="icons/features.svg#i-pdf"/></svg></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="funciones" class="sec">
+  <div class="wrap">
+    <h2 class="rv" data-i18n="feat_title">Archivos, APK, terminal y red: todo gratis</h2>
+    <p class="sub rv" data-i18n="feat_sub">Las funciones principales se comprueban en un emulador real antes de cada versión.</p>
+    <div class="grid">
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-folder"/></svg><h3 data-i18n="f1_t">Doble panel y marcadores</h3></div><p data-i18n="f1_d">Dos carpetas a la vez, copiar y mover entre ellas, historial ‹ › y panel de marcadores al deslizar la barra inferior, con accesos directos en la pantalla de inicio.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-image"/></svg><h3 data-i18n="f4_t">Fotos, vídeo 4K y galería</h3></div><p data-i18n="f4_d">Fotos de 12 MP en mosaico con su rotación EXIF, vídeo 4K y AV1 que se adapta a tu móvil y vista galería por carpeta con la resolución (4K, 2K, 1080p).</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-pdf"/></svg><h3 data-i18n="f3_t">Lector de PDF</h3></div><p data-i18n="f3_d">Zoom de todo el documento con texto nítido, recuerda la última página de cada PDF, modo noche y sepia, y pantalla siempre encendida.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-editor"/></svg><h3 data-i18n="fe_t">Editor de código</h3></div><p data-i18n="fe_d">Resaltado de sintaxis, varios archivos abiertos con lista lateral, tu fuente y tus colores, y copia .bak al guardar.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-archive"/></svg><h3 data-i18n="fz_t">Comprimidos nativos</h3></div><p data-i18n="fz_d">ZIP (también con AES), 7z, tar, gz, bz2, xz y zst con un motor en Rust: extrae en paralelo, crea .zip y bloquea rutas trampa (Zip Slip).</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-video"/></svg><h3 data-i18n="fv_t">Bóveda privada</h3></div><p data-i18n="fv_d">Vídeos cifrados en .om4 tras un gesto secreto y tu contraseña, miniaturas grandes con su calidad (4K, FHD) y capturas de pantalla bloqueadas.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-dex"/></svg><h3 data-i18n="f5_t">Ingeniería inversa</h3></div><p data-i18n="f5_d">Editor DEX/Smali, descompilador Java, editor HEX con inspector de datos, ARSC y AXML, Apktool y comparación de archivos.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-apk"/></svg><h3 data-i18n="f6_t">Herramientas APK</h3></div><p data-i18n="f6_d">Instalar APK y splits, AntiSplit, firmar con V1/V2/V3, generar claves, edición rápida de nombre, icono y paquete. Los APK de 1 GB se abren al instante.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-db"/></svg><h3 data-i18n="fs_t">Bases de datos SQLite</h3></div><p data-i18n="fs_d">Edita las celdas de cualquier .db, también las de otras apps con root: al guardar respeta el -wal, el dueño, los permisos y el contexto SELinux.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-root"/></svg><h3 data-i18n="f7_t">Root y Shizuku, con red de seguridad</h3></div><p data-i18n="f7_d">Magisk, KernelSU, APatch y Shizuku. La protección Dead Man y DFRoot frena borrados masivos y escrituras en particiones antes de que pasen.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-elf"/></svg><h3 data-i18n="fp_t">Ejecución protegida</h3></div><p data-i18n="fp_d">Ejecuta binarios y scripts vigilados por om-sentinel en una carpeta privada y recibe un semáforo claro: todo bien, atención o amenaza bloqueada.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-apps"/></svg><h3 data-i18n="fb_t">Apps y bloatware</h3></div><p data-i18n="fb_d">Detecta el bloatware de tu marca con la lista de UAD-ng y su nivel (recomendado, avanzado, experto, inseguro), y lo quita con root o Shizuku.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-running"/></svg><h3 data-i18n="f9_t">Apps en ejecución</h3></div><p data-i18n="f9_d">RAM real (PSS) de la app y de tus scripts sin root; con root, todos los procesos y qué está calentando el móvil: CPU, brillo, carga y GPU.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-ram"/></svg><h3 data-i18n="f8_t">Modo Ultra RAM</h3></div><p data-i18n="f8_d">Para móviles con poca memoria: cachés mínimas, sin animaciones y miniaturas ligeras en caché solo si las quieres.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-terminal"/></svg><h3 data-i18n="f2_t">Terminal SSH y archivos de tu VPS</h3></div><p data-i18n="f2_d">SSH y Telnet con claves, y los archivos del servidor por SFTP sobre la misma sesión: sin segundo inicio de sesión, y se recupera solo de los cortes de red.</p></article>
+      <article class="card rv"><div class="card-h"><svg class="ico" width="52" height="52" aria-hidden="true"><use href="icons/features.svg#i-pc"/></svg><h3 data-i18n="f10_t">Acceso desde el PC</h3></div><p data-i18n="f10_d">Gestiona los archivos del móvil desde el navegador del ordenador con un código, o comparte por FTP. También SMB, WebDAV y SFTP.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="novedades" class="sec alt">
+  <div class="wrap">
+    <h2 class="rv" data-i18n="new_title">Plugins, agentes de IA y servidor MCP</h2>
+    <p class="sub rv" data-i18n="new_sub">Lo que ha llegado en las últimas versiones, tal como se ve en la app. Toca una captura para verla entera.</p>
+    <div class="show">
+      <article class="show-c rv">
+        <figure class="shot"><img src="screenshots/60_plugins.webp" srcset="screenshots/60_plugins.webp 540w, screenshots/hd/60_plugins.webp 720w" sizes="270px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="x1_a" alt="Pantalla Plugins y Temas, en español, con Python Runner, Text Translator y MCP server instalados"></figure>
+        <div class="show-t"><div class="card-h"><h3 data-i18n="x1_t">Plugins y temas</h3></div><p data-i18n="x1_d">Linux (Alpine o Ubuntu) con git, FFmpeg, OCR, yt-dlp, nubes y más, desde la tienda de la app. Sin root y sin Termux, en móviles de 64 bits.</p></div>
+      </article>
+      <article class="show-c rv">
+        <figure class="shot"><img src="screenshots/61_opencode.webp" srcset="screenshots/61_opencode.webp 540w, screenshots/hd/61_opencode.webp 720w" sizes="270px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="x2_a" alt="OpenCode responde a un saludo en la terminal de OpenManager"></figure>
+        <div class="show-t"><div class="card-h"><h3 data-i18n="x2_t">Agentes de IA en la terminal</h3></div><p data-i18n="x2_d">OpenCode, Antigravity y Claude Code se instalan como plugins y programan contigo desde el teléfono.</p></div>
+      </article>
+      <article class="show-c rv">
+        <figure class="shot"><img src="screenshots/62_mcp.webp" srcset="screenshots/62_mcp.webp 540w, screenshots/hd/62_mcp.webp 720w" sizes="270px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="x3_a" alt="Pantalla del servidor MCP, en español, con el acceso por Wi-Fi y los permisos de un asistente"></figure>
+        <div class="show-t"><div class="card-h"><h3 data-i18n="x3_t">Servidor MCP</h3><span class="new" data-i18n="badge_new">Nuevo</span></div><p data-i18n="x3_d">Un asistente de IA que tú elijas trabaja con el teléfono usando las herramientas de OpenManager, solo con los permisos que le des.</p></div>
+      </article>
+      <article class="show-c rv">
+        <figure class="shot"><img src="screenshots/63_app_memory.webp" srcset="screenshots/63_app_memory.webp 540w, screenshots/hd/63_app_memory.webp 720w" sizes="270px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="x4_a" alt="Mapa de memoria de una app, en español, con sus regiones y tamaños"></figure>
+        <div class="show-t"><div class="card-h"><h3 data-i18n="x4_t">Memoria de una app</h3><span class="new" data-i18n="badge_new">Nuevo</span></div><p data-i18n="x4_d">Mira el mapa de memoria de una app, busca valores y extrae sus bibliotecas. Es solo lectura y necesita root.</p></div>
+      </article>
+      <article class="show-c rv">
+        <figure class="shot mid"><img src="screenshots/64_connections.webp" srcset="screenshots/64_connections.webp 540w, screenshots/hd/64_connections.webp 720w" sizes="270px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="x5_a" alt="Pantalla Nueva conexión, en español, con SSH, Telnet, FTP, SFTP, SMB y WebDAV"></figure>
+        <div class="show-t"><div class="card-h"><h3 data-i18n="x5_t">Conexiones remotas</h3></div><p data-i18n="x5_d">Abre SMB, SFTP, FTP y WebDAV como si fueran carpetas, y entra por SSH o Telnet a tus servidores.</p></div>
+      </article>
+    </div>
+    <p class="note" data-i18n="x_note">Capturas hechas en un móvil real, con la app en español.</p>
+  </div>
+</section>
+
+<section id="zonas" class="sec">
+  <div class="wrap">
+    <h2 class="rv" data-i18n="zones_title">Recorre la app</h2>
+    <div class="strip-head">
+      <p class="sub rv" data-i18n="zones_sub">Desliza para ver cada zona. Toca una captura para verla en grande.</p>
+      <div class="strip-ctl" data-strip="zonesStrip">
+        <button type="button" class="iconbtn" data-dir="-1" data-i18n-label="prev" aria-label="Anterior">‹</button>
+        <button type="button" class="iconbtn" data-dir="1" data-i18n-label="next" aria-label="Siguiente">›</button>
+      </div>
+    </div>
+  </div>
+  <div class="strip" id="zonesStrip" tabindex="0" data-i18n-label="zones_title" aria-label="Recorre la app">
+    <figure class="rv"><img src="screenshots/10_gallery.webp" srcset="screenshots/10_gallery.webp 540w, screenshots/hd/10_gallery.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="z_gallery" alt="Vista galería con resolución"><figcaption data-i18n="z_gallery">Vista galería con resolución</figcaption></figure>
+    <figure class="rv"><img src="screenshots/11_bookmarks.webp" srcset="screenshots/11_bookmarks.webp 540w, screenshots/hd/11_bookmarks.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="z_bookmarks" alt="Panel de marcadores"><figcaption data-i18n="z_bookmarks">Panel de marcadores</figcaption></figure>
+    <figure class="rv"><img src="screenshots/12_drawer.webp" srcset="screenshots/12_drawer.webp 540w, screenshots/hd/12_drawer.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="z_drawer" alt="Menú lateral"><figcaption data-i18n="z_drawer">Menú lateral</figcaption></figure>
+    <figure class="rv"><img src="screenshots/16_terminal.webp" srcset="screenshots/16_terminal.webp 540w, screenshots/hd/16_terminal.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="z_terminal" alt="Terminal"><figcaption data-i18n="z_terminal">Terminal</figcaption></figure>
+    <figure class="rv"><img src="screenshots/13_apk_dialog.webp" srcset="screenshots/13_apk_dialog.webp 540w, screenshots/hd/13_apk_dialog.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="z_apk" alt="Información de un APK"><figcaption data-i18n="z_apk">Información de un APK</figcaption></figure>
+    <figure class="rv"><img src="screenshots/14_editor.webp" srcset="screenshots/14_editor.webp 540w, screenshots/hd/14_editor.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="z_editor" alt="Editor de código"><figcaption data-i18n="z_editor">Editor de código</figcaption></figure>
+    <figure class="rv"><img src="screenshots/15_pdf.webp" srcset="screenshots/15_pdf.webp 540w, screenshots/hd/15_pdf.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="z_pdf" alt="Lector de PDF"><figcaption data-i18n="z_pdf">Lector de PDF</figcaption></figure>
+    <figure class="rv"><img src="screenshots/17_running_apps.webp" srcset="screenshots/17_running_apps.webp 540w, screenshots/hd/17_running_apps.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="z_running" alt="Apps en ejecución y temperatura"><figcaption data-i18n="z_running">Apps en ejecución y temperatura</figcaption></figure>
+    <figure class="rv"><img src="screenshots/30_vault_large.webp" srcset="screenshots/30_vault_large.webp 540w, screenshots/hd/30_vault_large.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="n_vault" alt="Bóveda con miniaturas grandes y su calidad"><figcaption data-i18n="n_vault">Bóveda con miniaturas grandes y su calidad</figcaption></figure>
+    <figure class="rv"><img src="screenshots/31_prun_red.webp" srcset="screenshots/31_prun_red.webp 540w, screenshots/hd/31_prun_red.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="n_prun" alt="Ejecución protegida: amenaza bloqueada"><figcaption data-i18n="n_prun">Ejecución protegida: amenaza bloqueada</figcaption></figure>
+    <figure class="rv"><img src="screenshots/32_apps_bloatware.webp" srcset="screenshots/32_apps_bloatware.webp 540w, screenshots/hd/32_apps_bloatware.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="n_bloat" alt="Bloatware con su nivel de riesgo"><figcaption data-i18n="n_bloat">Bloatware con su nivel de riesgo</figcaption></figure>
+    <figure class="rv"><img src="screenshots/33_sqlite.webp" srcset="screenshots/33_sqlite.webp 540w, screenshots/hd/33_sqlite.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="n_sqlite" alt="Visor y editor SQLite"><figcaption data-i18n="n_sqlite">Visor y editor SQLite</figcaption></figure>
+    <figure class="rv"><img src="screenshots/46_drawer_3d.webp" srcset="screenshots/46_drawer_3d.webp 540w, screenshots/hd/46_drawer_3d.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="n_drawer" alt="Menú lateral con iconos 3D"><figcaption data-i18n="n_drawer">Menú lateral con iconos 3D</figcaption></figure>
+    <figure class="rv"><img src="screenshots/18_settings.webp" srcset="screenshots/18_settings.webp 540w, screenshots/hd/18_settings.webp 1080w" sizes="240px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="z_settings" alt="Ajustes"><figcaption data-i18n="z_settings">Ajustes</figcaption></figure>
+  </div>
+</section>
+
+<section id="idiomas" class="sec alt">
+  <div class="wrap two">
+    <div class="rv">
+      <h2 data-i18n="lang_title">En tu idioma, de verdad</h2>
+      <p class="sub" data-i18n="lang_sub">Cada texto nuevo llega en los 7 idiomas a la vez y un test impide publicar si falta alguno. Elige uno para ver la app:</p>
+      <div class="seg wide langbar" role="tablist" data-target="langShot"><span class="pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" data-src="screenshots/23_lang_es.webp" lang="es">Español</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/24_lang_en.webp" lang="en">English</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/20_lang_zh.webp" lang="zh-CN">简体中文</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/21_lang_ru.webp" lang="ru">Русский</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/22_lang_pt.webp" lang="pt-BR">Português</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/25_lang_in.webp" lang="id">Indonesia</button>
+          <button type="button" role="tab" aria-selected="false" data-src="screenshots/26_lang_vi.webp" lang="vi">Tiếng Việt</button>
+        </div>
+      <ul class="list" >
+        <li data-i18n="s3">Buscador de ajustes en todos los idiomas.</li>
+        <li data-i18n="s7">Avisos, errores y notificaciones también traducidos, no solo los menús.</li>
+      </ul>
+    </div>
+    <figure class="phone rv"><img id="langShot" src="screenshots/23_lang_es.webp" srcset="screenshots/23_lang_es.webp 540w, screenshots/hd/23_lang_es.webp 1080w" sizes="280px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="a_lang" alt="El menú de OpenManager en el idioma elegido"></figure>
+  </div>
+</section>
+
+<section id="faq" class="sec">
+  <div class="wrap">
+    <h2 class="rv" data-i18n="faq_title">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details class="rv" open><summary><h3 data-i18n="q1">¿OpenManager es gratis?</h3></summary><p data-i18n="a1">Sí. Es software libre con licencia GPLv3: no tiene anuncios, funciones de pago ni cuentas.</p></details>
+      <details class="rv"><summary><h3 data-i18n="q2">¿Necesita root?</h3></summary><p data-i18n="a2">No. Los archivos, comprimidos, editores, APK, red y plugins funcionan sin root. Con Shizuku puedes además entrar en Android/data en cualquier versión y quitar bloatware. El root añade /data, /system y la copia de apps con sus datos.</p></details>
+      <details class="rv"><summary><h3 data-i18n="q3">¿Qué versión de Android necesita?</h3></summary><p data-i18n="a3">Android 6.0 o posterior. Algunas herramientas piden más: descompilar a Java necesita Android 7, y pasar de JAR a DEX, Android 8. Los plugins que traen programas necesitan un móvil de 64 bits.</p></details>
+      <details class="rv"><summary><h3 data-i18n="q4">¿Qué APK descargo, release o debug?</h3></summary><p data-i18n="a4">El que termina en <b>-release.apk</b>. El debug es solo para desarrollo.</p></details>
+      <details class="rv"><summary><h3 data-i18n="q5">¿Dónde se descarga y cómo se actualiza?</h3></summary><p data-i18n="a5">En la página de versiones de GitHub. Las siguientes versiones se instalan desde Ajustes → Buscar actualizaciones, o con Obtainium.</p></details>
+      <details class="rv"><summary><h3 data-i18n="q6">¿Es seguro?</h3></summary><p data-i18n="a6">El código está publicado en GitHub: puedes revisarlo y compilarlo. La app no tiene telemetría, y cada versión trae un SHA256SUMS.txt para comprobar la descarga. Cambiar el sistema con root siempre tiene riesgo: haz antes una copia.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="descargar" class="sec alt">
+  <div class="wrap">
+    <h2 class="rv" data-i18n="dl_title">Descargar OpenManager para Android</h2>
+    <ol class="steps">
+      <li class="rv" data-i18n="d1">Abre la página de la última versión y descarga <b>OpenManager-…-release.apk</b>.</li>
+      <li class="rv" data-i18n="d2">Instálalo (permite instalar desde tu navegador si Android lo pide).</li>
+      <li class="rv" data-i18n="d3">Las siguientes versiones se ofrecen dentro de la app: Ajustes → Buscar actualizaciones.</li>
+    </ol>
+    <div class="dl-row rv">
+      <a class="btn" href="https://github.com/uamo11/OpenManager/releases/latest"><svg width="20" height="20" aria-hidden="true"><use href="#dl"/></svg><span data-i18n="btn_download">Descargar APK</span></a>
+      <a class="btn ghost" href="https://github.com/uamo11/OpenManager"><svg width="20" height="20" aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a>
+      <a class="btn ghost" href="https://github.com/uamo11/OpenManager/issues"><svg width="20" height="20" aria-hidden="true"><use href="#bug"/></svg><span data-i18n="btn_issue">Reportar</span></a>
+    </div>
+    <details class="build rv">
+      <summary data-i18n="build_title">Compilar desde el código</summary>
+      <pre><code>git clone --recursive https://github.com/uamo11/OpenManager.git
+cd OpenManager
+./gradlew assembleRelease</code></pre>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><span data-i18n="foot">OpenManager es software libre (GPLv3). No recopila datos.</span> · <a class="ghlink" href="https://github.com/uamo11/OpenManager"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>GitHub</a> · <a href="https://t.me/yOpenManager">Telegram</a> · <a href="#faq" data-i18n="faq_title">Preguntas frecuentes</a> · <a href="https://github.com/uamo11/OpenManager/blob/main/PRIVACY.md" data-i18n="privacy">Privacidad</a></p>
+  </div>
+</footer>
+
+<dialog id="viewer" data-i18n-label="viewer" aria-label="Captura"><img alt="" width="540" height="1200"></dialog>
+<script src="app.js?v=370" defer></script>
+</body>
+</html>

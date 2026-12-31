@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <string name="settings_drawer_swipe_title">右滑打开侧边栏</string>
+    <string name="settings_drawer_swipe_summary">在文件列表的任意位置、任一面板中均可使用。开启后，下方为“从左向右滑动文件”设置的操作（默认为选择）不再生效，请改为在文件图标上滑动来选择。已选择文件时，滑动仍用于继续选择。单面板模式下，会先回到第一个面板，再打开侧边栏。在屏幕边缘，Android 的返回手势优先。</string>
+</resources>

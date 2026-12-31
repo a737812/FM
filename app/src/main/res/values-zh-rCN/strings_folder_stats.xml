@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 OpenManager
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+    <string name="settings_folder_stats_title">文件夹的项目数和大小</string>
+    <string name="settings_folder_stats_summary">在列表视图中显示每个文件夹包含的项目数和占用空间。仅在后台统计屏幕上显示的本机文件夹，不统计服务器上的文件夹。</string>
+    <plurals name="om_folder_items">
+        <item quantity="other">%1$d 项</item>
+    </plurals>
+</resources>

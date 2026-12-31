@@ -1,0 +1,4 @@
+• Buscador del editor persistente y limpio en temas Claro, Oscuro y AMOLED
+• SFTP en pipeline más rápido con MB/s en vivo; Home en VPS vuelve al almacenamiento local
+• Miniaturas de Bóveda fluidas; visor PE/COFF (.exe/.dll) en comprimidos
+• Barra de estado clara, desinstalar para bajar APK, tamaño al borrar y foco Atrás en panel doble

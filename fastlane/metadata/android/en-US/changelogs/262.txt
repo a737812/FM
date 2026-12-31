@@ -1,0 +1,5 @@
+• New App activity screen (root): live, the files any app opens, where it connects, what it runs and which Android services it calls, seen from the kernel with eBPF and hardly slowing it down
+• Terminal opens from inside an archive or a server; before, nothing happened
+• Installing an APK uses Shizuku before root, as Settings says
+• Python: writing a text file no longer fails now and then, and open(path) works without a mode
+• The APK weighs the same
