@@ -224,7 +224,7 @@ DOCS = {"GUIDE": HERE / "../../docs/MCP.md", "SKILL": HERE / "../../docs/mcp-age
 
 def doc_texts():
     """McpDocTexts.kt: what the server gives, from the files of docs/."""
-    out = ["/*\n * Copyright (c) 2026 OpenManager\n * All Rights Reserved.\n */\n\npackage me.zhanghai.android.files.mcp\n\n"
+    out = ["/*\n * Copyright (c) 2026 FM\n * All Rights Reserved.\n */\n\npackage me.zhanghai.android.files.mcp\n\n"
            "/** Written by tools/mcp/check.py --docs from docs/: change it there. */\ninternal object McpDocTexts {\n"]
     for name, path in DOCS.items():
         text = path.read_text(encoding="utf-8")
