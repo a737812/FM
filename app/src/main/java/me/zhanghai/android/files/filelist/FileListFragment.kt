@@ -2060,19 +2060,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     override fun navigateUpFromParentRow() {
         if (!isAdded) return
         confirmPanelFocus()
-        if (!isStorageBoundary(currentPath)) {
-            navigateUp()
-            return
-        }
-        if (me.zhanghai.android.files.provider.root.SuperuserDetector.cachedStatus?.isRootGranted != true) {
-            return
-        }
-        collapseSearchView()
-        markFolderWeLeave()
-        val state = if (::layoutManager.isInitialized) layoutManager.onSaveInstanceState() else null
-        if (!viewModel.navigateUp(state)) {
-            currentPath.parentOrArchiveParent?.let { navigateTo(it) }
-        }
+        // FM: the ".." row always goes up one level, storage root included (used to require root
+        // and otherwise did nothing).
+        navigateUp()
     }
 
     private fun goBackSafely() {
@@ -4667,9 +4657,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             if (isHomeOrRootPath(current)) {
                 return false
             }
-            // Without root, Back stops at the storage (internal, SD card): above it are system
-            // folders an app cannot read. "/" stays reachable from the side menu.
-            if (isStorageBoundary(current)) return false
+            // FM: at a storage root the ".." row and the up button must still climb to the parent
+            // (/storage/emulated, /storage, / — shown as virtual listings when unreadable, see
+            // UnprivilegedDirectoryResolver). Only the system Back key keeps stopping there
+            // (goBackSafely). Upstream returned false here, so tapping ".." at /storage/emulated/0
+            // did nothing at all without root.
             return viewModel.canNavigateUpBreadcrumb || current.parentOrArchiveParent != null
         }
 
