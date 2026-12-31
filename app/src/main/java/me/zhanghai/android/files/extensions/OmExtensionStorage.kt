@@ -15,7 +15,11 @@ import java.util.concurrent.atomic.AtomicBoolean
  * `index.json` cache (keeps cold load under ~10 ms and hot lookups O(1) with zero disk I/O).
  */
 object OmExtensionStorage {
-    const val DEFAULT_OFFICIAL_REPO = "https://github.com/uamo11/OpenManager-Plugins"
+    /** FM's own official repository: the default source of plugins and themes. */
+    const val DEFAULT_OFFICIAL_REPO = "https://github.com/a737812/FM-Plugins"
+
+    /** The official repository of upstream OpenManager, kept so the user can switch to it freely. */
+    const val UPSTREAM_OFFICIAL_REPO = "https://github.com/uamo11/OpenManager-Plugins"
 
     private const val ROOT_DIR = "om_extensions"
     private const val PLUGINS_DIR = "plugins"

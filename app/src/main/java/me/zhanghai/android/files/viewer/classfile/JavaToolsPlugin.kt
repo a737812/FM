@@ -33,7 +33,7 @@ object JavaToolsPlugin {
     const val ID = "org.openmanager.java-tools"
     /** This version of it, not the newest: [OmPluginCode] has its checksum. */
     private const val DOWNLOAD_URL =
-        "https://raw.githubusercontent.com/uamo11/OpenManager-Plugins/main/dist/java-tools-1.0.0.omplugin"
+        "https://raw.githubusercontent.com/a737812/FM-Plugins/main/dist/java-tools-1.0.0.omplugin"
     private const val DOWNLOAD_SIZE = "4 MB"
 
     @Volatile

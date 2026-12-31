@@ -8,6 +8,8 @@
     <string name="om_ext_search_hint">Search plugins or themes…</string>
     <string name="om_ext_import_file">Import .omplugin / .omtheme…</string>
     <string name="om_ext_add_repo">Add GitHub repo</string>
+    <string name="om_ext_switch_to_upstream_repo">Switch to the official OpenManager repository</string>
+    <string name="om_ext_switch_to_fm_repo">Switch to the FM official repository</string>
     <string name="om_ext_refresh">Refresh</string>
     <string name="om_ext_section_plugins">PLUGINS (%1$d)</string>
     <string name="om_ext_section_themes">THEMES (%1$d)</string>
