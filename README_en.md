@@ -90,10 +90,19 @@ cd FM
 ./gradlew testDebugUnitTest
 ```
 
-## Signing
+## Signing (one permanent key, forever)
 
-Release builds are signed with `keystore/fm.jks` (an open self-signed key so that every release
-upgrades in place). Certificate SHA-256:
+Every FM build — Release and Debug, local and on GitHub Actions — is signed with the same
+`keystore/fm.jks` (alias `fm`). This is a hard rule:
+
+- **Never change the key**: replacing or regenerating it would break in-place upgrades for
+  installed users.
+- `signing.gradle` is locked to `keystore/fm.jks`; `signing.properties` / environment overrides
+  are no longer accepted.
+- CI verifies the keystore fingerprint before the build and checks each APK with `apksigner`
+  after it; any mismatch fails the build.
+
+Release certificate SHA-256 (the only signature of this repository):
 
 ```
 1A:AB:67:2F:EF:C5:32:6C:54:21:7A:DE:E2:59:66:16:8B:5A:44:6D:84:96:FB:BC:DF:B4:0B:E9:E2:4F:8B:BC

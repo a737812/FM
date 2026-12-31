@@ -109,13 +109,16 @@ cd FM
 ./gradlew testDebugUnitTest      # 单元测试
 ```
 
-## 签名
+## 签名（永久同一签名）
 
-FM 的发布包使用仓库内 `keystore/fm.jks` 签名（公开的自签名密钥，用于保证版本间可直接覆盖升级）。
-如要在 CI 中换成自己的密钥，在仓库 Secrets 里配置 `RELEASE_KEYSTORE_BASE64`（Base64 编码的
-PKCS12/JKS），并同步修改 `signing.gradle` 中的别名与口令。
+FM 的**所有**构建（Release 与 Debug、本地与 GitHub Actions）都使用仓库内同一把密钥 `keystore/fm.jks`
+（别名 `fm`）。这是一条铁律：
 
-当前发布证书 SHA-256：
+- **永不更换签名**：更换或重新生成密钥会让已安装用户无法覆盖升级，是禁忌。
+- `signing.gradle` 已锁死为只读 `keystore/fm.jks`，不再接受 `signing.properties` / 环境变量覆盖。
+- CI 每次构建前后各校验一次：先校验 keystore 指纹，再用 `apksigner` 校验产出的 APK 证书，不一致直接失败。
+
+发布证书 SHA-256（也是本仓库唯一签名）：
 
 ```
 1A:AB:67:2F:EF:C5:32:6C:54:21:7A:DE:E2:59:66:16:8B:5A:44:6D:84:96:FB:BC:DF:B4:0B:E9:E2:4F:8B:BC

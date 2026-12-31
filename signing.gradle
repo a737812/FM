@@ -1,43 +1,28 @@
 android {
     signingConfigs {
-        def defaultStoreFile = rootProject.file('keystore/fm.jks')
-        def defaultStorePassword = 'fmfilemanager'
-        def defaultKeyAlias = 'fm'
-        def defaultKeyPassword = 'fmfilemanager'
+        // FM 永久签名（铁律）：release 与 debug 的所有构建都必须使用这同一把密钥。
+        // 禁止替换、重新生成或用环境变量 / signing.properties 覆盖，
+        // 否则已安装用户无法覆盖升级。
+        // 证书 SHA-256:
+        //   1A:AB:67:2F:EF:C5:32:6C:54:21:7A:DE:E2:59:66:16:8B:5A:44:6D:84:96:FB:BC:DF:B4:0B:E9:E2:4F:8B:BC
+        def fmStoreFile = rootProject.file('keystore/fm.jks')
+        def fmStorePassword = 'fmfilemanager'
+        def fmKeyAlias = 'fm'
+        def fmKeyPassword = 'fmfilemanager'
 
         release {
-            def properties
-            def propertiesFile = rootProject.file('signing.properties')
-            if (propertiesFile.exists()) {
-                properties = new Properties()
-                properties.load(propertiesFile.newDataInputStream())
-            }
-            def getString = { String propertyName, String environmentName ->
-                return properties?.get(propertyName) ?: System.getenv(environmentName)
-            }
-
-            def storeFilePath = getString('storeFile', 'STORE_FILE')
-            if (storeFilePath && rootProject.file(storeFilePath).exists()) {
-                storeFile rootProject.file(storeFilePath)
-                storePassword getString('storePassword', 'STORE_PASSWORD')
-                keyAlias getString('keyAlias', 'KEY_ALIAS')
-                keyPassword getString('keyPassword', 'KEY_PASSWORD')
-            } else if (defaultStoreFile.exists()) {
-                storeFile defaultStoreFile
-                storePassword defaultStorePassword
-                keyAlias defaultKeyAlias
-                keyPassword defaultKeyPassword
-            }
+            storeFile fmStoreFile
+            storePassword fmStorePassword
+            keyAlias fmKeyAlias
+            keyPassword fmKeyPassword
         }
 
         debug {
-            // Share the same permanent project key for debug so installs/updates never conflict
-            if (defaultStoreFile.exists()) {
-                storeFile defaultStoreFile
-                storePassword defaultStorePassword
-                keyAlias defaultKeyAlias
-                keyPassword defaultKeyPassword
-            }
+            // Same permanent project key as release, so installs/updates never conflict.
+            storeFile fmStoreFile
+            storePassword fmStorePassword
+            keyAlias fmKeyAlias
+            keyPassword fmKeyPassword
         }
     }
 }

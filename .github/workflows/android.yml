@@ -42,20 +42,14 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    - name: Ensure Signing Keystore
-      env:
-        RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+    - name: Verify permanent FM signing key
       run: |
-        if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
-          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > keystore/fm.jks
-          echo "Custom secret release keystore decoded"
-        elif [ -f "keystore/fm.jks" ]; then
-          echo "Using permanent FM keystore (keystore/fm.jks)"
-        else
-          echo "::error::no signing keystore available"
-          exit 1
-        fi
-        ls -la keystore/
+        set -e
+        expected="1aab672fefc5326c54217adee25966168b5a446d8496fbbbcdfb40be9e24f8bbc"
+        test -f keystore/fm.jks || { echo "::error::keystore/fm.jks is missing"; exit 1; }
+        got=$(keytool -list -v -keystore keystore/fm.jks -storepass fmfilemanager 2>/dev/null | sed -n 's/^[[:space:]]*SHA256: //p' | head -1 | tr -d ':' | tr 'A-Z' 'a-z')
+        echo "FM keystore SHA-256: $got"
+        [ "$got" = "$expected" ] || { echo "::error::FM signing key changed! keystore/fm.jks must never be replaced"; exit 1; }
 
     - name: Run Unit Tests
       run: ./gradlew testDebugUnitTest --stacktrace
@@ -73,6 +67,17 @@ jobs:
 
     - name: Build Debug & Release APKs
       run: ./gradlew assembleDebug assembleRelease --stacktrace
+
+    - name: Verify APK signing certificate is the permanent FM key
+      run: |
+        set -e
+        expected="1aab672fefc5326c54217adee25966168b5a446d8496fbbbcdfb40be9e24f8bbc"
+        bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+        for apk in app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/debug/app-debug.apk; do
+          got=$("$bt/apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -1)
+          echo "$apk -> $got"
+          [ "$got" = "$expected" ] || { echo "::error::signing certificate mismatch in $apk"; exit 1; }
+        done
 
     - name: Check that the APKs have what the MCP plugin uses
       run: |
