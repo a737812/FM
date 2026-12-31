@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -22,7 +22,7 @@ class ArscTranslationTest {
         val tb = TableBlock()
         val pkg = tb.getOrCreatePackage(0x7f, "com.example.arsc")
         val e1 = pkg.getOrCreate("", "string", "app_name")
-        e1.setValueAsString("OpenManager")
+        e1.setValueAsString("FM")
         val e2 = pkg.getOrCreate("", "string", "greeting")
         e2.setValueAsString("Hello %1\$s (%2\$d)")
         val e3 = pkg.getOrCreate("", "string", "server_url")
@@ -116,7 +116,7 @@ class ArscTranslationTest {
         assertTrue(ArscTranslationGuard.isLikelyNonTranslatable("num", "123.45"))
         assertTrue(ArscTranslationGuard.isLikelyNonTranslatable("ph", "%1\$s (%2\$d)"))
         assertTrue(ArscTranslationGuard.isLikelyNonTranslatable("pref_key_dark", "pref_key_dark"))
-        assertFalse(ArscTranslationGuard.isLikelyNonTranslatable("app_name", "OpenManager"))
+        assertFalse(ArscTranslationGuard.isLikelyNonTranslatable("app_name", "FM"))
         assertFalse(ArscTranslationGuard.isLikelyNonTranslatable("ok", "Save"))
     }
 
@@ -141,14 +141,14 @@ class ArscTranslationTest {
         assertTrue(entries.none { it.isTranslated(sameAsReference = false) })
 
         // Edit via dictionary (SOURCE_TO_TARGET) and single entry update
-        val dict = ArscTranslationDictionary.parse("OpenManager=开源管理器\nHello %1\$s (%2\$d)=你好 %1\$s (%2\$d)")
+        val dict = ArscTranslationDictionary.parse("FM=开源管理器\nHello %1\$s (%2\$d)=你好 %1\$s (%2\$d)")
         val applyRes = ArscTranslationEngine.applyDictionary(entries, dict, sameAsReference = false, overwriteExisting = false)
         assertEquals(2, applyRes.matched)
         assertEquals("你好 %1\$s (%2\$d)", entries[1].translatedText)
         assertTrue(entries[1].isEdited)
 
         // Ensure non-overwriting re-apply skips already translated items
-        val dict2 = ArscTranslationDictionary.parse("OpenManager=Otro")
+        val dict2 = ArscTranslationDictionary.parse("FM=Otro")
         val skipRes = ArscTranslationEngine.applyDictionary(entries, dict2, sameAsReference = false, overwriteExisting = false)
         assertEquals(0, skipRes.matched)
         assertEquals(1, skipRes.skipped)
@@ -158,7 +158,7 @@ class ArscTranslationTest {
         val tbReloaded = TableBlock.load(ByteArrayInputStream(outBytes))
         val pkgReloaded = tbReloaded.getPackageBlockById(0x7f)
         val pair = pkgReloaded.getSpecTypePair("string")
-        assertEquals("OpenManager", pair.getTypeBlock("").getEntry("app_name").valueAsString)
+        assertEquals("FM", pair.getTypeBlock("").getEntry("app_name").valueAsString)
         assertEquals(ValueType.REFERENCE, pair.getTypeBlock("").getEntry("alias_name").valueType)
         assertEquals("Gestor Abierto", pair.getTypeBlock("-es").getEntry("app_name").valueAsString)
         assertEquals("开源管理器", pair.getTypeBlock("-zh-rCN").getEntry("app_name").valueAsString)
@@ -175,7 +175,7 @@ class ArscTranslationTest {
             onlyModified = true,
             sameAsReference = false
         )
-        assertEquals("开源管理器", generated["OpenManager"])
+        assertEquals("开源管理器", generated["FM"])
         assertEquals("你好 %1\$s (%2\$d)", generated["Hello %1\$s (%2\$d)"])
     }
 

@@ -2,12 +2,12 @@
 # APKs installed with Dhizuku (Settings > Install APKs with), from the screen, on an emulator without
 # accounts: a device owner can't be set with them. Needs the build tools of ANDROID_HOME, zip and
 # python3, and an emulator that can be thrown away: the device owner can't be removed later.
-#   bash tools/dhizuku-e2e.sh <debug APK of OpenManager> [output folder] [APK of Dhizuku]
+#   bash tools/dhizuku-e2e.sh <debug APK of FM> [output folder] [APK of Dhizuku]
 set -u
-APK=${1:?the debug APK of OpenManager}; OUT=${2:-dhizuku-e2e}; DHIZUKU_APK=${3:-}
+APK=${1:?the debug APK of FM}; OUT=${2:-dhizuku-e2e}; DHIZUKU_APK=${3:-}
 DHIZUKU_URL=https://github.com/iamr0s/Dhizuku/releases/download/v2.14.0/Dhizuku_v2.14.0.apk
 DHIZUKU_SHA256=d7623354bc73b27ec59c0d4ec9eee11719789beee3bb37a83ba9d46876b37ded
-PKG=com.y.om; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
+PKG=io.fm; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 SETTINGS=$PKG/me.zhanghai.android.files.settings.SettingsActivity
 DZ=com.rosan.dhizuku; PROBE=com.om.dhizukuprobe; D=/storage/emulated/0/om_dhizuku
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; mkdir -p "$OUT"; FAILED=0
@@ -83,12 +83,12 @@ if [ -z "$DHIZUKU_APK" ]; then
     echo "$DHIZUKU_SHA256  $DHIZUKU_APK" | sha256sum -c - >/dev/null || stop "this is not the official APK of Dhizuku"
 fi
 
-# --- OpenManager ---
+# --- FM ---
 log "Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r'))"
 adb shell settings put global hide_error_dialogs 1
 adb logcat -G 8M >/dev/null 2>&1
 adb uninstall $PROBE >/dev/null 2>&1; adb uninstall $PKG >/dev/null 2>&1
-adb install -r -t "$APK" | tail -1 | grep -q Success || stop "OpenManager was not installed"
+adb install -r -t "$APK" | tail -1 | grep -q Success || stop "FM was not installed"
 for p in READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE POST_NOTIFICATIONS; do adb shell pm grant $PKG android.permission.$p >/dev/null 2>&1; done
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow >/dev/null 2>&1
 adb shell appops set $PKG REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1
@@ -137,7 +137,7 @@ says() {
     done
     shot "$1"
     [ $seen = 1 ] || { fail "$1: Settings does not say \"$2\": $(echo "$T" | cut -c1-400)"; return; }
-    tap "Install APKs with" && waits "OpenManager \(.*Dhizuku: $2" 10 && pass "$1: Settings says \"$2\"" \
+    tap "Install APKs with" && waits "FM \(.*Dhizuku: $2" 10 && pass "$1: Settings says \"$2\"" \
         || fail "$1: the list does not say it: $(echo "$T" | cut -c1-400)"
     adb shell input keyevent BACK
 }
@@ -156,7 +156,7 @@ falls_back inactive_install
 adb shell dpm set-device-owner $DZ/$DZ.server.DhizukuDAReceiver 2>&1 | tee -a "$OUT/dhizuku.txt" | grep -q Success \
     || stop "Dhizuku is not the device owner"
 sleep 3
-says unauthorized "OpenManager is not authorized"
+says unauthorized "FM is not authorized"
 falls_back unauthorized_install
 
 # --- Choosing it asks for the authorization ---
@@ -204,7 +204,7 @@ else shot archive; fail "archive: could not press Install"; fi
 
 # --- Back to the default ---
 adb uninstall $PROBE >/dev/null 2>&1
-choose "OpenManager \(.*" || fail "the default can't be chosen again"
+choose "FM \(.*" || fail "the default can't be chosen again"
 sleep 2; falls_back default_again
 
 adb logcat -d > "$OUT/logcat.txt"; grep -E 'OMDhizuku|DhizukuService| Dhizuku *:' "$OUT/logcat.txt" | tail -40 | tee "$OUT/log.txt"

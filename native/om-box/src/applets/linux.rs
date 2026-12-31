@@ -381,7 +381,7 @@ pub fn main_open(args: &[OsString]) -> i32 {
 }
 
 fn no_dir() -> i32 {
-    say!("om-linux: only works in OpenManager's terminal without root.");
+    say!("om-linux: only works in FM's terminal without root.");
     127
 }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -140,7 +140,7 @@ object ArscTranslationDictionary {
             }
         }
         val sb = StringBuilder(cleanPairs.size * 48 + 160)
-        sb.append("# OpenManager Translation Dictionary\n")
+        sb.append("# FM Translation Dictionary\n")
         sb.append("# Mode: ").append(mode.name).append('\n')
         sb.append("# Source: ").append(sourceLabel).append(" -> Target: ").append(targetLabel).append('\n')
         sb.append("# Entries: ").append(cleanPairs.size).append('\n')

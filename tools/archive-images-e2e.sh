@@ -4,7 +4,7 @@
 # p7zip-full (or 7zip), zip and rar.
 #   bash tools/archive-images-e2e.sh <output folder>
 set -u
-PKG=com.y.om; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
+PKG=io.fm; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 OUT=${1:-archive-images-e2e}; W=$(mktemp -d); D=/sdcard/om_comics; mkdir -p "$OUT"; FAILED=0
 log() { echo "$*" | tee -a "$OUT/images.txt"; }
 pass() { log "PASS  $*"; }; fail() { log "FAIL  $*"; echo "::error::$*"; FAILED=1; }

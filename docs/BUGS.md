@@ -1,4 +1,4 @@
-# OpenManager Bug Tracker
+# FM Bug Tracker
 
 ## Severidad de Bugs
 - **Alta (P0)**: Cuelgues de la app (Crash / ANR), pérdida o corrupción de datos.

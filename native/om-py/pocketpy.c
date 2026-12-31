@@ -1727,7 +1727,7 @@ void function__gc_mark(void* ud, c11_vector* p_stack);
 
 typedef struct {
     FILE* file;
-    // OpenManager: not the pointer to the mode, which upstream keeps after its string is gone.
+    // FM: not the pointer to the mode, which upstream keeps after its string is gone.
     bool is_binary;
 } io_FileIO;
 

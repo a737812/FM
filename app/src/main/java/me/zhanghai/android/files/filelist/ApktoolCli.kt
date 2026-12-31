@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -9,7 +9,7 @@ import java.io.File
 
 /**
  * Standalone Android command-line interface (CLI) entry point for Apktool.
- * Can be invoked directly via `/system/bin/app_process` in OpenManager's terminal,
+ * Can be invoked directly via `/system/bin/app_process` in FM's terminal,
  * Termex, or any unprivileged/privileged Android shell session:
  *
  * `app_process -Djava.class.path=base.apk /system/bin me.zhanghai.android.files.filelist.ApktoolCli "$@"`
@@ -54,14 +54,14 @@ object ApktoolCli {
     }
 
     private fun printVersion() {
-        println("OpenManager Apktool v${ApktoolEngine.VERSION} (Android ART Native Edition)")
+        println("FM Apktool v${ApktoolEngine.VERSION} (Android ART Native Edition)")
         println("Smali & Baksmali v3.0.9, Dexlib2 API 34 resilient engine")
         println("AXML 32-bit Architecture Support (ARM64-v8a / ARMv7 / x86_64)")
     }
 
     private fun printHelp() {
         println("""
-            OpenManager Apktool v${ApktoolEngine.VERSION} - Android ART Native Reverse Engineering CLI
+            FM Apktool v${ApktoolEngine.VERSION} - Android ART Native Reverse Engineering CLI
             Usage: apktool <command> [options] <file_or_dir>
 
             Commands:

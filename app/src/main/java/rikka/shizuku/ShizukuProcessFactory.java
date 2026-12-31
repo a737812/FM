@@ -3,7 +3,7 @@ package rikka.shizuku;
 import moe.shizuku.server.IRemoteProcess;
 
 /**
- * Factory granting OpenManager access to Shizuku's remote process execution.
+ * Factory granting FM access to Shizuku's remote process execution.
  * Located in package rikka.shizuku to access the package-private ShizukuRemoteProcess constructor
  * and protected requireService() accessor.
  */

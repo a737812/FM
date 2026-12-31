@@ -4,11 +4,11 @@ To be opened at https://gitlab.com/IzzyOnDroid/repo/-/issues with the "App inclu
 
 ---
 
-**App name:** OpenManager
-**Package:** `com.y.om`
-**Source code:** https://github.com/uamo11/OpenManager
+**App name:** FM
+**Package:** `io.fm`
+**Source code:** https://github.com/a737812/FM
 **License:** GPL-3.0-or-later
-**APK source:** GitHub releases, asset `OpenManager-vX.Y.Z-release.apk` (one APK, armeabi-v7a + arm64-v8a)
+**APK source:** GitHub releases, asset `FM-vX.Y.Z-release.apk` (one APK, armeabi-v7a + arm64-v8a)
 **Current version:** 3.5.8 (217)
 **Metadata:** Fastlane, in `fastlane/metadata/android` (en-US, es-ES, zh-CN; changelogs per versionCode)
 

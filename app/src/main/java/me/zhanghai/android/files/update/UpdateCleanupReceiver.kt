@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -10,7 +10,7 @@ import android.content.Context
 import android.content.Intent
 
 /**
- * Cleans up previously downloaded OpenManager update APKs once Android has finished replacing
+ * Cleans up previously downloaded FM update APKs once Android has finished replacing
  * the application package, preventing premature deletion while PackageInstaller is staging.
  */
 class UpdateCleanupReceiver : BroadcastReceiver() {

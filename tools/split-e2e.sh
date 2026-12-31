@@ -3,7 +3,7 @@
 # of their parts and extracted by the app. Needs p7zip-full (or 7zip), zip and rar.
 #   bash tools/split-e2e.sh <output folder>
 set -u
-PKG=com.y.om; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
+PKG=io.fm; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 OUT=${1:-split-e2e}; W=$(mktemp -d); D=/sdcard/om_split; mkdir -p "$OUT"; FAILED=0
 log() { echo "$*" | tee -a "$OUT/split.txt"; }
 pass() { log "PASS  $*"; }; fail() { log "FAIL  $*"; FAILED=1; }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -31,7 +31,7 @@ class WebChatTest {
     fun setUp() {
         base = Files.createTempDirectory("omchat").toFile()
         val root = File(base, "storage").apply { mkdirs() }
-        received = File(root, "Download/OpenManager")
+        received = File(root, "Download/FM")
         chat = WebChat(received)
         server = WebAccessServer(root, code, "INDEX", "Test phone", null, chat)
         server.start(0..0)

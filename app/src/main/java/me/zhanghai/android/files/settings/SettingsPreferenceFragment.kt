@@ -217,14 +217,14 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         }
 
         findPreference<Preference>(getString(R.string.pref_key_about_settings))?.let { pref ->
-            pref.summary = "OpenManager v${me.zhanghai.android.files.BuildConfig.VERSION_NAME}"
+            pref.summary = "FM v${me.zhanghai.android.files.BuildConfig.VERSION_NAME}"
             pref.setOnPreferenceClickListener {
                 requireContext().startActivitySafe(me.zhanghai.android.files.about.AboutActivity::class.createIntent())
                 true
             }
         }
 
-        // Every open source project OpenManager uses, Material Files among them.
+        // Every open source project FM uses, Material Files among them.
         findPreference<Preference>(getString(R.string.pref_key_acknowledgement))?.setOnPreferenceClickListener {
             me.zhanghai.android.files.ui.LicensesDialogFragment.show(this)
             true

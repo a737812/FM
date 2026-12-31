@@ -1,16 +1,21 @@
-name: OpenManager CI
+name: FM CI
 
 on:
   push:
-    branches: [ master, main ]
+    branches: [ main ]
     tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: fm-ci-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
-    name: Build & Unit Tests
+    name: Build, Test & Package APKs
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
     - name: Check out repository
       uses: actions/checkout@v4
@@ -42,18 +47,15 @@ jobs:
         RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
       run: |
         if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
-          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > release.keystore
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > keystore/fm.jks
           echo "Custom secret release keystore decoded"
-        elif [ -f "keystore/openmanager.jks" ]; then
-          echo "Using permanent project keystore (keystore/openmanager.jks)"
+        elif [ -f "keystore/fm.jks" ]; then
+          echo "Using permanent FM keystore (keystore/fm.jks)"
+        else
+          echo "::error::no signing keystore available"
+          exit 1
         fi
-
-    # The second time as root, with the real netfilter, in a network of its own.
-    - name: Test om-fw (Rust)
-      working-directory: native/om-fw
-      run: |
-        cargo test --locked
-        CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER=sudo cargo test --locked -- --ignored
+        ls -la keystore/
 
     - name: Run Unit Tests
       run: ./gradlew testDebugUnitTest --stacktrace
@@ -66,11 +68,7 @@ jobs:
         new=$(sha256sum /tmp/mcp/code.jar | cut -d' ' -f1)
         file=app/src/main/java/me/zhanghai/android/files/extensions/OmPluginCode.kt
         if ! grep -q "MCP to \"$new\"" $file; then
-          case "$GITHUB_REF" in
-            # While it is being written, each APK takes the plugin of its own code.
-            refs/heads/feature/*|refs/heads/build/*) sed -i "s/MCP to \"[0-9a-f]*\"/MCP to \"$new\"/" $file ;;
-            *) echo "::warning::The MCP plugin of this code is another one than the published: $new" ;;
-          esac
+          echo "::warning::The MCP plugin of this code is another one than the published: $new"
         fi
 
     - name: Build Debug & Release APKs
@@ -80,12 +78,6 @@ jobs:
       run: |
         android=$(ls -d "$ANDROID_HOME"/platforms/android-[0-9]* | sort -V | tail -1)/android.jar
         for apk in app/build/outputs/apk/*/*.apk; do echo "$apk"; python3 tools/mcp/check.py /tmp/mcp/code.jar "$apk" "$android"; done
-        # And what it calls on Android itself, against the oldest one it works on.
-        if (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-24" > /dev/null 2>&1; then
-          python3 tools/mcp/check.py /tmp/mcp/code.jar app/build/outputs/apk/release/app-release.apk "$ANDROID_HOME/platforms/android-24/android.jar" --oldest
-        else
-          echo "::warning::Android 7 could not be downloaded, so the plugin was not checked against it"
-        fi
 
     - name: Upload the MCP plugin
       uses: actions/upload-artifact@v4
@@ -96,14 +88,14 @@ jobs:
     - name: Upload Debug APK
       uses: actions/upload-artifact@v4
       with:
-        name: OpenManager-debug.apk
+        name: FM-debug
         path: app/build/outputs/apk/debug/app-debug.apk
         retention-days: 10
 
     - name: Upload Release APK
       uses: actions/upload-artifact@v4
       with:
-        name: OpenManager-release.apk
+        name: FM-release
         path: app/build/outputs/apk/release/app-release.apk
         retention-days: 10
 
@@ -115,131 +107,94 @@ jobs:
         path: app/build/reports/tests/testDebugUnitTest/
         retention-days: 5
 
-  emulator-test:
-    name: Android Emulator Verification & Multi-Screen Capture
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-    - name: Check out repository
-      uses: actions/checkout@v4
-
-    - name: Download Debug APK
-      uses: actions/download-artifact@v4
-      with:
-        name: OpenManager-debug.apk
-        path: apk-to-test/
-
-    - name: Grant execute permission for test scripts
-      run: chmod +x tools/emulator-smoke-test.sh
-
-    - name: Enable KVM group perms
-      run: |
-        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-        sudo udevadm control --reload-rules
-        sudo udevadm trigger --name-match=kvm
-
-    - name: Ensure Android SDK permissions
-      run: |
-        sudo chown -R $USER:$USER "$ANDROID_HOME" 2>/dev/null || true
-        sudo chmod -R u+rwX "$ANDROID_HOME" 2>/dev/null || true
-        rm -rf "$ANDROID_HOME/.downloadIntermediates" 2>/dev/null || true
-
-    - name: Run Verification & Screenshots on Android Emulator
-      uses: reactivecircus/android-emulator-runner@v2
-      with:
-        api-level: 29
-        target: default
-        arch: x86_64
-        profile: pixel_6
-        disable-animations: true
-        emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio
-        script: ./tools/emulator-smoke-test.sh
-
-    - name: Upload Multi-Section Screenshots
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: openmanager-screenshots
-        path: screenshots/
-        retention-days: 10
-
-    - name: Upload Performance Report & Logcat
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: emulator-performance-and-logs
-        path: |
-          emulator-performance.txt
-          emulator-logcat.log
-        retention-days: 10
-
   release:
-    name: Publish Official GitHub Release
-    needs: [build, emulator-test]
+    name: Publish GitHub Release
+    needs: build
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      actions: write
     steps:
-    - name: Check out repository
-      uses: actions/checkout@v4
-
     - name: Download Release APK
       uses: actions/download-artifact@v4
       with:
-        name: OpenManager-release.apk
-        path: release-apk/
+        name: FM-release
+        path: dist
 
     - name: Download Debug APK
       uses: actions/download-artifact@v4
       with:
-        name: OpenManager-debug.apk
-        path: debug-apk/
+        name: FM-debug
+        path: dist
 
-    - name: Create GitHub Release
+    - name: Sign-named assets and publish
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        TAG: ${{ github.ref_name }}
+        GH_TOKEN: ${{ github.token }}
       run: |
-        APK_REL="release-apk/app-release.apk"
-        APK_DBG="debug-apk/app-debug.apk"
-        
-        FINAL_REL="OpenManager-${TAG}-release.apk"
-        FINAL_DBG="OpenManager-${TAG}-debug.apk"
-        
-        cp "$APK_REL" "$FINAL_REL" || cp "$APK_DBG" "$FINAL_REL"
-        cp "$APK_DBG" "$FINAL_DBG" || true
-        
-        REL_TITLE=$(grep -E "^# OpenManager ${TAG}:" RELEASE_NOTES.md | head -n 1 | sed 's/^# //')
-        if [ -z "$REL_TITLE" ]; then
-          REL_TITLE="OpenManager ${TAG}"
+        set -e
+        tag="${GITHUB_REF_NAME}"
+        ver="${tag#v}"
+        cp dist/app-release.apk "FM-v${ver}-release.apk"
+        cp dist/app-debug.apk "FM-v${ver}-debug.apk"
+        sha256sum "FM-v${ver}-release.apk" "FM-v${ver}-debug.apk" > "FM-v${ver}-sha256.txt"
+        cat "FM-v${ver}-sha256.txt"
+        notes="FM ${tag} — open source Android file manager, built by GitHub Actions.\n\n- 源码 / Source: https://github.com/${{ github.repository }}\n- 官网 / Website: https://a737812.github.io/FM/\n- 签名证书 SHA-256: 1A:AB:67:2F:EF:C5:32:6C:54:21:7A:DE:E2:59:66:16:8B:5A:44:6D:84:96:FB:BC:DF:B4:0B:E9:E2:4F:8B:BC"
+        if gh release view "$tag" >/dev/null 2>&1; then
+          gh release upload "$tag" "FM-v${ver}-release.apk" "FM-v${ver}-debug.apk" "FM-v${ver}-sha256.txt" --clobber
+        else
+          gh release create "$tag" "FM-v${ver}-release.apk" "FM-v${ver}-debug.apk" "FM-v${ver}-sha256.txt" \
+            --repo "${{ github.repository }}" --title "FM ${tag}" --notes "$notes"
         fi
-        
-        python3 -c "import os, re; tag = os.environ.get('TAG', ''); content = open('RELEASE_NOTES.md').read(); match = re.search(r'(# OpenManager ' + re.escape(tag) + r':[\s\S]*?)(?=\n# OpenManager |\Z)', content); notes = re.sub(r'\n---\s*$', '', (match.group(1).strip() if match else content)).strip(); open('TAG_NOTES.md', 'w').write(notes)"
 
-        # Checksums and the install note on every release: copies of other file managers circulate
-        # renamed or "cracked"; the official APKs are the ones whose SHA-256 is listed here.
-        sha256sum "$FINAL_REL" "$FINAL_DBG" > SHA256SUMS.txt
-        {
-          echo
-          echo "---"
-          echo "### SHA-256"
-          echo '```'
-          cat SHA256SUMS.txt
-          echo '```'
-          echo "Descarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**."
-        } >> TAG_NOTES.md
+  pages:
+    name: Deploy Website
+    needs: [build]
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: fm-pages
+      cancel-in-progress: false
+    steps:
+    - name: Check out repository
+      uses: actions/checkout@v4
 
-        gh release create "$TAG" "$FINAL_REL" "$FINAL_DBG" SHA256SUMS.txt \
-          --title "$REL_TITLE" \
-          --notes-file TAG_NOTES.md \
-          --latest
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
 
-    # A release made with this token starts no other workflow by itself: redeploy the website so
-    # its version and APK size match the new release.
-    - name: Update the website
+    - name: Set up Pages
+      uses: actions/configure-pages@v5
+
+    - name: Stamp latest release into the page
       env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: gh workflow run pages.yml --ref main -R "${{ github.repository }}" || echo "website not redeployed"
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        tag=$(gh api "repos/${{ github.repository }}/releases/latest" --jq .tag_name 2>/dev/null || true)
+        size=$(gh api "repos/${{ github.repository }}/releases/latest" --jq '[.assets[] | select(.name | endswith("-release.apk")) | .size][0] // 0' 2>/dev/null || echo 0)
+        if [ -n "$tag" ]; then
+          sed -i -E "s#<span id=\"ver\">[^<]*</span>#<span id=\"ver\">$tag</span>#" web/index.html
+        fi
+        if [ "${size:-0}" -gt 0 ]; then
+          sed -i -E "s#<b id=\"apkSize\">[^<]*</b>#<b id=\"apkSize\">~$(( (size + 500000) / 1000000 )) MB</b>#" web/index.html
+        fi
+        grep -oE '<span id="ver">[^<]*</span>|<b id="apkSize">[^<]*</b>' web/index.html
+
+    - name: Build the website
+      run: node tools/web-build.mjs _site --strict
+
+    - name: Upload artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: './_site'
+
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4

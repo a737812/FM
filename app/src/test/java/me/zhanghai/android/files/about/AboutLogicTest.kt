@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -21,15 +21,15 @@ class AboutLogicTest {
 
     @Test
     fun testAuthorAndRepositoryAttribution() {
-        val authorName = "Uamo11"
-        val authorWebsite = "https://uam.lol"
-        val authorGitHub = "https://github.com/uamo11"
-        val repoUrl = "https://github.com/uamo11/OpenManager"
+        val authorName = "a737812"
+        val authorWebsite = "https://a737812.github.io/FM"
+        val authorGitHub = "https://github.com/a737812"
+        val repoUrl = "https://github.com/a737812/FM"
 
-        assertEquals("Uamo11", authorName)
-        assertTrue(authorWebsite.contains("uam.lol"))
-        assertTrue(authorGitHub.contains("github.com/uamo11"))
-        assertTrue(repoUrl.contains("uamo11/OpenManager"))
+        assertEquals("a737812", authorName)
+        assertTrue(authorWebsite.contains("a737812.github.io/FM"))
+        assertTrue(authorGitHub.contains("github.com/a737812"))
+        assertTrue(repoUrl.contains("a737812/FM"))
     }
 
     @Test

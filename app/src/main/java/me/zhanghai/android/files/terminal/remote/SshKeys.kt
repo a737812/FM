@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -101,7 +101,7 @@ object SshKeys {
         val safe = publicKeyLine.replace("'", "")
         return "umask 077; mkdir -p ~/.ssh && touch ~/.ssh/authorized_keys && " +
             "(grep -qxF '$safe' ~/.ssh/authorized_keys || echo '$safe' >> ~/.ssh/authorized_keys) && " +
-            "chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys && echo 'OpenManager: key installed'"
+            "chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys && echo 'FM: key installed'"
     }
 
     /** Comments end up in a shell command and authorized_keys: keep them to a safe charset. */

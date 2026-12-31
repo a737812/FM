@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -42,7 +42,7 @@ class ProxyResult(
 )
 
 /**
- * One check at a time, kept through rotations. The program (github.com/uamo11/OpenManager-NetVex)
+ * One check at a time, kept through rotations. The program (github.com/a737812/FM-NetVex)
  * gets the list with the addresses already resolved, so it needs no DNS and cannot reach others.
  */
 object ProxyCheck {

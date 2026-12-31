@@ -718,10 +718,10 @@
     <string name="about_licenses_title">Licenças</string>
     <string name="about_privacy_policy_title">Política de privacidade</string>
     <string name="about_author_title">Autor</string>
-    <string name="about_author_name_title" translatable="false">Uamo11</string>
+    <string name="about_author_name_title" translatable="false">a737812</string>
     <string name="about_author_github_title">Seguir no GitHub</string>
     <string name="om_editor_font">Fonte</string>
-    <string name="om_editor_font_mono">OpenManager Mono</string>
+    <string name="om_editor_font_mono">FM Mono</string>
     <string name="om_editor_font_mt">Estilo MT (Roboto)</string>
     <string name="om_editor_font_system_mono">Monoespaçada do sistema</string>
     <string name="om_editor_font_sans">Sem serifa</string>
@@ -771,13 +771,13 @@
     <string name="om_sqlite_saved">Banco de dados salvo com o dono e as permissões</string>
     <string name="about_base_project_note">Baseado no Material Files de Hai Zhang (GPL-3.0)</string>
     <string name="about_donate_title">Doações</string>
-    <string name="about_donate_summary">O OpenManager é gratuito e não tem anúncios. Se ele for útil para você, pode apoiar o desenvolvimento.</string>
+    <string name="about_donate_summary">O FM é gratuito e não tem anúncios. Se ele for útil para você, pode apoiar o desenvolvimento.</string>
     <string name="about_donate_crypto_title">Doar com Crypto</string>
     <string name="about_donate_crypto_subtitle">Toque em uma moeda para copiar o endereço</string>
     <string name="about_donate_crypto_copied_format">Endereço de %1$s copiado</string>
     <string name="om_text_editor_backup_on_save">Backup ao salvar</string>
     <string name="om_text_editor_backup_on_save_summary">Mantém a versão anterior como nome.bak ao lado do arquivo</string>
-    <string name="om_android_data_no_root_message_format">O Android 11 e mais recentes bloqueiam %1$s para apps sem root. O Shizuku (grátis, sem root: inicia pela depuração sem fio) dá ao OpenManager acesso completo, como no MT Manager. Em alguns celulares a permissão de pasta do sistema ainda funciona; nas versões novas do Android ela só oferece Download.</string>
+    <string name="om_android_data_no_root_message_format">O Android 11 e mais recentes bloqueiam %1$s para apps sem root. O Shizuku (grátis, sem root: inicia pela depuração sem fio) dá ao FM acesso completo, como no MT Manager. Em alguns celulares a permissão de pasta do sistema ainda funciona; nas versões novas do Android ela só oferece Download.</string>
     <string name="om_android_data_try_folder_grant">Tentar permissão de pasta</string>
     <string name="om_android_data_picker_refused_format">O seletor do sistema devolveu a pasta “%1$s” em vez de %2$s: esta versão do Android não deixa mais apps sem root abri-la. Use o Shizuku (não precisa de root) ou abra %2$s no app Arquivos do sistema para copiar o que precisar para Download.</string>
     <string name="om_android_data_open_system_files">Arquivos do sistema</string>
@@ -876,7 +876,7 @@
     <string name="om_sdb_empty">Nada por aqui</string>
     <string name="om_sdb_read_only">Somente leitura: o Android mostra aos apps apenas parte das configurações. Com root ou Shizuku você vê todas e pode alterá-las.</string>
     <string name="om_sdb_partial">Você pode alterar estas configurações, mas o Android mostra aos apps apenas parte delas. Com root ou Shizuku você vê todas.</string>
-    <string name="om_sdb_warning">São os valores com que o próprio Android trabalha. Um valor errado pode danificar parte do sistema. O OpenManager lembra o valor que cada configuração tinha, para você restaurá-lo em “Alterados”.</string>
+    <string name="om_sdb_warning">São os valores com que o próprio Android trabalha. Um valor errado pode danificar parte do sistema. O FM lembra o valor que cada configuração tinha, para você restaurá-lo em “Alterados”.</string>
     <string name="om_sdb_understood">Entendi</string>
     <string name="om_sdb_delete_message">Excluir esta configuração? O Android usará o valor padrão ou a criará novamente.</string>
     <plurals name="om_archive_volumes_hint_format">
@@ -896,7 +896,7 @@
     <string name="om_watch_shared">%1$d apps compartilham este usuário do Android: aqui aparece o que todos fazem.</string>
     <string name="om_watch_not_seen">O kernel deste telefone não mostra: %1$s.</string>
     <string name="om_watch_unsupported">O kernel deste telefone não permite.\n%1$s</string>
-    <string name="om_watch_needs_root">Precisa de root: permita-o ao OpenManager e toque em Começar de novo.</string>
+    <string name="om_watch_needs_root">Precisa de root: permita-o ao FM e toque em Começar de novo.</string>
     <string name="om_watch_lost">Houve muitos ao mesmo tempo: faltam %1$d.</string>
     <string name="om_watch_save">Salvar a lista</string>
     <string name="om_watch_saved">Salva em %1$s</string>
@@ -929,7 +929,7 @@
     <string name="om_mem_about">Só olha: não muda nada no app, e o que você vê não sai deste telefone.</string>
     <string name="om_mem_summary">%1$d regiões · %2$s no total · %3$s onde pode escrever</string>
     <string name="om_mem_working">Lendo a memória…</string>
-    <string name="om_mem_needs_root">Precisa de root: permita para o OpenManager e toque em Repetir.</string>
+    <string name="om_mem_needs_root">Precisa de root: permita para o FM e toque em Repetir.</string>
     <string name="om_mem_not_running">O app não está em execução. Abra-o, volte aqui e toque em Repetir.</string>
     <string name="om_mem_failed">Não foi possível.\n%1$s</string>
     <string name="om_mem_tab_maps">Mapa</string>

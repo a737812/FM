@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -877,9 +877,9 @@ class VaultActivity : VaultBaseActivity() {
 }
 
 /**
- * The videos to import, picked in OpenManager's own file list like MT does (all of the storage,
+ * The videos to import, picked in FM's own file list like MT does (all of the storage,
  * the original can be deleted), not in the system picker. Local files come back as file:// so
- * the importer reads and deletes them directly; the rest through OpenManager's provider.
+ * the importer reads and deletes them directly; the rest through FM's provider.
  */
 private class PickVideosContract : ActivityResultContract<Unit, List<Uri>>() {
     override fun createIntent(context: Context, input: Unit): Intent =

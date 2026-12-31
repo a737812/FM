@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -58,7 +58,7 @@ data class RemoteProfile(
     val password: String? = null,
     val privateKey: String? = null,
     val keyPassphrase: String? = null,
-    /** Lines typed after login, e.g. `tmux new -A -s main` then `cd ~/OpenManager`. */
+    /** Lines typed after login, e.g. `tmux new -A -s main` then `cd ~/FM`. */
     val startupCommands: String = "",
     val shortcuts: List<RemoteShortcut> = emptyList(),
     val keepAliveSeconds: Int = DEFAULT_KEEP_ALIVE_SECONDS,

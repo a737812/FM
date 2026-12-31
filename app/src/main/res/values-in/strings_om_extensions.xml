@@ -68,7 +68,7 @@
     <string name="om_tool_ready_format">%1$s %2$s siap</string>
     <string name="om_tool_failed">Tidak dapat dipasang</string>
     <string name="om_tool_background">Di latar belakang</string>
-    <string name="om_plugin_code_outdated">Plugin ini tidak cocok dengan versi OpenManager ini: perbarui atau pasang ulang di toko.</string>
+    <string name="om_plugin_code_outdated">Plugin ini tidak cocok dengan versi FM ini: perbarui atau pasang ulang di toko.</string>
     <string name="om_plugin_code_android_7">Memerlukan Android 7 atau yang lebih baru.</string>
     <string name="om_tool_unsupported">Membutuhkan ponsel 64-bit (arm64) dengan Android 7 atau lebih baru.</string>
     <string name="om_tool_first_time_format">%1$s akan diunduh dari situs resminya (sekitar %2$d MB). Berfungsi tanpa root dan tanpa Termux.</string>
@@ -135,10 +135,10 @@
     <string name="om_term_diag_sigsegv_fix">Biner crash karena akses memori tidak valid</string>
     <string name="om_term_enter_to_close">Enter untuk menutup</string>
     <string name="om_tool_opening_format">Membuka %1$s…</string>
-    <string name="om_ext_verified">Diverifikasi oleh OpenManager</string>
+    <string name="om_ext_verified">Diverifikasi oleh FM</string>
     <string name="om_ext_credit_format">Dibuat dengan %1$s, karya %2$s</string>
-    <string name="om_ext_remove_confirm">Hapus dari OpenManager?</string>
-    <string name="om_ext_remove_service_confirm">Hapus dari OpenManager? Plugin langsung berhenti, dan asisten yang Anda tambahkan kehilangan kunci dan izinnya.</string>
+    <string name="om_ext_remove_confirm">Hapus dari FM?</string>
+    <string name="om_ext_remove_service_confirm">Hapus dari FM? Plugin langsung berhenti, dan asisten yang Anda tambahkan kehilangan kunci dan izinnya.</string>
     <string name="om_proxy_title">Periksa proxy</string>
     <string name="om_proxy_website">Situs yang diperiksa</string>
     <string name="om_proxy_list">Proxy, satu per baris</string>
@@ -192,7 +192,7 @@
     <string name="settings_plugin_python_summary">Menjalankan berkas .py dari menunya</string>
     <string name="settings_plugin_translator_summary">Menerjemahkan teks yang dipilih di editor</string>
     <string name="settings_plugins_all_summary">Plugin, tema, dan repositori lainnya</string>
-    <string name="om_ext_included">Termasuk dalam OpenManager</string>
+    <string name="om_ext_included">Termasuk dalam FM</string>
     <string name="om_ext_translate_other_app">Aplikasi lain</string>
     <string name="om_plugin_enabled">Aktif</string>
     <string name="om_plugin_python_run">Jalankan Python</string>
@@ -219,7 +219,7 @@
     <string name="om_tool_how">Cara pakai</string>
     <string name="om_tool_how_text">Tekan lama sebuah file lalu pilih salah satu ini di menunya:</string>
     <string name="om_voices_title">Suara offline</string>
-    <string name="om_voices_engine">Suara OpenManager</string>
+    <string name="om_voices_engine">Suara FM</string>
     <string name="om_voices_intro">Suara alami yang bekerja tanpa internet dan tidak mengirim apa pun. Setelah diunduh, suara tersedia di “Baca nyaring” aplikasi ini dan, jika dipilih di setelan ponsel, di aplikasi lain.</string>
     <string name="om_voices_system">Pakai di seluruh ponsel</string>
     <string name="om_voices_installed">Suara Anda</string>

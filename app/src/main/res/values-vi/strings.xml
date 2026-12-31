@@ -548,7 +548,7 @@
     <string name="about_licenses_title">Giấy phép</string>
     <string name="about_privacy_policy_title">Chính sách riêng tư</string>
     <string name="about_author_title">Tác giả</string>
-    <string name="about_author_name_title" translatable="false">Uamo11</string>
+    <string name="about_author_name_title" translatable="false">a737812</string>
     <string name="about_author_github_title">Theo dõi trên GitHub</string>
     <string name="file_create_archive_level">Mức nén</string>
     <string-array name="file_create_archive_level_entries">
@@ -560,7 +560,7 @@
         <item>Siêu cao</item>
     </string-array>
     <string name="om_editor_font">Phông chữ</string>
-    <string name="om_editor_font_mono">OpenManager Mono</string>
+    <string name="om_editor_font_mono">FM Mono</string>
     <string name="om_editor_font_mt">Kiểu MT (Roboto)</string>
     <string name="om_editor_font_system_mono">Phông đơn cách hệ thống</string>
     <string name="om_editor_font_sans">Sans serif</string>
@@ -610,13 +610,13 @@
     <string name="om_sqlite_saved">Đã lưu cơ sở dữ liệu cùng chủ sở hữu và quyền</string>
     <string name="about_base_project_note">Dựa trên Material Files của Hai Zhang (GPL-3.0)</string>
     <string name="about_donate_title">Ủng hộ</string>
-    <string name="about_donate_summary">OpenManager miễn phí và không có quảng cáo. Nếu thấy hữu ích, bạn có thể ủng hộ việc phát triển.</string>
+    <string name="about_donate_summary">FM miễn phí và không có quảng cáo. Nếu thấy hữu ích, bạn có thể ủng hộ việc phát triển.</string>
     <string name="about_donate_crypto_title">Ủng hộ bằng Crypto</string>
     <string name="about_donate_crypto_subtitle">Chạm vào đồng tiền để sao chép địa chỉ</string>
     <string name="about_donate_crypto_copied_format">Đã sao chép địa chỉ %1$s</string>
     <string name="om_text_editor_backup_on_save">Sao lưu khi lưu</string>
     <string name="om_text_editor_backup_on_save_summary">Giữ phiên bản trước dưới dạng tên.bak cạnh tệp</string>
-    <string name="om_android_data_no_root_message_format">Android 11 trở lên chặn %1$s với ứng dụng không có root. Shizuku (miễn phí, không cần root: khởi động qua Gỡ lỗi không dây) cho OpenManager toàn quyền truy cập, như MT Manager. Trên một số điện thoại, quyền thư mục của hệ thống vẫn hoạt động; ở các bản Android mới nó chỉ đưa ra Download.</string>
+    <string name="om_android_data_no_root_message_format">Android 11 trở lên chặn %1$s với ứng dụng không có root. Shizuku (miễn phí, không cần root: khởi động qua Gỡ lỗi không dây) cho FM toàn quyền truy cập, như MT Manager. Trên một số điện thoại, quyền thư mục của hệ thống vẫn hoạt động; ở các bản Android mới nó chỉ đưa ra Download.</string>
     <string name="om_android_data_try_folder_grant">Thử quyền thư mục</string>
     <string name="om_android_data_picker_refused_format">Trình chọn của hệ thống trả về thư mục “%1$s” thay vì %2$s: phiên bản Android này không còn cho ứng dụng không có root mở nó. Hãy dùng Shizuku (không cần root), hoặc mở %2$s trong ứng dụng Files của hệ thống để sao chép những gì cần vào Download.</string>
     <string name="om_android_data_open_system_files">Ứng dụng Files hệ thống</string>
@@ -715,7 +715,7 @@
     <string name="om_sdb_empty">Không có gì ở đây</string>
     <string name="om_sdb_read_only">Chỉ đọc: Android chỉ cho ứng dụng thấy một phần cài đặt. Với root hoặc Shizuku, bạn thấy tất cả và có thể thay đổi.</string>
     <string name="om_sdb_partial">Bạn có thể thay đổi các cài đặt này, nhưng Android chỉ cho ứng dụng thấy một phần. Với root hoặc Shizuku, bạn thấy tất cả.</string>
-    <string name="om_sdb_warning">Đây là các giá trị mà chính Android sử dụng. Giá trị sai có thể làm hỏng một phần hệ thống. OpenManager ghi nhớ giá trị cũ của từng cài đặt để bạn khôi phục trong “Đã thay đổi”.</string>
+    <string name="om_sdb_warning">Đây là các giá trị mà chính Android sử dụng. Giá trị sai có thể làm hỏng một phần hệ thống. FM ghi nhớ giá trị cũ của từng cài đặt để bạn khôi phục trong “Đã thay đổi”.</string>
     <string name="om_sdb_understood">Tôi hiểu</string>
     <string name="om_sdb_delete_message">Xóa cài đặt này? Android sẽ dùng giá trị mặc định hoặc tạo lại.</string>
     <plurals name="om_archive_volumes_hint_format">
@@ -733,7 +733,7 @@
     <string name="om_watch_shared">%1$d ứng dụng dùng chung người dùng Android này: hoạt động của tất cả đều hiện ở đây.</string>
     <string name="om_watch_not_seen">Nhân của điện thoại này không cho thấy: %1$s.</string>
     <string name="om_watch_unsupported">Nhân của điện thoại này không cho phép.\n%1$s</string>
-    <string name="om_watch_needs_root">Cần root: hãy cấp cho OpenManager rồi nhấn Bắt đầu lại.</string>
+    <string name="om_watch_needs_root">Cần root: hãy cấp cho FM rồi nhấn Bắt đầu lại.</string>
     <string name="om_watch_lost">Quá nhiều cùng lúc: thiếu %1$d mục.</string>
     <string name="om_watch_save">Lưu danh sách</string>
     <string name="om_watch_saved">Đã lưu vào %1$s</string>
@@ -766,7 +766,7 @@
     <string name="om_mem_about">Chỉ xem: không thay đổi gì trong ứng dụng, và những gì bạn thấy vẫn ở trên điện thoại này.</string>
     <string name="om_mem_summary">%1$d vùng · tổng cộng %2$s · %3$s có thể ghi</string>
     <string name="om_mem_working">Đang đọc bộ nhớ…</string>
-    <string name="om_mem_needs_root">Cần root: hãy cấp quyền cho OpenManager rồi nhấn Thử lại.</string>
+    <string name="om_mem_needs_root">Cần root: hãy cấp quyền cho FM rồi nhấn Thử lại.</string>
     <string name="om_mem_not_running">Ứng dụng không chạy. Hãy mở ứng dụng, quay lại đây rồi nhấn Thử lại.</string>
     <string name="om_mem_failed">Không thực hiện được.\n%1$s</string>
     <string name="om_mem_tab_maps">Bản đồ</string>

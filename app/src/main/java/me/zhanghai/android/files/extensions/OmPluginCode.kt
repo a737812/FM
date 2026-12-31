@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -61,7 +61,7 @@ object OmPluginCode {
         val sha256 = trusted[name] ?: throw OmSecurityException("Unknown code \"$name\"")
         if (content == null) throw OmFormatException("$FILE_NAME is missing")
         if (!OmPackageSecurity.matchesSha256(content, sha256)) {
-            throw OmSecurityException("The code of \"$name\" is not the one this version of OpenManager works with")
+            throw OmSecurityException("The code of \"$name\" is not the one this version of FM works with")
         }
     }
 

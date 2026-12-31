@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -105,7 +105,7 @@ class TextEditorZoomAndLanguageTest {
             # PowerShell test
             function Get-Info {
                 param([string]${'$'}name)
-                if (${'$'}name -eq "OpenManager") {
+                if (${'$'}name -eq "FM") {
                     return "Ready"
                 }
             }

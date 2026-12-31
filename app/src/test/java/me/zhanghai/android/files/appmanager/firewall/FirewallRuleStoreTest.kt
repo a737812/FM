@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -135,14 +135,14 @@ class FirewallRuleStoreTest {
     @Test
     fun neitherAndroidNorOpenManagerAreBlocked() {
         val state = FirewallState()
-            .withAllowed(mapOf(1000 to "android", 1010073 to "", self to "com.y.om", game to "com.game"), NetworkKind.entries, false)
+            .withAllowed(mapOf(1000 to "android", 1010073 to "", self to "io.fm", game to "com.game"), NetworkKind.entries, false)
         assertTrue(state.isAllowed(1000, NetworkKind.WIFI, self))
         assertTrue(state.isAllowed(self, NetworkKind.WIFI, self))
         assertEquals(listOf(game, 1010073), FirewallPolicy.of(state, self).wifiBlocked)
         val allowlist = state.copy(mode = FirewallMode.ALLOWLIST)
         assertTrue(allowlist.isAllowed(0, NetworkKind.MOBILE, self))
         assertTrue(allowlist.isAllowed(self, NetworkKind.MOBILE, self))
-        // Android can be blocked if that is asked for; OpenManager cannot.
+        // Android can be blocked if that is asked for; FM cannot.
         val all = state.copy(allowEssentialSystem = false)
         assertFalse(all.isAllowed(1000, NetworkKind.WIFI, self))
         assertTrue(all.isAllowed(self, NetworkKind.WIFI, self))

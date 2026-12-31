@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -269,14 +269,14 @@ class RunningAppsLogicTest {
     @Test
     fun processesOfTheSameAppAreGroupedIntoOneRow() {
         val list = listOf(
-            RunningAppModel(pid = 100, processName = "com.y.om", packageName = "com.y.om", label = "OpenManager", memoryBytes = 200, cpuPercent = 3f, state = "S"),
-            RunningAppModel(pid = 140, processName = "com.y.om:root:0", packageName = "com.y.om", label = "OpenManager", memoryBytes = 150, cpuPercent = 1f, state = "R"),
+            RunningAppModel(pid = 100, processName = "io.fm", packageName = "io.fm", label = "FM", memoryBytes = 200, cpuPercent = 3f, state = "S"),
+            RunningAppModel(pid = 140, processName = "io.fm:root:0", packageName = "io.fm", label = "FM", memoryBytes = 150, cpuPercent = 1f, state = "R"),
             RunningAppModel(pid = 300, processName = "com.whatsapp", packageName = "com.whatsapp", label = "WhatsApp", memoryBytes = 90),
             RunningAppModel(pid = 1, processName = "init", label = "init", isApp = false, isSystem = true)
         )
         val grouped = RunningAppsLoader.groupProcessesByApp(list)
         assertEquals(3, grouped.size)
-        val om = grouped.single { it.packageName == "com.y.om" }
+        val om = grouped.single { it.packageName == "io.fm" }
         assertEquals("The main process represents the app", 100, om.pid)
         assertEquals(350L, om.memoryBytes)
         assertEquals(4f, om.cpuPercent, 0.001f)

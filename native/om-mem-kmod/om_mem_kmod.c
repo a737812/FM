@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * OpenManager read-only GKI memory reader kernel module (om_mem_kmod).
+ * FM read-only GKI memory reader kernel module (om_mem_kmod).
  *
  * Design principles:
  *   - Strictly READ-ONLY: zero write/patch/inject paths, FOLL_WRITE never used.
@@ -47,8 +47,8 @@
 #include "om_mem_uapi.h"
 
 MODULE_LICENSE("GPL");
-MODULE_AUTHOR("uamo11 <y@uam.lol>");
-MODULE_DESCRIPTION("OpenManager strictly read-only GKI memory & process reader (zero-copy AOB scan, VMAs, chains, procs, threads, fds, info, sysinfo)");
+MODULE_AUTHOR("a737812 <y@uam.lol>");
+MODULE_DESCRIPTION("FM strictly read-only GKI memory & process reader (zero-copy AOB scan, VMAs, chains, procs, threads, fds, info, sysinfo)");
 MODULE_VERSION("0.2.0");
 
 #if defined(CONFIG_ANDROID_VENDOR_HOOKS) && LINUX_VERSION_CODE >= KERNEL_VERSION(6, 13, 0)

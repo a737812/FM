@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -78,26 +78,26 @@ class ArscEngineTest {
 
     @Test
     fun testParseAndRebuildArsc() {
-        val originalStrings = listOf("OpenManager", "app_name", "version_1.0", "settings")
+        val originalStrings = listOf("FM", "app_name", "version_1.0", "settings")
         val arscBytes = createMinimalArscTable(originalStrings)
 
         val model = ArscEngine.parse(arscBytes)
         assertNotNull(model)
         assertEquals(4, model.strings.size)
-        assertEquals("OpenManager", model.strings[0].value)
+        assertEquals("FM", model.strings[0].value)
         assertEquals("app_name", model.strings[1].value)
         assertEquals("version_1.0", model.strings[2].value)
         assertEquals("settings", model.strings[3].value)
 
         // Modify strings
-        val modified = listOf("OpenManager Pro", "app_name", "v2.0-mt", "settings")
+        val modified = listOf("FM Pro", "app_name", "v2.0-mt", "settings")
         val rebuiltBytes = ArscEngine.rebuildWithModifiedStrings(arscBytes, modified)
         assertTrue(rebuiltBytes.size > 0)
 
         // Re-parse and verify
         val newModel = ArscEngine.parse(rebuiltBytes)
         assertEquals(4, newModel.strings.size)
-        assertEquals("OpenManager Pro", newModel.strings[0].value)
+        assertEquals("FM Pro", newModel.strings[0].value)
         assertEquals("app_name", newModel.strings[1].value)
         assertEquals("v2.0-mt", newModel.strings[2].value)
         assertEquals("settings", newModel.strings[3].value)

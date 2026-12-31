@@ -4,7 +4,7 @@
 # Prints PASS/FAIL lines, leaves the screenshots and the saved documents in out/, and exits with
 # 1 if anything failed.
 set -u
-PKG=com.y.om
+PKG=io.fm
 VIEWER=$PKG/me.zhanghai.android.files.filelist.SmartOpenActivity
 APK=${1:-apks/new.apk}
 DIR=/sdcard/Download/om_pdf_e2e

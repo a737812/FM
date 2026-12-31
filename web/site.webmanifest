@@ -1,6 +1,6 @@
 {
-  "name": "OpenManager",
-  "short_name": "OpenManager",
+  "name": "FM",
+  "short_name": "FM",
   "start_url": "./",
   "scope": "./",
   "display": "browser",

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -92,15 +92,15 @@ class RecentFoldersStoreTest {
 
     @Test
     fun temporaryAndOwnFoldersAreLeftOut() {
-        fun kept(path: String) = RecentFoldersStore.isWorthKeeping(path, "com.y.om")
+        fun kept(path: String) = RecentFoldersStore.isWorthKeeping(path, "io.fm")
         for (path in listOf(
             "/", "/storage/emulated/0", "/storage/emulated/0/", "/sdcard", "/proc/1", "/sys", "/dev/block",
-            "/data/local/tmp", "/data/local/tmp/x", "/data/data/com.y.om/cache", "/data/user/0/com.y.om",
-            "/storage/emulated/0/Android/data/com.y.om/files/Received", "/storage/1234-5678/Android/data/com.y.om"
+            "/data/local/tmp", "/data/local/tmp/x", "/data/data/io.fm/cache", "/data/user/0/io.fm",
+            "/storage/emulated/0/Android/data/io.fm/files/Received", "/storage/1234-5678/Android/data/io.fm"
         )) assertFalse(path, kept(path))
         for (path in listOf(
             "/storage/emulated/0/Download", "/storage/1234-5678", "/data/app", "/data/data/com.other.app",
-            "/storage/emulated/0/Android/data/com.other.app", "/storage/emulated/0/Projects/com.y.om",
+            "/storage/emulated/0/Android/data/com.other.app", "/storage/emulated/0/Projects/io.fm",
             "/development", "/storage/emulated/0/temp"
         )) assertTrue(path, kept(path))
     }

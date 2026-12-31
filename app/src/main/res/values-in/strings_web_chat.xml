@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -16,7 +16,7 @@
     <string name="om_web_hotspot_summary">Tidak ada Wi-Fi di sekitar? Buat jaringan tanpa internet untuk perangkat lain.</string>
     <string name="om_web_hotspot_explanation">Android membuat jaringan Wi-Fi tanpa internet dengan nama dan sandinya sendiri. Di beberapa ponsel, Wi-Fi terputus selama hotspot aktif. Hotspot dimatikan saat akses browser dihentikan.</string>
     <string name="om_web_hotspot_permission_nearby">Untuk itu, Android meminta izin perangkat di sekitar.</string>
-    <string name="om_web_hotspot_permission_location">Untuk itu, versi Android ini meminta izin lokasi. OpenManager tidak membaca atau menyimpan lokasi Anda.</string>
+    <string name="om_web_hotspot_permission_location">Untuk itu, versi Android ini meminta izin lokasi. FM tidak membaca atau menyimpan lokasi Anda.</string>
     <string name="om_web_hotspot_denied">Tanpa izin, Android tidak mengizinkan aplikasi membuat hotspot. Anda tetap bisa mengaktifkannya di setelan ponsel.</string>
     <string name="om_web_hotspot_location_off">Versi Android ini hanya membuat hotspot saat lokasi aktif. Aktifkan lalu coba lagi.</string>
     <string name="om_web_hotspot_open_settings">Buka setelan</string>

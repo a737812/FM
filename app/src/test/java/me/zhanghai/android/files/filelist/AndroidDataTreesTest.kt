@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -14,7 +14,7 @@ import java.io.File
 
 /**
  * Users a618 / 613: on Android 16 the system picker handed back Download instead of Android/data,
- * OpenManager saved it as "Android/data" and opened Download/<package> ("Path not found"). On
+ * FM saved it as "Android/data" and opened Download/<package> ("Path not found"). On
  * Android 10 the folders were never opened directly.
  */
 class AndroidDataTreesTest {

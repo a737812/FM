@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -149,7 +149,7 @@ object OmActionExecutor {
             doOutput = true
             setRequestProperty("Content-Type", "application/json; charset=utf-8")
             setRequestProperty("Accept", "application/json")
-            setRequestProperty("User-Agent", "OpenManager-Plugin")
+            setRequestProperty("User-Agent", "FM-Plugin")
             request.headers.forEach { (name, value) -> setRequestProperty(name, value) }
         }
         try {
@@ -188,7 +188,7 @@ object OmActionExecutor {
             connectTimeout = timeoutMs
             readTimeout = timeoutMs
             setRequestProperty("Accept", "application/json")
-            setRequestProperty("User-Agent", "OpenManager-Plugin")
+            setRequestProperty("User-Agent", "FM-Plugin")
         }
         try {
             val code = conn.responseCode

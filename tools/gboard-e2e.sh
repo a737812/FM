@@ -5,7 +5,7 @@
 # With the corrections turned on in the editor's preferences the same words do change: that shows
 # that this test can see a correction.
 set -u
-PKG=com.y.om
+PKG=io.fm
 EDITOR=$PKG/me.zhanghai.android.files.viewer.text.TextEditorActivity
 OUT=gboard-e2e
 mkdir -p "$OUT"

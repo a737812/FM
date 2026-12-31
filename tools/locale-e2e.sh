@@ -3,7 +3,7 @@
 # Settings > Language > Chinese, then the settings, the main screen and a cold start must all be
 # in Chinese. (Android 13+ uses the system's per-app language screen instead.)
 set -u
-PKG=com.y.om
+PKG=io.fm
 MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 SETTINGS=$PKG/me.zhanghai.android.files.settings.SettingsActivity
 OUT=locale-e2e
@@ -70,10 +70,10 @@ scroll_to() {
 
 log "Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r'))"
 adb install -r -d -t apk-to-test/app-debug.apk
-# OpenManager follows the system theme by default (2.0.62); these checks and captures expect the
+# FM follows the system theme by default (2.0.62); these checks and captures expect the
 # dark theme it used to start with.
-adb shell am start -W -n com.y.om/me.zhanghai.android.files.settings.SettingsActivity --es DEMO_THEME dark >/dev/null 2>&1; sleep 3
-adb shell am force-stop com.y.om
+adb shell am start -W -n io.fm/me.zhanghai.android.files.settings.SettingsActivity --es DEMO_THEME dark >/dev/null 2>&1; sleep 3
+adb shell am force-stop io.fm
 adb shell pm grant $PKG android.permission.READ_EXTERNAL_STORAGE 2>/dev/null || true
 adb shell pm grant $PKG android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null || true
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow 2>/dev/null || true
@@ -175,18 +175,18 @@ else
 fi
 
 # Material Files' translations still called the app "Material Files" (质感文件 in Chinese, Russian
-# users saw it in About and under the launcher icon): its name is OpenManager in every language.
+# users saw it in About and under the launcher icon): its name is FM in every language.
 adb shell "su 0 am start -n $PKG/me.zhanghai.android.files.about.AboutActivity" >/dev/null 2>&1 \
     || adb shell am start -n "$PKG/me.zhanghai.android.files.about.AboutActivity" >/dev/null 2>&1
 sleep 4
 shot 04b_about_app_name
-if find_contains "OpenManager" >/dev/null && ! find_contains "质感文件" >/dev/null; then
-    pass "in Chinese About still names the app OpenManager, not 质感文件 (see 04b)"
+if find_contains "FM" >/dev/null && ! find_contains "质感文件" >/dev/null; then
+    pass "in Chinese About still names the app FM, not 质感文件 (see 04b)"
 else
-    fail "in Chinese About does not name the app OpenManager (see 04b)"
+    fail "in Chinese About does not name the app FM (see 04b)"
 fi
 
-log "=== No theme chosen: OpenManager follows the system's light/dark mode (owner report, like MT) ==="
+log "=== No theme chosen: FM follows the system's light/dark mode (owner report, like MT) ==="
 # Android 10's emulator ignores "cmd uimode night", so both halves are checked here (Android 12).
 toolbar_lum() {
     adb exec-out screencap > "$OUT/theme.raw" 2>/dev/null
@@ -223,7 +223,7 @@ for mode in yes no; do
 done
 log "      system '$(adb shell cmd uimode night 2>/dev/null | tr -d '\r')' after the run; toolbar lum: $lum_yes with the system dark, $lum_no with it light"
 if [ "${lum_yes:--1}" -ge 0 ] && [ "${lum_yes:--1}" -lt 100 ] && [ "${lum_no:--1}" -gt 150 ]; then
-    pass "with no theme chosen OpenManager is dark on a dark phone and light on a light one (see 05)"
+    pass "with no theme chosen FM is dark on a dark phone and light on a light one (see 05)"
 else
     fail "the default theme does not follow the system (dark phone: lum $lum_yes, light phone: lum $lum_no; see 05)"
 fi

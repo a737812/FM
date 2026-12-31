@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -68,7 +68,7 @@ class McpCall(val client: McpClient, val arguments: JSONObject, private val onPr
 }
 
 /**
- * Something OpenManager can do for the one connected. [access] is what it needs of its [group];
+ * Something FM can do for the one connected. [access] is what it needs of its [group];
  * an [isDestructive] one is asked on the phone each time, unless the person said otherwise.
  */
 class McpTool(

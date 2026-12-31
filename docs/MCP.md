@@ -1,6 +1,6 @@
-# OpenManager MCP
+# FM MCP
 
-The **MCP server** plugin lets an AI assistant work with an Android phone through [OpenManager](https://github.com/uamo11/OpenManager): files and archives, apps, the code of APKs, databases, settings, the terminal and, with root, what an app does and has in memory.
+The **MCP server** plugin lets an AI assistant work with an Android phone through [FM](https://github.com/a737812/FM): files and archives, apps, the code of APKs, databases, settings, the terminal and, with root, what an app does and has in memory.
 
 This page is written for the assistant that connects, and for the person who connects it. The server gives this same text, without Internet, as the resource `openmanager://docs/mcp`.
 
@@ -9,7 +9,7 @@ This page is written for the assistant that connects, and for the person who con
 
 ## Connect
 
-1. On the phone: OpenManager → Plugins → Store → **MCP server** → Install → Open.
+1. On the phone: FM → Plugins → Store → **MCP server** → Install → Open.
 2. **Turn on**, then **Add an assistant**: choose what it can do and copy its key. The key is shown only once.
 3. From a computer by USB, first run `adb forward tcp:38765 tcp:38765`.
 
@@ -48,7 +48,7 @@ The person decides for each assistant, and can change it at any time:
 
 `tools/list` only has what is allowed. A tool of this page that is not there was not allowed: say which permission is missing and let the person decide. Do not look for the same result with another tool.
 
-Never available, with any permission: the private folder of OpenManager (its keys, the passwords of the servers and the vault) and its memory. What the system needs to start is never deleted whole, and is not changed while Dead Man or DFRoot are on.
+Never available, with any permission: the private folder of FM (its keys, the passwords of the servers and the vault) and its memory. What the system needs to start is never deleted whole, and is not changed while Dead Man or DFRoot are on.
 
 ## Tools
 
@@ -103,7 +103,7 @@ Never available, with any permission: the private folder of OpenManager (its key
 | `apk_decode`, `apk_build` | Takes an APK apart as Apktool does, and builds it again signed | change |
 | `apk_sign` | Signs in a new file. An installed app is only updated by one with the same key | change |
 
-The `so_` tools look at a native library (`.so`) without running or changing it. They need the optional plugin **r2-decompiler** (radare2 and Ghidra), that the person installs from OpenManager → Plugins → Store; without it they say so, and `elf_info` still works. `path` can be inside an APK: `/sdcard/a.apk!/lib/arm64-v8a/libx.so`. `target` is an address (`0x1a2b`) or the plain name of a function; for a C++ name with signs, use its address. With a big library the first answers can take some minutes: they are done one at a time.
+The `so_` tools look at a native library (`.so`) without running or changing it. They need the optional plugin **r2-decompiler** (radare2 and Ghidra), that the person installs from FM → Plugins → Store; without it they say so, and `elf_info` still works. `path` can be inside an APK: `/sdcard/a.apk!/lib/arm64-v8a/libx.so`. `target` is an address (`0x1a2b`) or the plain name of a function; for a C++ name with signs, use its address. With a big library the first answers can take some minutes: they are done one at a time.
 
 ### DATA
 
@@ -121,7 +121,7 @@ The `so_` tools look at a native library (`.so`) without running or changing it.
 |---|---|---|
 | `shell_run` | Any command, also as root. 60 seconds unless you set `timeout`, 1800 at most | change, asks |
 
-It can do all that OpenManager can. If there is a tool for something, use the tool: the person sees what it does and it checks more.
+It can do all that FM can. If there is a tool for something, use the tool: the person sees what it does and it checks more.
 
 ### SYSTEM
 
@@ -132,7 +132,7 @@ It can do all that OpenManager can. If there is a tool for something, use the to
 | `setting_list` | The `system`, `secure` and `global` settings | |
 | `log_read` | The last lines of logcat | root |
 | `screen_capture` | A picture of the screen now | root |
-| `setting_write` | Changes a setting. OpenManager keeps the original | change, root, asks |
+| `setting_write` | Changes a setting. FM keeps the original | change, root, asks |
 | `process_kill` | Ends a process | change, root, asks |
 
 ### NETWORK
@@ -141,7 +141,7 @@ It can do all that OpenManager can. If there is a tool for something, use the to
 |---|---|---|
 | `network_snapshot` | What all the apps are connected to now, how much each one has moved, and the private DNS. 200 of each list, 1000 at most | root |
 
-It also lets the tools of FILES work with the servers saved in OpenManager (`sftp`, `ftp`, `smb`, `dav`), with the addresses of `storage_list`. Their passwords are never shown.
+It also lets the tools of FILES work with the servers saved in FM (`sftp`, `ftp`, `smb`, `dav`), with the addresses of `storage_list`. Their passwords are never shown.
 
 `network_snapshot` only asks Android and the kernel what they already know:
 
@@ -183,7 +183,7 @@ Addresses are `0x7f10002000`, or `libx.so+0x1234`, which is still good when the 
 
 ## The network is only looked at
 
-This is on purpose, and no permission changes it. OpenManager MCP does not decrypt HTTPS or any other TLS, is not a proxy, installs no certificates, does not go around certificate pinning, and does not change or block connections. It tells who talks to whom, how much, and the names that already go in clear.
+This is on purpose, and no permission changes it. FM MCP does not decrypt HTTPS or any other TLS, is not a proxy, installs no certificates, does not go around certificate pinning, and does not change or block connections. It tells who talks to whom, how much, and the names that already go in clear.
 
 To see the HTTPS of an app **of your own**, use a tool made for it on a computer: the Network Inspector of Android Studio with a debuggable build, or mitmproxy with a user CA that the app accepts in its network security configuration (since Android 7 apps do not trust those by default). An app with certificate pinning refuses that CA: turn pinning off in your own debug build. Do not try to get the same with `shell_run`.
 

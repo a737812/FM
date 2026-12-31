@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -13,7 +13,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * Issue #2: with the app in Simplified Chinese most screens stayed in English because
- * OpenManager's own strings only existed in English and Spanish. Every user-visible string must
+ * FM's own strings only existed in English and Spanish. Every user-visible string must
  * exist in each fully supported language, with the same placeholders.
  */
 class TranslationCoverageTest {
@@ -93,8 +93,8 @@ class TranslationCoverageTest {
 
     /**
      * Material Files' translations named the app "Material Files" (or 质感文件, Файлы…): users
-     * downloaded OpenManager and saw the old name in About and under the launcher icon. The name
-     * is OpenManager in every language.
+     * downloaded FM and saw the old name in About and under the launcher icon. The name
+     * is FM in every language.
      */
     @Test
     fun theAppIsCalledOpenManagerInEveryLanguage() {

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -21,8 +21,8 @@ class McpDoc(val uri: String, private val name: String, private val title: Strin
 
         /** The same files as in GitHub: tools/mcp/check.py says if they are not. */
         val ALL = listOf(
-            McpDoc(GUIDE, "MCP.md", "OpenManager MCP guide", "What the tools do, the permissions they need, their limits, their errors and examples", McpDocTexts.GUIDE),
-            McpDoc(SKILL, "SKILL.md", "Operating OpenManager safely", "How to work with this phone, step by step: look first, ask before what cannot be undone", McpDocTexts.SKILL)
+            McpDoc(GUIDE, "MCP.md", "FM MCP guide", "What the tools do, the permissions they need, their limits, their errors and examples", McpDocTexts.GUIDE),
+            McpDoc(SKILL, "SKILL.md", "Operating FM safely", "How to work with this phone, step by step: look first, ask before what cannot be undone", McpDocTexts.SKILL)
         )
     }
 }

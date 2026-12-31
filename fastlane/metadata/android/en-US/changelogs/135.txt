@@ -1,1 +1,1 @@
-• Show real PSS of OpenManager and its scripts without root and add a root-only heat card
+• Show real PSS of FM and its scripts without root and add a root-only heat card

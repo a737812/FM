@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -62,9 +62,9 @@ class RemoteTerminalTest {
 
     @Test
     fun startupCommandsAreTypedLineByLineWithCarriageReturn() {
-        val profile = RemoteProfile(startupCommands = "tmux new -A -s main\n\n  # comment\n cd ~/OpenManager ")
+        val profile = RemoteProfile(startupCommands = "tmux new -A -s main\n\n  # comment\n cd ~/FM ")
         assertArrayEquals(
-            "tmux new -A -s main\rcd ~/OpenManager\r".toByteArray(),
+            "tmux new -A -s main\rcd ~/FM\r".toByteArray(),
             profile.startupInput()
         )
         assertNull(RemoteProfile(startupCommands = " \n# only comments").startupInput())
@@ -72,12 +72,12 @@ class RemoteTerminalTest {
 
     @Test
     fun shortcutsParseAndFormatRoundTrip() {
-        val text = "tmux = tmux new -A -s main\nhtop\ncd OpenManager = cd ~/OpenManager\n= broken\n"
+        val text = "tmux = tmux new -A -s main\nhtop\ncd FM = cd ~/FM\n= broken\n"
         val shortcuts = RemoteProfile.parseShortcuts(text)
         assertEquals(4, shortcuts.size)
         assertEquals(RemoteShortcut("tmux", "tmux new -A -s main"), shortcuts[0])
         assertEquals(RemoteShortcut("htop", "htop"), shortcuts[1])
-        assertEquals("cd ~/OpenManager", shortcuts[2].command)
+        assertEquals("cd ~/FM", shortcuts[2].command)
         // A line without " = " is a command on its own.
         assertEquals("= broken", shortcuts[3].command)
         assertEquals(shortcuts, RemoteProfile.parseShortcuts(RemoteProfile.formatShortcuts(shortcuts)))

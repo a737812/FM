@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -115,7 +115,7 @@ class OmPackageSecurityTest {
             id = "org.openmanager.run-python",
             name = "Python Runner",
             version = "1.0.0",
-            author = "uamo11",
+            author = "a737812",
             description = "Run .py scripts",
             permissions = listOf(OmPermission.TERMINAL_EXEC, OmPermission.FILE_READ),
             actions = listOf(
@@ -204,7 +204,7 @@ class OmPackageSecurityTest {
             id = "org.openmanager.cfg",
             name = "Config Plugin",
             version = "1.1.0",
-            author = "uamo11",
+            author = "a737812",
             description = "Tests settings and media fields",
             permissions = listOf(OmPermission.TERMINAL_EXEC, OmPermission.FILE_READ),
             actions = listOf(
@@ -257,7 +257,7 @@ class OmPackageSecurityTest {
     fun onlyTheKnownCodeIsInstalled() {
         val code = makeZip(mapOf("classes.dex" to "one".toByteArray(), "classes2.dex" to "two".toByteArray(), "other.txt" to ByteArray(3)))
         fun manifest(extra: String = "", name: String = "java_tools") = """{"format":"omplugin","schemaVersion":1,
-            "id":"org.openmanager.java-tools","name":"Java tools","version":"1.0.0","author":"uamo11",
+            "id":"org.openmanager.java-tools","name":"Java tools","version":"1.0.0","author":"a737812",
             "description":"d","permissions":[],"actions":[],"code":"$name"$extra}""".toByteArray()
         val known = OmPluginCode.trusted
         assertEquals(setOf(OmPluginCode.JAVA_TOOLS, OmPluginCode.KEY_ATTESTATION, OmPluginCode.MCP), known.keys)

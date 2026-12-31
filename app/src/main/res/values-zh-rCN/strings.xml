@@ -655,10 +655,10 @@
     <string name="about_licenses_title">许可证</string>
     <string name="about_privacy_policy_title">隐私权政策</string>
     <string name="about_author_title">作者</string>
-    <string name="about_author_name_title" translatable="false">Uamo11</string>
+    <string name="about_author_name_title" translatable="false">a737812</string>
     <string name="about_author_github_title">在 GitHub 上关注</string>
     <string name="om_editor_font">字体</string>
-    <string name="om_editor_font_mono">OpenManager Mono</string>
+    <string name="om_editor_font_mono">FM Mono</string>
     <string name="om_editor_font_mt">MT 风格（Roboto）</string>
     <string name="om_editor_font_system_mono">系统等宽字体</string>
     <string name="om_editor_font_sans">无衬线</string>
@@ -708,13 +708,13 @@
     <string name="om_sqlite_saved">数据库已保存，所有者和权限已恢复</string>
     <string name="about_base_project_note">基于 Hai Zhang 的 Material Files（GPL-3.0）</string>
     <string name="about_donate_title">捐赠</string>
-    <string name="about_donate_summary">OpenManager 免费且无广告。如果它对你有帮助，欢迎支持它的开发。</string>
+    <string name="about_donate_summary">FM 免费且无广告。如果它对你有帮助，欢迎支持它的开发。</string>
     <string name="about_donate_crypto_title">通过 Crypto 捐赠</string>
     <string name="about_donate_crypto_subtitle">点击币种即可复制地址</string>
     <string name="about_donate_crypto_copied_format">已复制 %1$s 地址</string>
     <string name="om_text_editor_backup_on_save">保存时备份</string>
     <string name="om_text_editor_backup_on_save_summary">在文件旁将上一版本保存为 文件名.bak</string>
-    <string name="om_android_data_no_root_message_format">Android 11 及更高版本禁止无 root 的应用访问 %1$s。Shizuku（免费、无需 root，通过无线调试启动）可让 OpenManager 完全访问，与 MT 管理器相同。部分手机仍可使用系统文件夹授权；较新的 Android 版本只会提供 Download。</string>
+    <string name="om_android_data_no_root_message_format">Android 11 及更高版本禁止无 root 的应用访问 %1$s。Shizuku（免费、无需 root，通过无线调试启动）可让 FM 完全访问，与 MT 管理器相同。部分手机仍可使用系统文件夹授权；较新的 Android 版本只会提供 Download。</string>
     <string name="om_android_data_try_folder_grant">尝试文件夹授权</string>
     <string name="om_android_data_picker_refused_format">系统选择器返回了文件夹“%1$s”，而不是 %2$s：此 Android 版本已不允许无 root 的应用打开它。请使用 Shizuku（无需 root），或在系统“文件”应用中打开 %2$s，把需要的内容复制到 Download。</string>
     <string name="om_android_data_open_system_files">系统文件应用</string>
@@ -813,7 +813,7 @@
     <string name="om_sdb_empty">这里没有内容</string>
     <string name="om_sdb_read_only">只读：Android 只向应用显示部分设置。使用 root 或 Shizuku 可查看全部设置并进行更改。</string>
     <string name="om_sdb_partial">您可以更改这些设置，但 Android 只向应用显示其中一部分。使用 root 或 Shizuku 可查看全部设置。</string>
-    <string name="om_sdb_warning">这些是 Android 自身使用的值，错误的值可能会损坏系统的部分功能。OpenManager 会记住每个设置项原来的值，您可以在“已更改”中恢复。</string>
+    <string name="om_sdb_warning">这些是 Android 自身使用的值，错误的值可能会损坏系统的部分功能。FM 会记住每个设置项原来的值，您可以在“已更改”中恢复。</string>
     <string name="om_sdb_understood">我明白了</string>
     <string name="om_sdb_delete_message">删除此设置项？Android 将使用默认值或重新创建它。</string>
     <plurals name="om_archive_volumes_hint_format">
@@ -831,7 +831,7 @@
     <string name="om_watch_shared">有 %1$d 个应用共用此 Android 用户：这里会显示它们所有的活动。</string>
     <string name="om_watch_not_seen">此手机的内核无法显示：%1$s。</string>
     <string name="om_watch_unsupported">此手机的内核不允许。\n%1$s</string>
-    <string name="om_watch_needs_root">需要 root：请授权 OpenManager，然后再次点按“开始”。</string>
+    <string name="om_watch_needs_root">需要 root：请授权 FM，然后再次点按“开始”。</string>
     <string name="om_watch_lost">同时发生的过多：缺少 %1$d 条。</string>
     <string name="om_watch_save">保存列表</string>
     <string name="om_watch_saved">已保存到 %1$s</string>
@@ -864,7 +864,7 @@
     <string name="om_mem_about">仅供查看：不会更改应用中的任何内容，您看到的内容也不会离开这部手机。</string>
     <string name="om_mem_summary">%1$d 个区域 · 共 %2$s · 可写 %3$s</string>
     <string name="om_mem_working">正在读取内存…</string>
-    <string name="om_mem_needs_root">需要 root：请授权 OpenManager，然后点按“重试”。</string>
+    <string name="om_mem_needs_root">需要 root：请授权 FM，然后点按“重试”。</string>
     <string name="om_mem_not_running">应用未在运行。请打开应用，返回此处并点按“重试”。</string>
     <string name="om_mem_failed">无法完成。\n%1$s</string>
     <string name="om_mem_tab_maps">映射</string>

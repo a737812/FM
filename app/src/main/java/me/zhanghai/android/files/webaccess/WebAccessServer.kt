@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -586,7 +586,7 @@ class WebAccessServer(
 
         private const val LOGIN_PAGE = """<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenManager</title>
+<title>FM</title>
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#121417;color:#e8eaed;font-family:system-ui,sans-serif}
 form{background:#1d2025;padding:32px;border-radius:16px;width:300px;box-shadow:0 8px 30px #0008}
@@ -598,7 +598,7 @@ button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:10px;backg
 <script>var k=sessionStorage.getItem("omk");if(k&&!location.search)location.replace("/?k="+encodeURIComponent(k)+location.hash);</script>
 </head><body>
 <form method="get" action="/">
-<h1>OpenManager</h1><p>{{device}}</p>
+<h1>FM</h1><p>{{device}}</p>
 <input name="k" autocomplete="off" autofocus placeholder="CÓDIGO / CODE" maxlength="16">
 <button type="submit">Entrar / Enter</button>
 <div class="err">Código incorrecto / Wrong code</div>

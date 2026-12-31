@@ -100,9 +100,9 @@ mod tests {
 
     #[test]
     fn round_trip() {
-        assert_eq!(encode(b"OpenManager"), b"T3Blbk1hbmFnZXI=");
+        assert_eq!(encode(b"FM"), b"T3Blbk1hbmFnZXI=");
         assert_eq!(encode(b"ab"), b"YWI=");
-        assert_eq!(decode(b"T3Blbk1h\nbmFnZXI=\n", false).unwrap(), b"OpenManager");
+        assert_eq!(decode(b"T3Blbk1h\nbmFnZXI=\n", false).unwrap(), b"FM");
         assert!(decode(b"T3B*", false).is_err());
         assert_eq!(decode(b"T3B*lbk1h", true).unwrap(), decode(b"T3Blbk1h", false).unwrap());
         for len in 0..50 {

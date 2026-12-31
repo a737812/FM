@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -222,7 +222,7 @@ class SettingsUiAndPerformanceLogicTest {
 
     @Test
     fun themeFollowsTheSystemUntilTheUserPicksOne() {
-        // Owner report (Android 11): a phone in light mode got OpenManager dark; MT Manager was light.
+        // Owner report (Android 11): a phone in light mode got FM dark; MT Manager was light.
         val prefs = resolveMainFile("res/values/donottranslate_prefs.xml").readText()
         val default = Regex("""name="pref_default_value_night_mode">(\d+)<""").find(prefs)!!.groupValues[1].toInt()
         assertEquals(NightMode.FOLLOW_SYSTEM, NightMode.values()[default])

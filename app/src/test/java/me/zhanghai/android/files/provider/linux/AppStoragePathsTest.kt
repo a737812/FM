@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -12,7 +12,7 @@ import org.junit.Test
 
 class AppStoragePathsTest {
     private fun isOther(path: String, isAttributeAccess: Boolean = false) =
-        AppStoragePaths.isOfAnotherApp(path, "com.y.om", isAttributeAccess)
+        AppStoragePaths.isOfAnotherApp(path, "io.fm", isAttributeAccess)
 
     @Test
     fun foldersOfOtherApps() {
@@ -25,9 +25,9 @@ class AppStoragePathsTest {
 
     @Test
     fun ownAndSharedFolders() {
-        assertFalse(isOther("/storage/emulated/0/Android/data/com.y.om"))
-        assertFalse(isOther("/storage/emulated/0/Android/data/com.y.om/files/x"))
-        assertTrue(isOther("/storage/emulated/0/Android/data/com.y.om2"))
+        assertFalse(isOther("/storage/emulated/0/Android/data/io.fm"))
+        assertFalse(isOther("/storage/emulated/0/Android/data/io.fm/files/x"))
+        assertTrue(isOther("/storage/emulated/0/Android/data/io.fm2"))
         assertFalse(isOther("/storage/emulated/0/Android"))
         assertFalse(isOther("/storage/emulated/0/Android/media/a.b"))
         assertFalse(isOther("/storage/emulated/0/Android/database"))

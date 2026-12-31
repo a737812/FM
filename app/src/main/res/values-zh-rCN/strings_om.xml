@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
-<!-- Simplified Chinese for the strings OpenManager adds on top of Material Files. -->
+<!-- Simplified Chinese for the strings FM adds on top of Material Files. -->
 <resources>
     <string name="clear">清除</string>
     <string name="all_files_access_title">所有文件访问权限</string>
@@ -154,7 +154,7 @@
     <string name="settings_black_night_mode_summary">全应用使用纯黑 (#000000) 背景，节省 OLED 电量并减少眩光</string>
     <string name="root_permission_required">需要 root 权限</string>
     <string name="root_permission_required_message">访问此目录需要 root（超级用户）或提升的权限。\n\n在 root 管理器中授权后点按重试。</string>
-    <string name="about_author_subtitle">OpenManager 的唯一作者和开发者</string>
+    <string name="about_author_subtitle">FM 的唯一作者和开发者</string>
     <string name="about_author_website_title">网站</string>
     <string name="settings_category_superuser_title">权限与 Root 状态</string>
     <string name="settings_category_dead_man_title">Dead Man</string>
@@ -219,7 +219,7 @@
     <string name="settings_request_root_permission_title">请求 root 权限</string>
     <string name="settings_request_root_permission_summary">启动时请求 root 权限。修改此设置后需要重启才能生效。</string>
     <string name="settings_request_shell_permission_title">Shizuku 执行权限</string>
-    <string name="settings_request_shell_permission_summary">允许 OpenManager 连接 Shizuku，无需 root 即可执行 shell 命令、管理进程、安装应用和访问系统目录。</string>
+    <string name="settings_request_shell_permission_summary">允许 FM 连接 Shizuku，无需 root 即可执行 shell 命令、管理进程、安装应用和访问系统目录。</string>
     <string name="settings_customize_su_command_title">自定义 su 命令</string>
     <string name="settings_customize_su_command_summary">用于请求 root 权限的命令，留空则自动识别。</string>
     <string name="settings_install_shizuku_title">安装 Shizuku</string>
@@ -375,7 +375,7 @@
     <string name="settings_enable_input_box_favorites_summary">在带历史记录的输入框中启用我的收藏功能。</string>
     <string name="settings_sort_file_menu_title">排序文件菜单</string>
     <string name="settings_sort_file_menu_summary">长按后拖动排序。</string>
-    <string name="settings_custom_openmanager_dir_title">自定义 OpenManager 目录</string>
+    <string name="settings_custom_openmanager_dir_title">自定义 FM 目录</string>
     <string name="settings_custom_openmanager_dir_summary">修改目录路径后，原文件夹中的文件不会自动转移，需要手动移动。</string>
     <string name="settings_move_to_recycle_bin_on_delete_title">删除文件时移至回收站</string>
     <string name="settings_move_to_recycle_bin_on_delete_summary">停用后，删除文件时会直接删除而不询问是否移至回收站，并且侧边栏中不显示回收站。</string>
@@ -466,14 +466,14 @@
         <item>不限制</item>
     </string-array>
     <string name="settings_cloud_backup_title">导出设置备份</string>
-    <string name="settings_cloud_backup_summary">将 OpenManager 设置保存到本地存储或云盘应用。</string>
+    <string name="settings_cloud_backup_summary">将 FM 设置保存到本地存储或云盘应用。</string>
     <string name="settings_cloud_restore_title">导入设置备份</string>
-    <string name="settings_cloud_restore_summary">从 JSON 备份文件恢复 OpenManager 设置。</string>
+    <string name="settings_cloud_restore_summary">从 JSON 备份文件恢复 FM 设置。</string>
     <string name="settings_backup_saved_format">已保存备份（%1$d 项设置）</string>
     <string name="settings_backup_save_error_format">无法保存备份：%1$s</string>
     <string name="settings_backup_restore_confirm_format">从此备份恢复 %1$d 项设置？现有偏好设置将被更新。</string>
     <string name="settings_backup_restored_format">已恢复 %1$d 项设置</string>
-    <string name="settings_backup_invalid_file">无效或不受支持的 OpenManager 备份文件</string>
+    <string name="settings_backup_invalid_file">无效或不受支持的 FM 备份文件</string>
     <string name="settings_auto_check_updates_title">自动检查更新</string>
     <string name="settings_auto_check_updates_summary">应用启动时检查更新并弹窗通知。</string>
     <string name="settings_check_update_title">检查更新</string>
@@ -483,7 +483,7 @@
     <string name="about_check_update_summary">在 GitHub 上检查最新版本</string>
     <string name="update_checking_title">检查更新</string>
     <string name="update_checking_message">正在 GitHub 上检查最新版本…</string>
-    <string name="update_up_to_date_title">OpenManager 已是最新版本</string>
+    <string name="update_up_to_date_title">FM 已是最新版本</string>
     <string name="update_up_to_date_message">你已安装最新版本 (%1$s)。\n\n当前渠道：%2$s</string>
     <string name="update_available_title">有可用更新</string>
     <string name="update_channel_debug">调试版</string>
@@ -511,14 +511,14 @@
     <string name="notification_channel_update_download_name">应用更新</string>
     <string name="notification_update_download_title">正在下载更新</string>
     <string name="notification_update_ready_title">更新已下载</string>
-    <string name="notification_update_ready_text">点按以安装 OpenManager %1$s</string>
+    <string name="notification_update_ready_text">点按以安装 FM %1$s</string>
     <string name="update_download_resuming">连接中断，正在继续…</string>
     <string name="update_corrupt_apk_error">下载的 APK 不完整或已损坏</string>
     <string name="update_check_error_title">检查失败</string>
     <string name="update_check_error_message">无法从 GitHub 获取更新信息：%1$s\n请检查网络连接后重试。</string>
     <string name="update_installing_title">正在安装更新…</string>
     <string name="settings_acknowledgement_title">致谢</string>
-    <string name="settings_acknowledgement_summary">帮助 OpenManager 开发的人和开源项目。</string>
+    <string name="settings_acknowledgement_summary">帮助 FM 开发的人和开源项目。</string>
     <string name="settings_user_agreement_title">用户协议和隐私政策</string>
     <string name="settings_user_agreement_summary">已阅读并同意。100% 免费且开源 (GPLv3)。</string>
     <string name="jump_to_path">跳转到路径</string>
@@ -725,7 +725,7 @@
     <string name="hex_editor_input_type_hex">十六进制值</string>
     <string name="hex_editor_input_type_text">文本 / 字符串</string>
     <string name="hex_editor_input_hex_hint">例如 4F 70 65 6E 或 90 90</string>
-    <string name="hex_editor_input_text_hint">例如 OpenManager</string>
+    <string name="hex_editor_input_text_hint">例如 FM</string>
     <string name="hex_editor_unsaved_changes">文件已修改。退出前是否保存更改？</string>
     <string name="hex_editor_saved_success">文件保存成功</string>
     <string name="hex_editor_save_failed">保存文件出错：%1$s</string>
@@ -811,7 +811,7 @@
     <string name="shizuku_not_running_title">Shizuku 服务未运行</string>
     <string name="shizuku_not_running_message">已安装 Shizuku，但服务当前未运行。请打开 Shizuku 并通过无线调试或 ADB 启动以获取提升的权限。</string>
     <string name="root_shizuku_not_detected_title">需要提升的权限</string>
-    <string name="root_shizuku_not_detected_message">要访问受保护的目录（如 Android/data、/data 或 /system），OpenManager 需要超级用户 (Root) 或 Shizuku。</string>
+    <string name="root_shizuku_not_detected_message">要访问受保护的目录（如 Android/data、/data 或 /system），FM 需要超级用户 (Root) 或 Shizuku。</string>
     <string name="keystore_generator_title">KeyStore 生成器</string>
     <string name="keystore_generator_subtitle">无需命令行即可创建自定义签名密钥 (.jks、.bks、pk8+pem)</string>
     <string name="keystore_create_option">签名密钥 (KeyStore / JKS)</string>
@@ -837,7 +837,7 @@
     <string name="keystore_error_title">KeyStore 生成失败</string>
     <string name="keystore_btn_create">创建</string>
     <string name="crash_report_title">崩溃报告</string>
-    <string name="crash_report_subtitle">OpenManager 遇到意外错误</string>
+    <string name="crash_report_subtitle">FM 遇到意外错误</string>
     <string name="crash_report_saved_format">错误报告已保存到：\n%s</string>
     <string name="crash_report_copy">复制</string>
     <string name="crash_report_share">分享</string>
@@ -1202,9 +1202,9 @@
     <string name="om_proc_force_stop">强行停止应用</string>
     <string name="om_proc_view_app_details">查看应用详情（应用管理）</string>
     <string name="om_proc_copy_info">复制进程信息</string>
-    <string name="om_apk_inject_default_title">已使用 OpenManager 修改</string>
+    <string name="om_apk_inject_default_title">已使用 FM 修改</string>
     <string name="om_info_title">信息</string>
-    <string name="om_apk_inject_default_msg">欢迎使用此 OpenManager 修改版！</string>
+    <string name="om_apk_inject_default_msg">欢迎使用此 FM 修改版！</string>
     <string name="om_apk_qe_basic_info">基本信息</string>
     <string name="om_apk_qe_version_info">应用版本</string>
     <string name="om_apk_qe_sdk_compat">SDK 兼容性</string>
@@ -1489,7 +1489,7 @@
     <string name="om_enc_error_title">加密出错</string>
     <string name="om_dec_progress_title">正在解密文件</string>
     <string name="om_dec_progress_msg_format">正在解密 %1$s...</string>
-    <string name="om_dec_unsupported_format">不支持的格式，或该文件不是由 OpenManager 加密的</string>
+    <string name="om_dec_unsupported_format">不支持的格式，或该文件不是由 FM 加密的</string>
     <string name="om_dec_corrupt_salt">文件已损坏：无法读取盐值</string>
     <string name="om_dec_corrupt_iv">文件已损坏：无法读取初始化向量</string>
     <string name="om_dec_wrong_password">密码错误</string>
@@ -1526,14 +1526,14 @@
     <string name="om_su_line_shizuku_api_ver_format">• Shizuku API 版本：%1$d</string>
     <string name="om_su_line_exec_perm_granted">• 执行权限：已授予并启用</string>
     <string name="om_su_line_root_not_granted">• 直接 Root 权限：未授予</string>
-    <string name="om_su_line_shizuku_desc">• OpenManager 可以通过 Shizuku 在无 root 的情况下运行特权命令、管理进程、提取/安装 APK 以及访问受保护的路径。</string>
+    <string name="om_su_line_shizuku_desc">• FM 可以通过 Shizuku 在无 root 的情况下运行特权命令、管理进程、提取/安装 APK 以及访问受保护的路径。</string>
     <string name="om_su_line_status_no_root">• 状态：无 Root</string>
     <string name="om_su_line_shizuku_running">• Shizuku 服务：正在系统上运行</string>
     <string name="om_su_line_exec_perm_not_auth">• 执行权限：尚未授权</string>
     <string name="om_su_line_shizuku_prompt">是否现在请求 Shizuku 执行权限，以管理进程和访问系统路径？</string>
     <string name="om_su_line_installed_mgr_format">• 系统上已安装的管理器：%1$s</string>
-    <string name="om_su_line_note_disabled">• 注意：OpenManager 设置中已停用 Root 请求。</string>
-    <string name="om_su_line_note_no_perm">• 注意：存在管理器应用，但设备没有 root 权限，或未授予 OpenManager 权限。</string>
+    <string name="om_su_line_note_disabled">• 注意：FM 设置中已停用 Root 请求。</string>
+    <string name="om_su_line_note_no_perm">• 注意：存在管理器应用，但设备没有 root 权限，或未授予 FM 权限。</string>
     <string name="om_su_line_dfroot_inactive">• 已安装的工具：DFRoot（无可用 root 权限）</string>
     <string name="om_su_line_no_mgr_detected">• 未在系统上检测到可用的超级用户管理器。</string>
     <string name="om_su_line_shizuku_not_running">• Shizuku：未检测到服务运行</string>
@@ -1916,7 +1916,7 @@
     <string name="om_mt_folder_date_format">文件夹 • %1$s</string>
     <string name="om_mt_folder">文件夹</string>
     <string name="om_open_apks_msg_format">APKS 安装包或 bundle：%1$s\n选项：转换为标准 APK 或安装。</string>
-    <string name="om_open_plugin_msg_format">OpenManager / MT 插件：%1$s\n系统工具和扩展集成。</string>
+    <string name="om_open_plugin_msg_format">FM / MT 插件：%1$s\n系统工具和扩展集成。</string>
     <string name="om_open_with_set_default">设为 .%1$s 文件的默认打开方式</string>
     <string name="om_open_with_clear_default">取消 .%1$s 文件的默认打开方式</string>
     <string name="om_open_with_default_set">现在点击 .%1$s 文件将直接用%2$s打开。要取消，请在“打开方式”中再次长按它。</string>
@@ -2022,7 +2022,7 @@
     <string name="om_split_install_title">正在安装拆分包</string>
     <string name="om_split_install_preparing_format">正在准备拆分包 %1$d/%2$d (%3$s)…</string>
     <string name="om_split_install_no_apks_found">此安装包中未找到可安装的 APK 拆分包</string>
-    <string name="om_split_install_unknown_sources_needed">请为 OpenManager 授予“安装未知应用”权限后重试</string>
+    <string name="om_split_install_unknown_sources_needed">请为 FM 授予“安装未知应用”权限后重试</string>
     <string name="om_split_install_success_format">安装成功：%1$s</string>
     <string name="om_split_install_failed_format">无法安装 %1$s：%2$s</string>
     <string name="om_split_subtitle_count_format">拆分包 • %1$s • %2$d 个拆分</string>
@@ -2082,7 +2082,7 @@
     <string name="om_remote_field_passphrase_helper">仅用于加密的密钥。留空 = 连接时询问。</string>
     <string name="om_remote_section_session">会话和快捷键</string>
     <string name="om_remote_field_startup">登录后执行的命令</string>
-    <string name="om_remote_field_startup_helper">每行一条，例如 tmux new -A -s main 或 cd ~/OpenManager</string>
+    <string name="om_remote_field_startup_helper">每行一条，例如 tmux new -A -s main 或 cd ~/FM</string>
     <string name="om_remote_field_shortcuts">快捷栏</string>
     <string name="om_remote_field_shortcuts_helper">每行一条：“标签 = 命令”或仅命令。它们会以按钮形式显示在键盘上方。</string>
     <string name="om_remote_field_keepalive">保活间隔（秒）</string>
@@ -2171,7 +2171,7 @@
     <string name="om_audit2_hint_dead_man">清除系统、启动链或全部存储的操作始终会被阻止。</string>
     <string name="om_audit2_hint_dfroot">分区和系统文件无法修改。</string>
     <string name="om_audit2_hint_none">两项保护均已关闭：仅适用下方的选择。</string>
-    <string name="om_audit2_dead_man_explain">在命令运行前，OpenManager 会解析它涉及的每个路径（包括相对路径、“..”和通配符）。任何会清除 /、系统分区、启动链（/dev/block、/data/adb、/data/system…）或整个内部存储的操作都会被拒绝，即使你允许了删除。直接写入块设备和格式化同样会被拒绝。可在 设置 › Root 中更改。</string>
+    <string name="om_audit2_dead_man_explain">在命令运行前，FM 会解析它涉及的每个路径（包括相对路径、“..”和通配符）。任何会清除 /、系统分区、启动链（/dev/block、/data/adb、/data/system…）或整个内部存储的操作都会被拒绝，即使你允许了删除。直接写入块设备和格式化同样会被拒绝。可在 设置 › Root 中更改。</string>
     <string name="om_audit2_dfroot_explain">使用 DirtyFlag/DFRoot 时，系统或启动文件一旦改变，设备将无法启动。启用此保护后，删除或写入系统分区或启动链中任何内容的命令都会被拒绝，文件管理器也不会在那里编辑、重命名或更改权限。</string>
     <string name="om_audit2_guard_switch">监视此脚本的破坏性命令</string>
     <string name="om_audit2_policy_label">当它删除文件时：</string>
@@ -2253,7 +2253,7 @@
     <string name="om_conn_copy_fingerprint">复制指纹</string>
     <string name="om_conn_fingerprint_copied">已复制指纹</string>
     <string name="om_proc_kill_confirm_title">结束此进程？</string>
-    <string name="om_proc_kill_self_warning">%1$s 是 OpenManager 本身：应用将会关闭。</string>
+    <string name="om_proc_kill_self_warning">%1$s 是 FM 本身：应用将会关闭。</string>
     <string name="om_proc_kill_system_warning">%1$s 是系统进程。结束它可能会重启系统界面或重启设备。</string>
     <string name="om_proc_group_by_app">按应用分组进程</string>
     <string name="om_proc_recent_no_pid">最近活动 · 无 root 时没有 PID</string>
@@ -2262,7 +2262,7 @@
     <plurals name="om_proc_pid_group_format">
         <item quantity="other">PID：%1$d · %2$d 个进程</item>
     </plurals>
-    <string name="about_telegram_title">Telegram 频道</string>
+    <string name="about_telegram_title">FM 官方网站</string>
     <string name="script_exec_conflict_run_parallel">同时运行</string>
     <string name="script_exec_notification_running_many">运行中：%1$s（另外 %2$d 个）</string>
     <string name="om_term_close_this_session">关闭此会话</string>
@@ -2344,7 +2344,7 @@
     <string name="om_key_copy_install">复制安装命令</string>
     <string name="om_key_copied">已复制</string>
     <string name="om_key_use_key_menu">使用密钥登录（无需密码）</string>
-    <string name="om_key_install_explain">OpenManager 将为此配置创建一个 Ed25519 密钥（或使用现有密钥），通过在此会话中输入命令将其添加到 %1$s 上的 ~/.ssh/authorized_keys，并从下次连接开始使用它。请在 shell 提示符下运行，不要在编辑器中运行。</string>
+    <string name="om_key_install_explain">FM 将为此配置创建一个 Ed25519 密钥（或使用现有密钥），通过在此会话中输入命令将其添加到 %1$s 上的 ~/.ssh/authorized_keys，并从下次连接开始使用它。请在 shell 提示符下运行，不要在编辑器中运行。</string>
     <string name="om_key_install_action">安装密钥</string>
     <string name="om_key_installed_toast">密钥已发送到服务器。下次连接将使用它（保存的密码作为备用）。</string>
     <string name="om_open_view_pdf">查看 PDF</string>
@@ -2353,7 +2353,7 @@
     <string name="om_open_play_audio">播放音频</string>
     <string name="om_open_text">打开文本</string>
     <string name="om_open_view_document">查看文档</string>
-    <string name="om_open_in_openmanager">在 OpenManager 中打开</string>
+    <string name="om_open_in_openmanager">在 FM 中打开</string>
     <string name="om_remote_files_menu">VPS 文件</string>
     <string name="om_remote_files_opening">正在打开 %1$s 的文件…</string>
     <string name="om_remote_files_error_title">无法打开 VPS 文件</string>
@@ -2366,7 +2366,7 @@
     <string name="om_guard_reason_unprivileged">没有 root 时，Android 会保护系统</string>
     <string name="om_guard_reason_no_policy">此脚本没有删除规则</string>
     <string name="om_guard_reason_ordinary_change">修改文件，但不删除或替换任何文件</string>
-    <string name="om_guard_reason_sentinel_escape">会绕过 OpenManager 的保护（io_uring、ptrace 或其他进程的内存）</string>
+    <string name="om_guard_reason_sentinel_escape">会绕过 FM 的保护（io_uring、ptrace 或其他进程的内存）</string>
     <string name="om_guard_mass_title_many">删除超过 %1$d 个文件？</string>
     <string name="om_guard_mass_title_storage">删除整个存储文件夹？</string>
     <string name="om_guard_mass_note">这会一次删除你的大部分文件，且无法撤销。</string>
@@ -2483,7 +2483,7 @@
     <string name="om_stats_folders_files">文件夹：%1$d  文件：%2$d</string>
     <string name="om_stats_disk">磁盘：%1$s/%2$s</string>
     <string name="om_props_folders_files_size">文件夹：%1$d · 文件：%2$d（%3$s）</string>
-    <string name="om_all_files_access_message">OpenManager 需要访问所有文件的权限，才能管理、复制、移动、创建和编辑设备上的文件。</string>
+    <string name="om_all_files_access_message">FM 需要访问所有文件的权限，才能管理、复制、移动、创建和编辑设备上的文件。</string>
     <string name="om_grant_permission">授予权限</string>
     <string name="om_sd_card_named">SD 卡（%1$s）</string>
     <string name="om_chip_add_storage">+ 存储</string>
@@ -2613,7 +2613,7 @@
     <string name="om_apk_info_data_dir">数据目录</string>
     <string name="om_apk_info_first_install">首次安装</string>
     <string name="om_apk_info_last_update">最近更新</string>
-    <string name="om_user_agreement_message">OpenManager\n\n免费的开源软件（GPLv3）。\n\nOpenManager 不会收集、发送或共享任何个人数据、分析数据或遥测数据。所有文件操作都只在你的设备上进行。</string>
+    <string name="om_user_agreement_message">FM\n\n免费的开源软件（GPLv3）。\n\nFM 不会收集、发送或共享任何个人数据、分析数据或遥测数据。所有文件操作都只在你的设备上进行。</string>
     <string name="om_bookmark_add_to_home">添加到主屏幕</string>
     <string name="om_shortcut_unsupported">你的启动器不支持主屏幕快捷方式</string>
     <string name="om_pdf_keep_screen_on">保持屏幕常亮</string>
@@ -2637,7 +2637,7 @@
     <string name="om_heat_cause_charging_plain">正在充电</string>
     <string name="om_heat_cause_gpu">GPU 负载 %1$d%%</string>
     <string name="om_heat_nothing">目前没有什么在让手机发热</string>
-    <string name="om_self_usage_format">OpenManager：实际内存 %1$s · 应用 %2$s · 脚本（%3$d）%4$s</string>
+    <string name="om_self_usage_format">FM：实际内存 %1$s · 应用 %2$s · 脚本（%3$d）%4$s</string>
     <string name="om_menu_sort_view">排序与视图</string>
     <string name="om_sort_view_entry">视图：列表、网格或图库…</string>
     <string name="om_view_title">视图</string>
@@ -2695,7 +2695,7 @@
     <string name="om_video_pip">画中画</string>
     <string name="om_video_pip_auto_on">离开时进入画中画：开</string>
     <string name="om_video_pip_auto_off">离开时进入画中画：关</string>
-    <string name="om_video_pip_disabled">系统设置中已关闭 OpenManager 的画中画</string>
+    <string name="om_video_pip_disabled">系统设置中已关闭 FM 的画中画</string>
     <string name="om_video_pip_rewind">后退 10 秒</string>
     <string name="om_video_pip_play">播放</string>
     <string name="om_video_pip_pause">暂停</string>
@@ -2817,7 +2817,7 @@
     <string name="om_backup_batch_restored">已恢复：%1$d / %2$d</string>
     <string name="om_backup_batch_restore_confirm">恢复这 %1$d 个应用的最新备份？缺少的应用会被安装，其余应用的当前数据将被替换。\n\n%2$s</string>
     <string name="om_backup_delete_confirm">删除备份：%1$d？\n\n%2$s</string>
-    <string name="om_backup_restore_self">OpenManager 无法恢复自身：恢复前会先停止应用。</string>
+    <string name="om_backup_restore_self">FM 无法恢复自身：恢复前会先停止应用。</string>
     <string name="om_job_hide">隐藏</string>
     <string name="om_job_done_format">已完成：%1$s</string>
     <string name="om_job_failed_format">失败：%1$s</string>
@@ -2961,7 +2961,7 @@
     <string name="om_usb_installing">正在安装 %1$d / %2$d：%3$s</string>
     <string name="om_usb_uploading">正在复制 %1$d / %2$d：%3$s</string>
     <string name="settings_apk_installer_app_title">APK 安装方式</string>
-    <string name="settings_apk_installer_app_default">OpenManager（Shizuku、Root 或系统）</string>
+    <string name="settings_apk_installer_app_default">FM（Shizuku、Root 或系统）</string>
     <string name="om_apk_installer_app_missing_format">%1$s 已被卸载，改用系统安装程序</string>
     <string name="om_dhizuku_status_format">Dhizuku：%1$s</string>
     <string name="om_dhizuku_ready">可用</string>
@@ -2969,7 +2969,7 @@
     <string name="om_dhizuku_not_installed">未安装</string>
     <string name="om_dhizuku_not_active">未激活（请打开 Dhizuku 并激活）</string>
     <string name="om_dhizuku_not_responding">无响应</string>
-    <string name="om_dhizuku_not_authorized">OpenManager 未获授权</string>
+    <string name="om_dhizuku_not_authorized">FM 未获授权</string>
     <string name="om_dhizuku_installing_title">正在通过 Dhizuku 安装…</string>
     <string name="om_dhizuku_failed_title">Dhizuku 无法安装</string>
     <string name="om_dhizuku_fallback_format">%1$s。改用普通安装方式</string>
@@ -3057,29 +3057,29 @@
     <string name="om_shizuku_diag_installed">已安装 Shizuku</string>
     <string name="om_shizuku_diag_not_installed">未安装 Shizuku</string>
     <string name="om_shizuku_diag_sui">已找到 Shizuku 服务（Sui）</string>
-    <string name="om_shizuku_diag_setting_on">OpenManager 中已开启“Shizuku 执行权限”</string>
-    <string name="om_shizuku_diag_setting_off">OpenManager 设置中“Shizuku 执行权限”已关闭</string>
+    <string name="om_shizuku_diag_setting_on">FM 中已开启“Shizuku 执行权限”</string>
+    <string name="om_shizuku_diag_setting_off">FM 设置中“Shizuku 执行权限”已关闭</string>
     <string name="om_shizuku_diag_running">Shizuku 服务正在运行</string>
     <string name="om_shizuku_diag_not_running">Shizuku 服务未运行</string>
-    <string name="om_shizuku_diag_old_format">Shizuku 版本过旧（API %1$d）；OpenManager 需要 11 或更高版本</string>
+    <string name="om_shizuku_diag_old_format">Shizuku 版本过旧（API %1$d）；FM 需要 11 或更高版本</string>
     <string name="om_shizuku_diag_version_format">Shizuku API %1$d</string>
-    <string name="om_shizuku_diag_permission_ok">OpenManager 已获得 Shizuku 授权</string>
-    <string name="om_shizuku_diag_permission_missing">OpenManager 未获得 Shizuku 授权</string>
+    <string name="om_shizuku_diag_permission_ok">FM 已获得 Shizuku 授权</string>
+    <string name="om_shizuku_diag_permission_missing">FM 未获得 Shizuku 授权</string>
     <string name="om_shizuku_diag_mode_format">模式：%1$s</string>
     <string name="om_shizuku_diag_command_ok_format">测试命令已通过 Shizuku 运行（uid %1$s）</string>
     <string name="om_shizuku_diag_command_failed_format">测试命令通过 Shizuku 运行失败：%1$s</string>
     <string name="om_shizuku_diag_android_data_ok">可通过 Shizuku 读取 Android/data</string>
     <string name="om_shizuku_diag_android_data_no">此手机无法通过 Shizuku 读取 Android/data</string>
-    <string name="om_shizuku_diag_files_ok_format">OpenManager 可通过 Shizuku 读取文件（Android/data 中有 %1$d 个文件夹）</string>
-    <string name="om_shizuku_diag_files_failed_format">OpenManager 无法通过 Shizuku 读取文件：%1$s</string>
+    <string name="om_shizuku_diag_files_ok_format">FM 可通过 Shizuku 读取文件（Android/data 中有 %1$d 个文件夹）</string>
+    <string name="om_shizuku_diag_files_failed_format">FM 无法通过 Shizuku 读取文件：%1$s</string>
     <string name="om_shizuku_diag_adb_limits">adb 模式下，其他应用的私有数据（/data/data）需要 root</string>
     <string name="om_shizuku_diag_how_to_fix">修复方法：</string>
     <string name="om_shizuku_diag_all_ok">一切正常。如果某个操作仍然失败，请复制此报告并连同操作步骤一起发送。</string>
     <string name="om_shizuku_diag_fix_install">从官方页面（GitHub 或 Google Play）安装 Shizuku，启动后返回再检查一次。</string>
-    <string name="om_shizuku_diag_fix_setting">点击下方按钮开启，OpenManager 随后会连接 Shizuku。</string>
+    <string name="om_shizuku_diag_fix_setting">点击下方按钮开启，FM 随后会连接 Shizuku。</string>
     <string name="om_shizuku_diag_fix_update">从官方页面更新 Shizuku 并重新启动。</string>
     <string name="om_shizuku_diag_fix_grant">点击下方按钮，在 Shizuku 弹窗中选择“允许”。</string>
-    <string name="om_shizuku_diag_fix_denied">之前已拒绝授权。打开 Shizuku &gt;“已授权的应用”，开启 OpenManager。</string>
+    <string name="om_shizuku_diag_fix_denied">之前已拒绝授权。打开 Shizuku &gt;“已授权的应用”，开启 FM。</string>
     <string name="om_shizuku_diag_fix_command">Shizuku 有响应但无法运行命令。请在 Shizuku 中停止并重新启动服务（或重启手机后再启动），然后再检查一次。</string>
     <string name="om_shizuku_diag_fix_start_wireless">通过无线调试启动（需要 Wi‑Fi，无需电脑或第二台手机）：\n1. 开发者选项 &gt; 开启无线调试。\n2. 在 Shizuku 中点击“配对”。在无线调试中点击“使用配对码配对设备”，并在 Shizuku 的通知中输入配对码。\n3. 回到 Shizuku 点击“启动”。</string>
     <string name="om_shizuku_diag_fix_start_pc">Android 10 及更早版本需要用电脑启动 Shizuku：在 Shizuku 中打开“通过连接电脑启动”&gt;“查看指令”，用 adb 运行（需开启 USB 调试）。有 root 时，直接在 Shizuku 中点击“启动”。</string>

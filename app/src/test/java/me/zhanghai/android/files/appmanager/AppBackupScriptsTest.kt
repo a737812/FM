@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -13,7 +13,7 @@ class AppBackupScriptsTest {
 
     @Test
     fun backupArchivesEveryPartWithoutCaches() {
-        val script = AppBackupScripts.backup("com.example.app", "/data/app/~~x==/com.example.app-1", "/sdcard/OpenManager/Backups/com.example.app/1")
+        val script = AppBackupScripts.backup("com.example.app", "/data/app/~~x==/com.example.app-1", "/sdcard/FM/Backups/com.example.app/1")
         assertTrue(script.contains("cp '/data/app/~~x==/com.example.app-1'/*.apk"))
         for (part in listOf("data", "user_de", "external", "obb", "media")) {
             assertTrue(part, script.contains("\$OUT/$part.tar.gz"))

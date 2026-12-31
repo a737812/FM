@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -87,7 +87,7 @@ object TranslationExchange {
     }
 
     private fun toBlocks(entries: List<Entry>, sourceLabel: String, targetLabel: String): String = buildString {
-        append("# OpenManager translations: ").append(sourceLabel).append(" -> ").append(targetLabel).append('\n')
+        append("# FM translations: ").append(sourceLabel).append(" -> ").append(targetLabel).append('\n')
         append("# Write each one after \"translation:\". \\n is a line break, \\t a tab and \\\\ a backslash.\n")
         for (entry in entries) {
             append('\n')

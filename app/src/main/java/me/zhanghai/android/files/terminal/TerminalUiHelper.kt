@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -29,8 +29,8 @@ object TerminalUiHelper {
     )
 
     private val APP_INTERNAL_ROOTS = listOf(
-        "/data/user/0/com.y.om",
-        "/data/data/com.y.om",
+        "/data/user/0/io.fm",
+        "/data/data/io.fm",
         "/data/data/me.zhanghai.android.files"
     )
 

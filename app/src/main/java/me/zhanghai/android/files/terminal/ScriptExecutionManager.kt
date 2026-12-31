@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * Terminal sessions running in OpenManager. Several can run at once (scripts, shells, SSH);
+ * Terminal sessions running in FM. Several can run at once (scripts, shells, SSH);
  * the terminal screen shows the *focused* one, and the `active*` properties describe it, which
  * keeps every existing caller working unchanged.
  */
@@ -332,7 +332,7 @@ object ScriptExecutionManager {
     fun acquireWakeLock(context: Context) {
         if (wakeLock == null) {
             val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
-            wakeLock = pm?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "OpenManager:ScriptExecWakeLock")
+            wakeLock = pm?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FM:ScriptExecWakeLock")
         }
         wakeLock?.let { wl ->
             if (!wl.isHeld) {

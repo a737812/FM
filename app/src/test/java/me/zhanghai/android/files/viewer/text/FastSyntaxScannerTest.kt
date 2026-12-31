@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -23,7 +23,7 @@ class FastSyntaxScannerTest {
                 /* Block comment */
                 public static void main(String[] args) {
                     int count = 42;
-                    String msg = "Hello, OpenManager!";
+                    String msg = "Hello, FM!";
                 }
             }
         """.trimIndent()
@@ -49,7 +49,7 @@ class FastSyntaxScannerTest {
 
         val strings = tokens.filter { it.color == FastSyntaxScanner.COLOR_STRING }
         assertEquals(1, strings.size)
-        assertEquals("\"Hello, OpenManager!\"", code.substring(strings[0].start, strings[0].end))
+        assertEquals("\"Hello, FM!\"", code.substring(strings[0].start, strings[0].end))
 
         val numbers = tokens.filter { it.color == FastSyntaxScanner.COLOR_NUMBER }
         assertEquals(1, numbers.size)

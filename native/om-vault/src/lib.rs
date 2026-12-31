@@ -1,4 +1,4 @@
-//! OpenManager Vault (`.om4`): files encrypted in independent 64 KB chunks with
+//! FM Vault (`.om4`): files encrypted in independent 64 KB chunks with
 //! XChaCha20-Poly1305, so any byte range can be read back (and a video seeked) without
 //! decrypting the rest, and without a decrypted copy ever touching storage.
 //!

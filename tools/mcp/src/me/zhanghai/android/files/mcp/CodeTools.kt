@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -121,7 +121,7 @@ class CodeTools(private val context: Context, private val paths: McpPaths) : Clo
     }
 
     private val keyArguments = arrayOf(
-        McpSchema.Property("keystore", "string", "A keystore of the phone (PKCS12, JKS or BKS); without it, OpenManager's test key"),
+        McpSchema.Property("keystore", "string", "A keystore of the phone (PKCS12, JKS or BKS); without it, FM's test key"),
         McpSchema.Property("password", "string", "Of the keystore"), McpSchema.Property("alias", "string", "Of the key"),
         McpSchema.Property("keyPassword", "string", "If the key has another one")
     )
@@ -150,7 +150,7 @@ class CodeTools(private val context: Context, private val paths: McpPaths) : Clo
             val descriptor = descriptor(call.string("class"))
             val dex = dexOf(opened, descriptor) ?: throw McpToolException("There is no class $descriptor: use dex_search")
             if (call.stringOrNull("as") == "java") {
-                if (!JavaToolsPlugin.isReady(context)) throw McpToolException("The plugin Java tools is not installed: the person can get it in the store of OpenManager. smali does not need it")
+                if (!JavaToolsPlugin.isReady(context)) throw McpToolException("The plugin Java tools is not installed: the person can get it in the store of FM. smali does not need it")
                 part(JavaDecompilerEngine.decompileClass(dex, descriptor), call)
             } else part("# ${dex.name}\n" + DexEngine.disassembleClass(dex, descriptor), call)
         },

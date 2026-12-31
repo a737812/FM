@@ -68,7 +68,7 @@
     <string name="om_tool_ready_format">%1$s %2$s готов</string>
     <string name="om_tool_failed">Не удалось установить</string>
     <string name="om_tool_background">В фоне</string>
-    <string name="om_plugin_code_outdated">Этот плагин не подходит к этой версии OpenManager: обновите или переустановите его в магазине.</string>
+    <string name="om_plugin_code_outdated">Этот плагин не подходит к этой версии FM: обновите или переустановите его в магазине.</string>
     <string name="om_plugin_code_android_7">Нужен Android 7 или новее.</string>
     <string name="om_tool_unsupported">Нужен 64-битный телефон (arm64) с Android 7 или новее.</string>
     <string name="om_tool_first_time_format">%1$s будет загружен с официального сайта (около %2$d МБ). Работает без root и без Termux.</string>
@@ -135,10 +135,10 @@
     <string name="om_term_diag_sigsegv_fix">Программа обратилась к недопустимой области памяти</string>
     <string name="om_term_enter_to_close">Enter — закрыть</string>
     <string name="om_tool_opening_format">Открывается %1$s…</string>
-    <string name="om_ext_verified">Проверено OpenManager</string>
+    <string name="om_ext_verified">Проверено FM</string>
     <string name="om_ext_credit_format">На основе %1$s от %2$s</string>
-    <string name="om_ext_remove_confirm">Удалить из OpenManager?</string>
-    <string name="om_ext_remove_service_confirm">Удалить из OpenManager? Он сразу остановится, а добавленные ассистенты потеряют ключи и разрешения.</string>
+    <string name="om_ext_remove_confirm">Удалить из FM?</string>
+    <string name="om_ext_remove_service_confirm">Удалить из FM? Он сразу остановится, а добавленные ассистенты потеряют ключи и разрешения.</string>
     <string name="om_proxy_title">Проверка прокси</string>
     <string name="om_proxy_website">Проверяемый сайт</string>
     <string name="om_proxy_list">Прокси, по одному в строке</string>
@@ -192,7 +192,7 @@
     <string name="settings_plugin_python_summary">Запускает файлы .py из их меню</string>
     <string name="settings_plugin_translator_summary">Переводит выделенный текст в редакторе</string>
     <string name="settings_plugins_all_summary">Другие плагины, темы и репозитории</string>
-    <string name="om_ext_included">Входит в OpenManager</string>
+    <string name="om_ext_included">Входит в FM</string>
     <string name="om_ext_translate_other_app">Другое приложение</string>
     <string name="om_plugin_enabled">Включено</string>
     <string name="om_plugin_python_run">Запустить Python</string>
@@ -219,7 +219,7 @@
     <string name="om_tool_how">Как пользоваться</string>
     <string name="om_tool_how_text">Удерживайте файл и выберите в его меню одно из действий:</string>
     <string name="om_voices_title">Офлайн-голоса</string>
-    <string name="om_voices_engine">Голоса OpenManager</string>
+    <string name="om_voices_engine">Голоса FM</string>
     <string name="om_voices_intro">Естественные голоса, которые работают без интернета и ничего никуда не отправляют. После загрузки они доступны в «Чтении вслух» этого приложения, а если выбрать их в настройках телефона — и в остальных приложениях.</string>
     <string name="om_voices_system">Использовать во всём телефоне</string>
     <string name="om_voices_installed">Ваши голоса</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -31,7 +31,7 @@
     <string name="om_vault_entries_category">Entradas secretas</string>
     <string name="om_vault_entry_add">Segurar + por 2,5 segundos</string>
     <string name="om_vault_entry_home">Segurar Início por 3 segundos</string>
-    <string name="om_vault_entry_title">Segurar “OpenManager” no menu lateral</string>
+    <string name="om_vault_entry_title">Segurar “FM” no menu lateral</string>
     <string name="om_vault_entry_code">Código secreto na busca</string>
     <string name="om_vault_entry_code_summary">Buscar o código abre o cofre; ele nunca é salvo no histórico</string>
     <string name="om_vault_code_set">Código secreto</string>

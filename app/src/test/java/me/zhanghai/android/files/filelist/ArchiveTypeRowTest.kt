@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -58,7 +58,7 @@ class ArchiveTypeRowTest {
     fun theFolderOfTheAppIsNotAnArchive() {
         assertTrue(PathNavigator.isArchiveFileName("backup.om"))
         assertTrue(PathNavigator.isArchiveFileName("backup.OM.001"))
-        assertFalse(PathNavigator.isArchiveFileName("com.y.om"))
+        assertFalse(PathNavigator.isArchiveFileName("io.fm"))
         for (name in listOf("video.om4", "a.omplugin", "a.omtheme", "om")) {
             assertFalse(name, PathNavigator.isArchiveFileName(name))
         }

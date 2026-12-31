@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * Syscall & Root Diagnostic Probe (C Module)
  */
 

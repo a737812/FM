@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -14,7 +14,7 @@ class CrashReportFormattingTest {
 
     @Test
     fun testCrashReportContainsEssentialHeadersAndTrace() {
-        val testException = IllegalStateException("Test exception message for OpenManager crash system")
+        val testException = IllegalStateException("Test exception message for FM crash system")
         val sw = StringWriter()
         val pw = PrintWriter(sw)
         testException.printStackTrace(pw)
@@ -24,7 +24,7 @@ class CrashReportFormattingTest {
             appendLine("****************************************************************")
             appendLine("                     OPENMANAGER CRASH LOG                      ")
             appendLine("****************************************************************")
-            appendLine("App:             OpenManager v1.9.4 (VersionCode 44)")
+            appendLine("App:             FM v1.9.4 (VersionCode 44)")
             appendLine("Thread:          main (TID: 1)")
             appendLine("---------------------- EXCEPTION DETAILS ----------------------")
             appendLine("Type:            ${testException.javaClass.name}")
@@ -36,7 +36,7 @@ class CrashReportFormattingTest {
 
         assertTrue(report.contains("OPENMANAGER CRASH LOG"))
         assertTrue(report.contains("IllegalStateException"))
-        assertTrue(report.contains("Test exception message for OpenManager crash system"))
+        assertTrue(report.contains("Test exception message for FM crash system"))
         assertTrue(report.contains("CrashReportFormattingTest.kt"))
     }
 }

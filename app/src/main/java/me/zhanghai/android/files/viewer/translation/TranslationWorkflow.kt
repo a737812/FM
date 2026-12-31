@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -528,7 +528,7 @@ class TranslationWorkflow<T : Any>(
     // -----------------------------------------------------------------------------------------
 
     private fun folder(name: String): File {
-        val shared = File(Environment.getExternalStorageDirectory(), "OpenManager/$name")
+        val shared = File(Environment.getExternalStorageDirectory(), "FM/$name")
         if ((shared.isDirectory || shared.mkdirs()) && shared.canWrite()) return shared
         return File(activity.getExternalFilesDir(name) ?: activity.cacheDir, name).apply { mkdirs() }
     }

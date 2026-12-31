@@ -1,2 +1,2 @@
-• MCP server 插件：连接 Claude Code、OpenCode 或其他 AI 助手，让它使用 OpenManager 的工具操作你的手机：文件、APK、数据库、应用、终端等。
+• MCP server 插件：连接 Claude Code、OpenCode 或其他 AI 助手，让它使用 FM 的工具操作你的手机：文件、APK、数据库、应用、终端等。
 • 在你开启之前始终关闭；每个助手都有自己的密钥和权限；删除、安装或运行命令前会先询问你。

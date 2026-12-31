@@ -47,7 +47,7 @@
                 android:textSize="12sp"
                 android:ellipsize="middle"
                 android:singleLine="true"
-                tools:text="OpenManager-v1.9.66-release.apk" />
+                tools:text="FM-v1.9.66-release.apk" />
         </LinearLayout>
     </LinearLayout>
 

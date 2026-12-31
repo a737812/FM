@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -14,7 +14,7 @@ class EditorLinkTest {
     @Test
     fun selectedUrlsAreRecognized() {
         assertEquals("http://schemas.android.com/apk/res/android", linkIn("\"http://schemas.android.com/apk/res/android\""))
-        assertEquals("https://github.com/uamo11/OpenManager?tab=1#x", linkIn(" https://github.com/uamo11/OpenManager?tab=1#x "))
+        assertEquals("https://github.com/a737812/FM?tab=1#x", linkIn(" https://github.com/a737812/FM?tab=1#x "))
         assertEquals("http://www.example.org", linkIn("www.example.org"))
         assertNull(linkIn("android:name"))
         assertNull(linkIn("https://a b"))

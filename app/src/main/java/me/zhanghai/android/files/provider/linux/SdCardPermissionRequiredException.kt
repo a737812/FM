@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -23,7 +23,7 @@ class SdCardPermissionRequiredException(
     private val volume: String
 ) : UserActionRequiredException(
     file, null,
-    localizedText(R.string.om_sd_card_permission_needed, "OpenManager needs your permission to change files on this SD card")
+    localizedText(R.string.om_sd_card_permission_needed, "FM needs your permission to change files on this SD card")
 ) {
     override fun getUserAction(continuation: Continuation<Boolean>, context: Context): UserAction =
         UserAction(

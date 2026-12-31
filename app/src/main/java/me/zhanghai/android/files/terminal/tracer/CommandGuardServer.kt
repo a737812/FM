@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -22,7 +22,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Answers the guarded shell commands of OpenManager terminals *before* they run.
+ * Answers the guarded shell commands of FM terminals *before* they run.
  *
  * The shell functions in om_shell_rc.sh write `req.<id>` (cwd and argv, NUL separated) into
  * [guardDir] and wait for `ans.<id>` ("allow" / "block <reason>"). Requests are handled one at a
@@ -104,7 +104,7 @@ object CommandGuardServer {
         // Who wrote the request is who runs the command: a root shell creates it as uid 0.
         val ownerUid = runCatching { android.system.Os.stat(request.absolutePath).st_uid }.getOrDefault(-1)
         val bytes = runCatching { request.readBytes() }.getOrNull() ?: return
-        // Consuming the request tells the shell that OpenManager is alive and deciding.
+        // Consuming the request tells the shell that FM is alive and deciding.
         if (!request.delete() && request.exists()) return
         var fields = String(bytes, Charsets.UTF_8).split('\u0000').dropLastWhile { it.isEmpty() }
         var simulatedRoot = false

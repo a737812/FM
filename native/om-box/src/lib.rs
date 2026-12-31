@@ -36,7 +36,7 @@ fn find_applet(name: &str) -> Option<fn(&[OsString]) -> i32> {
 }
 
 fn usage() -> i32 {
-    println!("om-box: OpenManager tools. Usage: om-box TOOL [ARGS]...  (or call a link named TOOL)");
+    println!("om-box: FM tools. Usage: om-box TOOL [ARGS]...  (or call a link named TOOL)");
     println!("Tools: {}", APPLETS.iter().map(|(n, _)| *n).collect::<Vec<_>>().join(" "));
     0
 }

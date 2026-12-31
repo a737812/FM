@@ -4,8 +4,8 @@ FOLDER=/storage/emulated/0/om_axml
 . "$(dirname "$0")/editor-copy-lib.sh"
 
 decode() {  # <file>: Tools > Decode binary XML in its menu
-    adb shell am force-stop com.y.om
-    adb shell am start -W -n com.y.om/me.zhanghai.android.files.filelist.FileListActivity \
+    adb shell am force-stop io.fm
+    adb shell am start -W -n io.fm/me.zhanghai.android.files.filelist.FileListActivity \
         --es SHOW_DEMO_DIALOG file_menu --es DEMO_FILE "$FOLDER/$1" >/dev/null
     for _ in 1 2 3 4 5; do tap_view btnTools && break; done
     for _ in 1 2 3; do
@@ -25,7 +25,7 @@ decode plain.xml
 bounds none >/dev/null
 sleep 1
 echo "      $(adb shell ls $FOLDER | tr -d '\r' | tr '\n' ' ')"
-if adb shell cat $FOLDER/manifest.decoded.xml | grep -q 'package="com.y.om"' &&
+if adb shell cat $FOLDER/manifest.decoded.xml | grep -q 'package="io.fm"' &&
     adb shell "cmp $FOLDER/manifest.decoded.xml '$FOLDER/manifest.decoded (2).xml' && echo same" | grep -q same; then
     echo "PASS: a binary manifest is decoded beside it, and the second time into another file"
 else
@@ -42,7 +42,7 @@ else
     fail "a plain text XML gave no message, or a file"
 fi
 
-adb shell am force-stop com.y.om
+adb shell am force-stop io.fm
 adb shell rm -rf $FOLDER
 rm -f "$UI" /tmp/manifest.xml /tmp/plain.xml
 exit $FAILED

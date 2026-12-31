@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -19,7 +19,7 @@ data class VaultMeta(
     /** As shown, rotation applied (since thumbnail rule 4; before, a phone's vertical video was 1920×1080). */
     val width: Int = 0,
     val height: Int = 0,
-    /** "hevc" when OpenManager re-encoded it, else the original codec. */
+    /** "hevc" when FM re-encoded it, else the original codec. */
     val codec: String = "",
     val reencoded: Boolean = false,
     val addedMs: Long = 0,

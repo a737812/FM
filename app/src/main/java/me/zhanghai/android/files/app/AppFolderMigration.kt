@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -9,16 +9,16 @@ import java.io.File
 
 /**
  * The app's folder in shared storage is "OM2" (owner request, v2.0.39); it used to be
- * "OpenManager". At start-up an old folder is renamed in one step, so backups, logs, the recycle
+ * "FM". At start-up an old folder is renamed in one step, so backups, logs, the recycle
  * bin and Apktool projects come along. It never merges: when both exist, both are left alone.
  * Without storage access yet, the rename simply happens at a later start.
  */
 object AppFolderMigration {
 
-    const val OLD_NAME = "OpenManager"
+    const val OLD_NAME = "FM"
     const val NEW_NAME = "OM2"
 
-    /** True when [storageRoot]/OpenManager was renamed to [storageRoot]/OM2. */
+    /** True when [storageRoot]/FM was renamed to [storageRoot]/OM2. */
     fun migrate(storageRoot: File): Boolean {
         val old = File(storageRoot, OLD_NAME)
         val new = File(storageRoot, NEW_NAME)

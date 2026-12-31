@@ -1,3 +1,3 @@
 • ¿Qué calienta el móvil? (solo root)
-• Sin root: RAM real de OpenManager y de tus scripts
+• Sin root: RAM real de FM y de tus scripts
 • Idiomas

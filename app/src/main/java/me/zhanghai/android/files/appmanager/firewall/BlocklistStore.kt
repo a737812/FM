@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -322,7 +322,7 @@ class BlocklistStore(private val folder: File, private val catalog: List<Blockli
         var entries = 0
         var isTruncated = false
         output.bufferedWriter().use { writer ->
-            writer.write("# OpenManager\n")
+            writer.write("# FM\n")
             for ((i, list) in lists.withIndex()) {
                 list.first.useLines { lines ->
                     for (domain in lines) {

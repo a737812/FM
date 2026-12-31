@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -200,7 +200,7 @@ class UsbToolsActivity : AppActivity() {
                     val connection = manager.openDevice(usbDevice) ?: error("USB open failed")
                     val pipe = UsbBulkPipe.open(connection, intf)
                     if (mode == UsbToolMode.ADB) {
-                        val client = AdbClient(pipe, loadKeys(), "OpenManager@" + Build.MODEL)
+                        val client = AdbClient(pipe, loadKeys(), "FM@" + Build.MODEL)
                         client.connect {
                             runOnUiThread { status.setText(R.string.om_usb_accept_on_device) }
                         }
@@ -340,10 +340,10 @@ class UsbToolsActivity : AppActivity() {
         }
     }
 
-    /** Where files from the other phone go: Download/OpenManager/ADB, else the app's own folder. */
+    /** Where files from the other phone go: Download/FM/ADB, else the app's own folder. */
     private fun saveDir(): File {
         @Suppress("DEPRECATION")
-        val public = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "OpenManager/ADB")
+        val public = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "FM/ADB")
         val writable = (public.isDirectory || public.mkdirs()) &&
             runCatching { File(public, ".om_probe").apply { writeText("") }.delete() }.getOrDefault(false)
         if (writable) return public

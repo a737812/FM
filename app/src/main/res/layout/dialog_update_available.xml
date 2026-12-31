@@ -93,7 +93,7 @@
                 android:textSize="12sp"
                 android:fontFamily="monospace"
                 android:layout_marginTop="4dp"
-                tools:text="Archivo: OpenManager-v1.9.66-release.apk (34.9 MB)" />
+                tools:text="Archivo: FM-v1.9.66-release.apk (34.9 MB)" />
         </LinearLayout>
 
         <!-- Changelog Section Header -->

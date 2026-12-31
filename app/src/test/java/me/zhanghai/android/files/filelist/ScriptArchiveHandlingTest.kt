@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -50,7 +50,7 @@ class ScriptArchiveHandlingTest {
     fun testScriptTextAuditorCleanScript() {
         val safeScript = """
             #!/bin/sh
-            echo "Hello, OpenManager!"
+            echo "Hello, FM!"
             VAR=123
             echo "Result: ${'$'}VAR"
         """.trimIndent()

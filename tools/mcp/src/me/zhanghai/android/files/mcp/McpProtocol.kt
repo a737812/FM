@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -115,7 +115,7 @@ class McpProtocol(
     private fun unknown(method: String, isModern: Boolean = true) =
         RpcException(METHOD_NOT_FOUND, "Unknown method \"$method\"", if (isModern) 404 else 200)
 
-    private fun serverInfo() = JSONObject().put("name", "OpenManager").put("version", version)
+    private fun serverInfo() = JSONObject().put("name", "FM").put("version", version)
 
     private fun capabilities() = JSONObject().put("tools", JSONObject()).put("resources", JSONObject())
 

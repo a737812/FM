@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -44,7 +44,7 @@ fi"""
 // name, script, expected categories (empty = clean), expect dfroot
     private val cases: List<Triple<String, String, Pair<Set<Category>, Boolean>>> = listOf(
     Triple("user script", userScript, setOf(Category.STORAGE) to false),
-    Triple("wrapper", "chmod 777 '/storage/emulated/0/a.sh' 2>/dev/null; /system/bin/sh '/data/user/0/com.y.om/files/om_seatbelt.sh' sh -c '. \"${D}OM_GUARD_RC\" 2>/dev/null; . \"${D}0\"' '/storage/emulated/0/a.sh'", emptySet<Category>() to false),
+    Triple("wrapper", "chmod 777 '/storage/emulated/0/a.sh' 2>/dev/null; /system/bin/sh '/data/user/0/io.fm/files/om_seatbelt.sh' sh -c '. \"${D}OM_GUARD_RC\" 2>/dev/null; . \"${D}0\"' '/storage/emulated/0/a.sh'", emptySet<Category>() to false),
     Triple("echo mentions", "echo \"reboot later, rm -rf /system is bad\"\nprintf 'mount -o remount /system\\n'\n# rm -rf /", emptySet<Category>() to false),
     Triple("read system", "cat /system/build.prop\nls -la /vendor /dev/block\ngetprop ro.product.model > /sdcard/model.txt\ngrep x /proc/cpuinfo", emptySet<Category>() to false),
     Triple("storage ops", "mkdir -p /sdcard/Backup\ncp -r /sdcard/DCIM/Camera /sdcard/Backup/\nmv /sdcard/a.txt /sdcard/b.txt\nrm -rf /sdcard/Backup/old\nfind /sdcard/Download -name '*.tmp' -delete\ntar -czf /sdcard/b.tgz /sdcard/Documents\ndd if=/dev/zero of=/sdcard/test.bin bs=1M count=10\ndd if=/dev/block/by-name/boot of=/sdcard/boot.img", setOf(Category.STORAGE) to false),
@@ -127,7 +127,7 @@ fi"""
         // What the script runner hands to the terminal under DFRoot: chmod on the script, then
         // /system/bin/sh running the seatbelt. It was once read as "chmod ... /system".
         val launch = "chmod 777 '/storage/emulated/0/a.sh' 2>/dev/null; OM_SEATBELT_REQUIRED=1 /system/bin/sh " +
-            "'/data/user/0/com.y.om/files/om_seatbelt.sh' sh -c '. \"${D}OM_GUARD_RC\" 2>/dev/null; . \"${D}0\"' " +
+            "'/data/user/0/io.fm/files/om_seatbelt.sh' sh -c '. \"${D}OM_GUARD_RC\" 2>/dev/null; . \"${D}0\"' " +
             "'/storage/emulated/0/a.sh'"
         assertFalse(DeadManProtectionManager.containsDangerousSystemCommand(launch))
         assertFalse(ShellScriptAuditor.audit(launch).dangerousForDfroot)

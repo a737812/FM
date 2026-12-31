@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -19,7 +19,7 @@ import org.json.JSONObject
 /**
  * Android's settings tables. With root or Shizuku they are read whole and can be changed, by
  * Android's own `settings` command; without them only what Android lets any app read is there, and
- * OpenManager changes it itself if it was given WRITE_SECURE_SETTINGS (`adb shell pm grant`).
+ * FM changes it itself if it was given WRITE_SECURE_SETTINGS (`adb shell pm grant`).
  * Everything here blocks: call it off the main thread.
  */
 class SettingsDatabase(private val context: Context) {

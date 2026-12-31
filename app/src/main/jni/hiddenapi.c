@@ -6,7 +6,7 @@
 #include <jni.h>
 
 /*
- * Targeted allowlist of signature prefixes strictly required by OpenManager.
+ * Targeted allowlist of signature prefixes strictly required by FM.
  * Acotando estos prefijos se evita una exención global ("" o "L") que expondría
  * todas las APIs ocultas del sistema (como telefonía, keystore interno o cuentas),
  * limitando el acceso reflectivo únicamente a los componentes necesarios para el

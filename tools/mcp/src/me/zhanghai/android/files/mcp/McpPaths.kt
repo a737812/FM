@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -43,7 +43,7 @@ class McpPaths(private val context: Context) {
         if (scheme.isNotEmpty()) {
             if (scheme.lowercase() !in SERVERS) throw McpToolException("Unknown kind of address: $scheme")
             if ((client.access[McpGroup.NETWORK] ?: McpAccess.NONE) < (if (use == Use.READ) McpAccess.READ else McpAccess.CHANGE)) {
-                throw McpToolException("This program is not allowed to use the servers. The person can change it in OpenManager.")
+                throw McpToolException("This program is not allowed to use the servers. The person can change it in FM.")
             }
             return Paths.get(URI.create(text))
         }
@@ -69,13 +69,13 @@ class McpPaths(private val context: Context) {
         return path.toFile()
     }
 
-    /** The private folder of OpenManager: its keys, the passwords of the servers and the vault. */
+    /** The private folder of FM: its keys, the passwords of the servers and the vault. */
     fun isPrivate(path: Path): Boolean = path.isLinuxPath && isPrivate(path.toString())
 
     private fun checkLocal(client: McpClient, file: File, use: Use) {
         val real = runCatching { file.canonicalFile }.getOrDefault(file)
         if (isPrivate(real.path) || isPrivate(file.path)) {
-            throw McpToolException("The private folder of OpenManager is not available")
+            throw McpToolException("The private folder of FM is not available")
         }
         if (client.canUseRoot) return
         val isAccessible = when {

@@ -5,7 +5,7 @@
 # APK has to be a debug one. Screenshots and logs are left in out/, and it fails if any check does.
 set -u
 APK=${1:-apks/new.apk}
-PKG=com.y.om
+PKG=io.fm
 NS=me.zhanghai.android.files
 MAIN=$PKG/$NS.filelist.FileListActivity
 IMAGES=$PKG/$NS.viewer.image.ImageViewerActivity

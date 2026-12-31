@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -36,7 +36,7 @@ class SsaidTest {
         val settings = AbxXml.Element("settings").apply {
             attributes += AbxXml.Attribute("version", AbxXml.TYPE_INT, -1)
             children += setting(0, "userkey", userKey, "android", true)
-            children += setting(1, "10105", "fad23cfb03942a80", "com.y.om", false)
+            children += setting(1, "10105", "fad23cfb03942a80", "io.fm", false)
             children += setting(2, "2000", "1111222233334444", "com.android.shell", false)
         }
         return AbxXml.write(AbxXml.Document(mutableListOf(settings, AbxXml.Element("namespaceHashes"))))
@@ -46,7 +46,7 @@ class SsaidTest {
         <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
         <settings version="-1">
         <setting id="0" name="userkey" value="$userKey" package="android" defaultValue="$userKey" defaultSysSet="true" tag="null" />
-        <setting id="1" name="10105" value="fad23cfb03942a80" package="com.y.om" defaultValue="fad23cfb03942a80" defaultSysSet="false" tag="null" />
+        <setting id="1" name="10105" value="fad23cfb03942a80" package="io.fm" defaultValue="fad23cfb03942a80" defaultSysSet="false" tag="null" />
         <setting id="2" name="2000" value="1111222233334444" package="com.android.shell" defaultValue="1111222233334444" defaultSysSet="false" tag="null" />
         </settings>
     """.trimIndent().toByteArray()
@@ -56,7 +56,7 @@ class SsaidTest {
         val original = abxFile()
         val changed = Ssaid.withValue(original, "10105", "0123456789abcdef")
         val entries = Ssaid.parse(changed).associate { it.packageName to it.value }
-        assertEquals("0123456789abcdef", entries["com.y.om"])
+        assertEquals("0123456789abcdef", entries["io.fm"])
         assertEquals("1111222233334444", entries["com.android.shell"])
         assertEquals(2, entries.size)
         val om = AbxXml.parse(changed).root!!.elements("setting").single { it.attribute("name")!!.text == "10105" }
@@ -106,7 +106,7 @@ class SsaidTest {
 
     @Test
     fun writeCommandKeepsMetadataAndRunsInASubshell() {
-        val cmd = Ssaid.writeCommand(0, "/data/user/0/com.y.om/cache/ssaid.new", "ab12")
+        val cmd = Ssaid.writeCommand(0, "/data/user/0/io.fm/cache/ssaid.new", "ab12")
         assertTrue(cmd.startsWith("(\n") && cmd.endsWith("\n)"))
         assertTrue(cmd.contains("F='/data/system/users/0/settings_ssaid.xml'"))
         for (part in listOf("stat -c %u:%g", "stat -c %a", "ls -Z", "chown", "chmod", "chcon", "mv -f", "'ab12'", ".bak")) {

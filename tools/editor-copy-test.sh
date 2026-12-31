@@ -66,7 +66,7 @@ for mode in "edit" "read-only"; do
     fi
 done
 
-adb shell am force-stop com.y.om
+adb shell am force-stop io.fm
 adb shell rm -f $FILE $FILE.bak
 rm -f "$UI"
 exit $FAILED

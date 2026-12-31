@@ -1,9 +1,9 @@
 android {
     signingConfigs {
-        def defaultStoreFile = rootProject.file('keystore/openmanager.jks')
-        def defaultStorePassword = 'openmanager'
-        def defaultKeyAlias = 'openmanager'
-        def defaultKeyPassword = 'openmanager'
+        def defaultStoreFile = rootProject.file('keystore/fm.jks')
+        def defaultStorePassword = 'fmfilemanager'
+        def defaultKeyAlias = 'fm'
+        def defaultKeyPassword = 'fmfilemanager'
 
         release {
             def properties

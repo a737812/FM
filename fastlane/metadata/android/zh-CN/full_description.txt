@@ -1,4 +1,4 @@
-<b>OpenManager</b> 是一款免费开源的双面板文件管理器，内置逆向工程工具。无需 root 即可使用，配合 root（Magisk、KernelSU、APatch）或 Shizuku 功能更强。
+<b>FM</b> 是一款免费开源的双面板文件管理器，内置逆向工程工具。无需 root 即可使用，配合 root（Magisk、KernelSU、APatch）或 Shizuku 功能更强。
 
 <b>文件</b>
 • 左右双面板：在两者之间复制、移动和比较
@@ -21,4 +21,4 @@
 <b>隐私</b>
 无广告、无追踪器、无 Google 服务。应用只连接你添加的服务器。
 
-源代码（GPL-3.0）：https://github.com/uamo11/OpenManager
+源代码（GPL-3.0）：https://github.com/a737812/FM

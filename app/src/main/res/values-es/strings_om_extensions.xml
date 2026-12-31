@@ -68,7 +68,7 @@
     <string name="om_tool_ready_format">%1$s %2$s está listo</string>
     <string name="om_tool_failed">No se pudo instalar</string>
     <string name="om_tool_background">En segundo plano</string>
-    <string name="om_plugin_code_outdated">Este plugin no es el que funciona con esta versión de OpenManager: actualízalo o reinstálalo en la tienda.</string>
+    <string name="om_plugin_code_outdated">Este plugin no es el que funciona con esta versión de FM: actualízalo o reinstálalo en la tienda.</string>
     <string name="om_plugin_code_android_7">Necesita Android 7 o posterior.</string>
     <string name="om_tool_unsupported">Necesita un teléfono de 64 bits (arm64) con Android 7 o posterior.</string>
     <string name="om_tool_first_time_format">Se descargará %1$s de su web oficial (unos %2$d MB). Funciona sin root y sin Termux.</string>
@@ -135,10 +135,10 @@
     <string name="om_term_diag_sigsegv_fix">El binario falló por un acceso inválido a memoria</string>
     <string name="om_term_enter_to_close">Enter para cerrar</string>
     <string name="om_tool_opening_format">Abriendo %1$s…</string>
-    <string name="om_ext_verified">Verificado por OpenManager</string>
+    <string name="om_ext_verified">Verificado por FM</string>
     <string name="om_ext_credit_format">Hecho con %1$s, de %2$s</string>
-    <string name="om_ext_remove_confirm">¿Quitarlo de OpenManager?</string>
-    <string name="om_ext_remove_service_confirm">¿Quitarlo de OpenManager? Se detiene al momento, y los asistentes que añadiste pierden sus claves y permisos.</string>
+    <string name="om_ext_remove_confirm">¿Quitarlo de FM?</string>
+    <string name="om_ext_remove_service_confirm">¿Quitarlo de FM? Se detiene al momento, y los asistentes que añadiste pierden sus claves y permisos.</string>
     <string name="om_proxy_title">Comprobar proxies</string>
     <string name="om_proxy_website">Web que se comprueba</string>
     <string name="om_proxy_list">Proxies, uno por línea</string>
@@ -192,7 +192,7 @@
     <string name="settings_plugin_python_summary">Ejecuta archivos .py desde su menú</string>
     <string name="settings_plugin_translator_summary">Traduce el texto seleccionado en el editor</string>
     <string name="settings_plugins_all_summary">Más plugins, temas y repositorios</string>
-    <string name="om_ext_included">Incluido en OpenManager</string>
+    <string name="om_ext_included">Incluido en FM</string>
     <string name="om_ext_translate_other_app">Otra app</string>
     <string name="om_plugin_enabled">Activado</string>
     <string name="om_plugin_python_run">Ejecutar Python</string>
@@ -219,7 +219,7 @@
     <string name="om_tool_how">Cómo se usa</string>
     <string name="om_tool_how_text">Mantén pulsado un archivo y elige una de estas opciones en su menú:</string>
     <string name="om_voices_title">Voces sin conexión</string>
-    <string name="om_voices_engine">Voces de OpenManager</string>
+    <string name="om_voices_engine">Voces de FM</string>
     <string name="om_voices_intro">Voces naturales que funcionan sin internet y no envían nada a ningún sitio. Una vez descargadas, están en «Leer en voz alta» de esta app y, si las eliges en los ajustes del teléfono, en las demás apps.</string>
     <string name="om_voices_system">Usarlas en todo el teléfono</string>
     <string name="om_voices_installed">Tus voces</string>

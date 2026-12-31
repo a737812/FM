@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -312,7 +312,7 @@ class SuperuserStatusPreference : Preference {
                 ivCornerStatus.setImageResourceAtViewSize(R.drawable.ic_circle_error_red)
                 ivCornerStatus.visibility = View.VISIBLE
             } else if (status.isShizukuAvailable && !status.isShizukuReady) {
-                // Shizuku service is running on device, but OpenManager lacks execution permission
+                // Shizuku service is running on device, but FM lacks execution permission
                 ivIcon.setImageResourceAtViewSize(R.drawable.ic_shizuku_logo)
                 ivIcon.imageTintList = null
                 ivIcon.clearColorFilter()

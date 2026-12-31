@@ -1,5 +1,5 @@
 /*
- * OpenManager - Android Binary XML (AXML) Decoder
+ * FM - Android Binary XML (AXML) Decoder
  * Decodes compiled binary Android XML (AndroidManifest.xml, layout, resources) into readable formatted XML text,
  * delegating to Rust (#![forbid(unsafe_code)]) in production with a pure-Kotlin fallback for JVM tests.
  */

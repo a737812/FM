@@ -1,4 +1,4 @@
-//! om-extract: OpenManager's native extractor.
+//! om-extract: FM's native extractor.
 //!
 //! * ZIP: the central directory is read once; entries are decompressed in parallel by a bounded
 //!   pool (min(cores, 4)), each worker reading the archive with pread (no shared file offset, no

@@ -118,7 +118,7 @@ const BOOT_SCRIPT_ROOTS: &[&str] = &[
 const APP_CODE_ROOTS: &[&str] = &["/data/app", "/data/dalvik-cache", "/data/app-lib", "/data/app-private"];
 
 pub struct Rules {
-    /// Folders the program may use freely: its own run folder, OpenManager's private data.
+    /// Folders the program may use freely: its own run folder, FM's private data.
     pub exempt: Vec<String>,
     /// Tests on a desktop: folders standing for another app's private data and for /data/adb.
     pub test_private: Vec<String>,
@@ -245,7 +245,7 @@ mod tests {
 
     fn rules() -> Rules {
         Rules {
-            exempt: vec!["/data/local/tmp/om_run_1".into(), "/data/user/0/com.y.om".into()],
+            exempt: vec!["/data/local/tmp/om_run_1".into(), "/data/user/0/io.fm".into()],
             test_private: vec![],
             test_persist: vec![],
         }
@@ -263,7 +263,7 @@ mod tests {
         // Normal reads say nothing.
         for ok in [
             "/system/lib64/libc.so", "/vendor/lib64/egl/libGLESv2_adreno.so", "/proc/1234/maps", "/proc/self/status",
-            "/data/local/tmp/om_run_1/libimgui.so", "/data/user/0/com.y.om/files/x", "/sdcard/Download/a.txt",
+            "/data/local/tmp/om_run_1/libimgui.so", "/data/user/0/io.fm/files/x", "/sdcard/Download/a.txt",
             "/apex/com.android.runtime/lib64/bionic/libm.so", "/data/data", "/dev/kgsl-3d0", "/data/misc/gpu/x",
         ] {
             assert!(!r.sensitive_read(ok), "{ok}");

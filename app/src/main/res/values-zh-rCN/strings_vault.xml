@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -31,7 +31,7 @@
     <string name="om_vault_entries_category">秘密入口</string>
     <string name="om_vault_entry_add">长按 + 2.5 秒</string>
     <string name="om_vault_entry_home">长按主页 3 秒</string>
-    <string name="om_vault_entry_title">长按侧边菜单中的“OpenManager”</string>
+    <string name="om_vault_entry_title">长按侧边菜单中的“FM”</string>
     <string name="om_vault_entry_code">在搜索中输入秘密代码</string>
     <string name="om_vault_entry_code_summary">搜索该代码即可打开保险库，且不会保存到历史记录</string>
     <string name="om_vault_code_set">秘密代码</string>

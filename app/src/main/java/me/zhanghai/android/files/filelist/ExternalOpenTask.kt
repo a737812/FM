@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -14,7 +14,7 @@ import me.zhanghai.android.files.util.valueCompat
  * Files opened from other apps get their own entry in the recent apps (issue #36) instead of
  * living inside the task of the app that sent them.
  *
- * It is done with flags when OpenManager opens its own viewer, never with
+ * It is done with flags when FM opens its own viewer, never with
  * `android:documentLaunchMode` or `launchMode` in the manifest: those would also move the pickers
  * (GET_CONTENT, OPEN_DOCUMENT, CREATE_DOCUMENT) to another task, and Android cancels the result of
  * an activity that starts in another task.
@@ -41,7 +41,7 @@ object ExternalOpenTask {
     }
 
     /**
-     * Flags for the explorer. For another app it is OpenManager's main task, without CLEAR_TOP:
+     * Flags for the explorer. For another app it is FM's main task, without CLEAR_TOP:
      * that would close what is open over the files there, such as an editor with unsaved text.
      */
     fun explorerFlags(enabled: Boolean, fromOtherApp: Boolean): Int =

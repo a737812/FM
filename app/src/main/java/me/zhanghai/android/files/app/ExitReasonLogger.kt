@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -30,7 +30,7 @@ object ExitReasonLogger {
 
     /**
      * Exits worth a report: the app did not close by itself or by the user. A kill for memory
-     * while OpenManager sat in the background (cached, importance 400) is Android's normal way of
+     * while FM sat in the background (cached, importance 400) is Android's normal way of
      * making room, not a failure: only kills while it was on screen or working are reported.
      */
     fun isWorthReporting(reason: Int, importance: Int = IMPORTANCE_FOREGROUND): Boolean =
@@ -95,7 +95,7 @@ object ExitReasonLogger {
         val file = File(dir, "exit_${stamp}_${exit.reason}.txt")
         if (file.exists()) return
         val text = buildString {
-            append("OpenManager closed unexpectedly\n")
+            append("FM closed unexpectedly\n")
             append("Reason: ").append(reasonName(exit.reason)).append('\n')
             append("Time: ").append(Date(exit.timestamp)).append('\n')
             append("Process: ").append(exit.processName).append(" (pid ").append(exit.pid).append(")\n")

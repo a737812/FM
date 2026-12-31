@@ -2,7 +2,7 @@
 name = "om-vault"
 version = "0.1.0"
 edition = "2021"
-description = "OpenManager Vault: .om4 files, seekable XChaCha20-Poly1305 in 64 KB chunks, keys from Argon2id, read back by range from memory (JNI)."
+description = "FM Vault: .om4 files, seekable XChaCha20-Poly1305 in 64 KB chunks, keys from Argon2id, read back by range from memory (JNI)."
 publish = false
 
 [lib]

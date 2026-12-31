@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -452,7 +452,7 @@ class RemoteProfileEditActivity : AppActivity() {
             "tmux" to "tmux new -A -s main",
             "tmux ls" to "tmux ls",
             "htop" to "htop",
-            "cd OpenManager" to "cd ~/OpenManager",
+            "cd FM" to "cd ~/FM",
             "git status" to "git status",
             "ls -la" to "ls -la --color=auto",
             "sudo -i" to "sudo -i",

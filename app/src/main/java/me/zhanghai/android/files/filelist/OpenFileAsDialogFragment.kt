@@ -217,7 +217,7 @@ class OpenFileAsDialogFragment : AppCompatDialogFragment() {
 
             // 2. Archive Viewer
             ToolItem("archive_viewer", R.string.open_as_archive_viewer, R.drawable.ic_open_as_archive) {
-                // Inside OpenManager's own archive browser (zip, 7z, rar, tar, apk…), whatever
+                // Inside FM's own archive browser (zip, 7z, rar, tar, apk…), whatever
                 // the file is called; it used to hand the file to another app.
                 val root = path.createArchiveRootPath()
                 val panel = parentFragment as? FileListFragment

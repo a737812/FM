@@ -57,7 +57,7 @@ abstract class AppActivity : AppCompatActivity() {
     /**
      * Back/up from a file another app sent: show it in the explorer, so it can be copied or moved
      * (received without a real path it is first copied to a temporary "Received" folder).
-     * Screens opened inside OpenManager simply close.
+     * Screens opened inside FM simply close.
      */
     fun leaveToIncomingFile() {
         if (!openedFromOtherApp) {

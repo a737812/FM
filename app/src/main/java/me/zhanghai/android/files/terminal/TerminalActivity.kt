@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -2129,7 +2129,7 @@ class TerminalActivity : AppActivity() {
     private fun toggleWakeLock() {
         val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
         if (wakeLock == null) {
-            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "OpenManager:TerminalWakeLock")
+            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FM:TerminalWakeLock")
         }
 
         wakeLock?.let { wl ->

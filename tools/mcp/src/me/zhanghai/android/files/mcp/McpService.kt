@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -63,7 +63,7 @@ class McpService : PluginService {
         const val PORT = 38765
 
         internal const val INSTRUCTIONS =
-            "OpenManager is a file manager and reverse engineering app; these tools act on the Android phone where it runs. " +
+            "FM is a file manager and reverse engineering app; these tools act on the Android phone where it runs. " +
                 "The person chose which of them you can use, and may be asked on the phone before something that cannot be undone: if they do not allow it, do not look for another way. " +
                 "Files: absolute paths; /sdcard/a.zip!/x is inside an archive (read, and changed in ZIP and APK). " +
                 "To change an app: file_copy its APK (app_info says where it is), dex_search, dex_class, dex_write, then apk_sign and app_install. " +

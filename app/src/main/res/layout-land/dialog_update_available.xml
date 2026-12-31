@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -112,7 +112,7 @@
                         android:fontFamily="monospace"
                         android:textColor="#B0BEC5"
                         android:textSize="11.5sp"
-                        tools:text="Archivo: OpenManager-v1.9.66-release.apk (34.9 MB)" />
+                        tools:text="Archivo: FM-v1.9.66-release.apk (34.9 MB)" />
                 </LinearLayout>
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>

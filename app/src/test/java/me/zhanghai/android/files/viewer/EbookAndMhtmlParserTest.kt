@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -130,7 +130,7 @@ class EbookAndMhtmlParserTest {
               <description>
                 <title-info>
                   <author><first-name>Иван</first-name><last-name>Петров</last-name></author>
-                  <book-title>Сказка про OpenManager</book-title>
+                  <book-title>Сказка про FM</book-title>
                   <coverpage><image l:href="#cover.png"/></coverpage>
                   <annotation><p>Краткое описание&nbsp;книги.</p></annotation>
                 </title-info>
@@ -151,7 +151,7 @@ class EbookAndMhtmlParserTest {
             fb2File.writeBytes(fb2Xml)
             val fb2Doc = DocxDocumentEngine.parse(fb2File).getOrThrow()
             assertEquals("FictionBook (FB2)", fb2Doc.metadata.formatLabel)
-            assertTrue(fb2Doc.htmlContent.contains("Сказка про OpenManager"))
+            assertTrue(fb2Doc.htmlContent.contains("Сказка про FM"))
             assertTrue(fb2Doc.htmlContent.contains("Иван Петров"))
             assertTrue(fb2Doc.htmlContent.contains("Глава 1"))
             assertTrue(fb2Doc.htmlContent.contains("<em>форматированием</em>"))

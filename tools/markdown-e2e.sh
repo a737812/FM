@@ -3,7 +3,7 @@
 # Usage: tools/markdown-e2e.sh [app.apk]   (default apks/new.apk; "-" uses the installed one)
 # Prints PASS/FAIL lines, leaves the screenshots in out/, and exits with 1 if anything failed.
 set -u
-PKG=com.y.om
+PKG=io.fm
 OPEN=$PKG/me.zhanghai.android.files.filelist.SmartOpenActivity
 APK=${1:-apks/new.apk}
 DIR=/sdcard/Download/om_markdown_e2e

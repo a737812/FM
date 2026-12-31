@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -61,7 +61,7 @@ class CrashReportActivity : AppCompatActivity() {
         }
 
         binding.systemInfoText.text = buildString {
-            append("App: OpenManager ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\n")
+            append("App: FM ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\n")
             append(getString(R.string.om_crash_device_format, Build.MANUFACTURER, Build.MODEL, Build.DEVICE))
             append("\n")
             append("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n")
@@ -75,7 +75,7 @@ class CrashReportActivity : AppCompatActivity() {
         binding.copyButton.setOnClickListener {
             try {
                 val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                val clip = ClipData.newPlainText("OpenManager Crash Report", fullReport)
+                val clip = ClipData.newPlainText("FM Crash Report", fullReport)
                 clipboard.setPrimaryClip(clip)
                 Toast.makeText(this, R.string.crash_report_copied_toast, Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
@@ -105,7 +105,7 @@ class CrashReportActivity : AppCompatActivity() {
             try {
                 val shareIntent = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
-                    putExtra(Intent.EXTRA_SUBJECT, "OpenManager Error Report - v${BuildConfig.VERSION_NAME}")
+                    putExtra(Intent.EXTRA_SUBJECT, "FM Error Report - v${BuildConfig.VERSION_NAME}")
                     putExtra(Intent.EXTRA_TEXT, fullReport)
                 }
                 startActivity(Intent.createChooser(shareIntent, getString(R.string.crash_report_share)))

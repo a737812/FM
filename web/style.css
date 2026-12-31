@@ -1,4 +1,4 @@
-/* OpenManager website. Light on purpose: system fonts (nothing to download before the first
+/* FM website. Light on purpose: system fonts (nothing to download before the first
    paint), no blur or backdrop filters, no scroll handlers, sections below the fold skipped by
    the browser until they come near (content-visibility). Animations are short (120-220 ms),
    use only opacity and transform, and are off with prefers-reduced-motion. */

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -178,7 +178,7 @@ object AppBackupManager {
         backup: Backup,
         mode: AppBackupScripts.Mode = AppBackupScripts.Mode.KEEP_INSTALLED
     ): Result {
-        if (backup.packageName == BuildConfig.APPLICATION_ID) return Result(false, "OpenManager is running")
+        if (backup.packageName == BuildConfig.APPLICATION_ID) return Result(false, "FM is running")
         val script = AppBackupScripts.restore(
             backup.packageName, backup.dir.absolutePath, mode = mode, format = backup.format,
             box = File(context.applicationInfo.nativeLibraryDir, "libom_box.so").path

@@ -1,6 +1,6 @@
 //! Who may use the network: the JSON of the app, checked and put in order.
 //!
-//! What must never be cut (root, OpenManager itself, the system's DNS and addresses) is taken out
+//! What must never be cut (root, FM itself, the system's DNS and addresses) is taken out
 //! here, before any rule exists. The addresses that nobody may reach come in a file of their own,
 //! and the same goes for them: those that keep the network itself working are left out.
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -37,7 +37,7 @@ class SystemTools(private val context: Context) {
     val tools = listOf(
         McpTool(
             "shell_run", McpGroup.TERMINAL, McpAccess.CHANGE, "Run a command",
-            "Runs a command in the terminal of OpenManager and returns what it writes. python3 is there too, and the tools of the installed plugins (without root). " +
+            "Runs a command in the terminal of FM and returns what it writes. python3 is there too, and the tools of the installed plugins (without root). " +
                 "With root, Dead Man and DFRoot go on protecting the system. It is stopped after the timeout.",
             McpSchema(
                 McpSchema.Property("command", "string", "One or several lines for sh", true), McpSchema.Property("root", "boolean", "As root"),
@@ -86,7 +86,7 @@ class SystemTools(private val context: Context) {
         },
         McpTool(
             "setting_write", McpGroup.SYSTEM, McpAccess.CHANGE, "Change an Android setting",
-            "Writes a value in Android's settings tables, or removes it. OpenManager keeps the original, and the person can put it back.",
+            "Writes a value in Android's settings tables, or removes it. FM keeps the original, and the person can put it back.",
             McpSchema(NAMESPACE, McpSchema.Property("name", "string", "The setting", true), McpSchema.Property("value", "string", "Its new value; without it, it is removed")),
             isDestructive = true, needsRoot = true, summary = { "${it.optString("table")}/${it.optString("name")} = ${it.optString("value", "—")}" }
         ) { call ->
@@ -131,7 +131,7 @@ class SystemTools(private val context: Context) {
                 "It does not touch the app and hardly slows it. Then use the app (app_control open) and read with app_watch_read. One at a time, ${AppWatch.MAX_MINUTES} minutes at most.",
             McpSchema(McpSchema.Property("package", "string", "The app", true)), needsRoot = true, summary = { it.optString("package") }
         ) { call ->
-            if (!AppWatch.isSupported(context)) throw McpToolException("This version of OpenManager for 32 bits does not have the engine")
+            if (!AppWatch.isSupported(context)) throw McpToolException("This version of FM for 32 bits does not have the engine")
             if (!AppWatch.hasRoot()) throw McpToolException("It needs root")
             val name = call.string("package")
             val uid = try {
@@ -220,7 +220,7 @@ class SystemTools(private val context: Context) {
 
     private fun privileged(command: String): String {
         val result = PrivilegedCommand.run(command)
-        if (result.via == PrivilegedCommand.Via.NONE) throw McpToolException("It needs root or Shizuku, and OpenManager has none of them now")
+        if (result.via == PrivilegedCommand.Via.NONE) throw McpToolException("It needs root or Shizuku, and FM has none of them now")
         return result.output
     }
 

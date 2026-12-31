@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -35,7 +35,7 @@ class TextEditorPreferencesDialogFragment : DialogFragment() {
     private var _binding: TextEditorPreferencesDialogBinding? = null
     private val binding get() = _binding!!
 
-    // A font file from OpenManager's own file list (root and every storage included).
+    // A font file from FM's own file list (root and every storage included).
     private val pickFont = registerForActivityResult(FileListActivity.OpenFileContract()) { path ->
         path?.let(::importFont)
     }

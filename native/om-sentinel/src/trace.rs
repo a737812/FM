@@ -42,7 +42,7 @@ pub struct Options {
     pub policy: Policy,
     /// The script's own deletion policy, for every file it did not get from the OS (user files).
     pub user: UserPolicy,
-    /// OpenManager's command guard folder (CommandGuardServer): asks, and the Activity log.
+    /// FM's command guard folder (CommandGuardServer): asks, and the Activity log.
     pub guard_dir: Option<String>,
     /// Folders the policy leaves alone (the app's private data, temporary folders).
     pub exempt: Vec<String>,
@@ -55,7 +55,7 @@ pub struct Options {
     /// Protected run: what happened, one JSON line each, for the app's traffic light.
     pub report: Option<std::fs::File>,
     pub rules: Rules,
-    /// OpenManager's uid: its processes' memory is never written.
+    /// FM's uid: its processes' memory is never written.
     pub protect_uid: Option<u32>,
 }
 
@@ -706,7 +706,7 @@ impl Tracer {
     }
 
     /// Watched by the script's deletion policy: not the kernel's own files, not the guard's folder,
-    /// not the folders OpenManager leaves to the program (its private data, temporary folders).
+    /// not the folders FM leaves to the program (its private data, temporary folders).
     fn user_scope(&self, path: &str) -> bool {
         if !path.starts_with('/') || policy::is_volatile(path) {
             return false;
@@ -818,7 +818,7 @@ impl Tracer {
         None
     }
 
-    /// Writes a request for OpenManager's command guard (CommandGuardServer, "@om3"): `mode`, the
+    /// Writes a request for FM's command guard (CommandGuardServer, "@om3"): `mode`, the
     /// program's folder, what to show, then a command line with the same meaning for its analysis.
     fn request(&mut self, mode: &str, pid: i32, sys: Sys, loss: Option<Loss>, path: &str) -> Option<String> {
         let dir = self.opts.guard_dir.clone()?;
@@ -858,8 +858,8 @@ impl Tracer {
         let _ = self.request(mode, pid, sys, loss, path);
     }
 
-    /// Ask policy: OpenManager asks the user (or answers from what was already allowed).
-    /// No answer (OpenManager closed): refused, the script asked for its files to be asked about.
+    /// Ask policy: FM asks the user (or answers from what was already allowed).
+    /// No answer (FM closed): refused, the script asked for its files to be asked about.
     fn ask(&mut self, pid: i32, sys: Sys, loss: Loss, path: &str) -> Option<String> {
         let dir = self.opts.guard_dir.clone()?;
         let id = self.request("ask", pid, sys, Some(loss), path)?;
@@ -911,9 +911,9 @@ impl Tracer {
                 None => reason.label().to_string(),
             };
             let line = if v.path.is_empty() {
-                format!("[OpenManager] Blocked {} ({})", sys.name(), why)
+                format!("[FM] Blocked {} ({})", sys.name(), why)
             } else {
-                format!("[OpenManager] Blocked {} {} ({})", sys.name(), v.path, why)
+                format!("[FM] Blocked {} {} ({})", sys.name(), v.path, why)
             };
             if !self.opts.quiet && self.shown.len() < 50 && self.shown.insert(line.clone()) {
                 let _ = writeln!(std::io::stderr(), "{}", line);
@@ -982,7 +982,7 @@ impl Tracer {
     }
 
     /// Another process's memory may be written when it is the program's own or an ordinary app's
-    /// (a game), never OpenManager's, the sentinel's or a system process's.
+    /// (a game), never FM's, the sentinel's or a system process's.
     fn memory_target_ok(&self, target: i32) -> bool {
         if self.known.contains(&target) {
             return true;
@@ -1375,7 +1375,7 @@ impl Tracer {
         ptrs.push(std::ptr::null());
         let child = unsafe { libc::fork() };
         if child < 0 {
-            eprintln!("[OpenManager] sentinel: fork failed");
+            eprintln!("[FM] sentinel: fork failed");
             return 126;
         }
         if child == 0 {
@@ -1386,7 +1386,7 @@ impl Tracer {
                     // guard alone rather than not at all.
                     let _ = writeln!(
                         std::io::stderr(),
-                        "[OpenManager] sentinel unavailable ({}): running with the command guard only.",
+                        "[FM] sentinel unavailable ({}): running with the command guard only.",
                         std::io::Error::last_os_error()
                     );
                     libc::execvp(ptrs[0], ptrs.as_ptr());
@@ -1398,12 +1398,12 @@ impl Tracer {
                     // before, with the command guard and the seatbelt, instead of not running at all.
                     let _ = writeln!(
                         std::io::stderr(),
-                        "[OpenManager] sentinel unavailable on this kernel ({}): running with the command guard only.",
+                        "[FM] sentinel unavailable on this kernel ({}): running with the command guard only.",
                         e
                     );
                 }
                 libc::execvp(ptrs[0], ptrs.as_ptr());
-                let _ = writeln!(std::io::stderr(), "[OpenManager] {}: {}", argv[0], std::io::Error::last_os_error());
+                let _ = writeln!(std::io::stderr(), "[FM] {}: {}", argv[0], std::io::Error::last_os_error());
                 libc::_exit(127);
             }
         }

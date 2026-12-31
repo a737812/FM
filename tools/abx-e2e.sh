@@ -5,7 +5,7 @@
 # showing ABX as read-only XML, and the ANDROID_ID reset through the 5-step protocol (round trip in
 # /data/local/tmp against abx2xml, metadata after the atomic write, ID before, reboot, ID after).
 set -u
-PKG=com.y.om
+PKG=io.fm
 MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 APPS=$PKG/me.zhanghai.android.files.appmanager.InstalledAppsActivity
 EDITOR=$PKG/me.zhanghai.android.files.viewer.text.TextEditorActivity
@@ -18,7 +18,7 @@ log() { echo "$*" | tee -a "$REPORT"; }
 pass() { log "PASS  $*"; }
 fail() { log "FAIL  $*"; FAILED=1; }
 # The emulators sometimes show "System UI / Pixel Launcher isn't responding" over the app, which
-# eats the next taps: close it (nothing of OpenManager's) before tapping or capturing.
+# eats the next taps: close it (nothing of FM's) before tapping or capturing.
 dismiss_anr() {
     adb shell uiautomator dump /data/local/tmp/anr.xml >/dev/null 2>&1
     adb shell cat /data/local/tmp/anr.xml > "$OUT/anr.xml" 2>/dev/null
@@ -28,13 +28,13 @@ import re, sys
 xml = open(sys.argv[1], encoding="utf-8", errors="replace").read()
 if "t responding" not in xml:
     sys.exit(1)
-# Which app (stderr, for the report): an ANR of OpenManager itself must not pass as the emulator's.
+# Which app (stderr, for the report): an ANR of FM itself must not pass as the emulator's.
 title = re.search(r' text="([^"]*t responding[^"]*)"', xml)
 title = title.group(1) if title else "?"
 print(title, file=sys.stderr)
 # Another app (Pixel Launcher, System UI): "Close app" restarts it; with "Wait" it stays hung and
-# the dialog comes back over the next tap. OpenManager itself: "Wait", so the test sees the ANR.
-button = "Wait|WAIT|Esperar" if "OpenManager" in title else "Close app|CLOSE APP|Cerrar app|Cerrar aplicación"
+# the dialog comes back over the next tap. FM itself: "Wait", so the test sees the ANR.
+button = "Wait|WAIT|Esperar" if "FM" in title else "Close app|CLOSE APP|Cerrar app|Cerrar aplicación"
 for wanted in (button, "Wait|WAIT|Esperar"):
     for node in re.findall(r"<node [^>]*>", xml):
         if re.search(r' text="(%s)"' % wanted, node):
@@ -45,8 +45,8 @@ sys.exit(1)
 PY
 ) || return 0
     echo "      (an \"isn't responding\" dialog was closed: $(cat "$OUT/anr_title.txt" 2>/dev/null))" | tee -a "$REPORT"
-    if grep -q "OpenManager" "$OUT/anr_title.txt" 2>/dev/null; then
-        fail "OpenManager itself was not responding (see anr_openmanager_*)"
+    if grep -q "FM" "$OUT/anr_title.txt" 2>/dev/null; then
+        fail "FM itself was not responding (see anr_openmanager_*)"
         cp "$OUT/anr.xml" "$OUT/anr_openmanager_$(date +%s).xml" 2>/dev/null || true
         adb shell "cat /data/anr/traces.txt 2>/dev/null; ls -t /data/anr/ 2>/dev/null | head -1 | xargs -I{} cat /data/anr/{}" > "$OUT/anr_openmanager_traces.txt" 2>/dev/null || true
     fi
@@ -65,10 +65,10 @@ fi
 AVER=$(adb shell getprop ro.build.version.release | tr -d '\r')
 log "Android $AVER (API $(adb shell getprop ro.build.version.sdk | tr -d '\r')) · binary_xml=$(adb shell getprop persist.sys.binary_xml | tr -d '\r')"
 adb install -r -d -t apk-to-test/app-debug.apk
-# OpenManager follows the system theme by default (2.0.62); these checks and captures expect the
+# FM follows the system theme by default (2.0.62); these checks and captures expect the
 # dark theme it used to start with.
-adb shell am start -W -n com.y.om/me.zhanghai.android.files.settings.SettingsActivity --es DEMO_THEME dark >/dev/null 2>&1; sleep 3
-adb shell am force-stop com.y.om
+adb shell am start -W -n io.fm/me.zhanghai.android.files.settings.SettingsActivity --es DEMO_THEME dark >/dev/null 2>&1; sleep 3
+adb shell am force-stop io.fm
 adb shell pm grant $PKG android.permission.READ_EXTERNAL_STORAGE 2>/dev/null || true
 adb shell pm grant $PKG android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null || true
 # Android 13+: the notification permission prompt would cover the screen (seen on 16 and 17).
@@ -286,7 +286,7 @@ adb shell rm -f /sdcard/om_apktool_in.apk /sdcard/om_apktool_out.apk
 
 log "=== Apktool: a rebuilt app still starts (user report: rebuilt apps closed after installing) ==="
 # apk-probe finds a service through META-INF/services and loads an uncompressed native library
-# (extractNativeLibs="false"), like most apps today. Decompiled, rebuilt and signed by OpenManager,
+# (extractNativeLibs="false"), like most apps today. Decompiled, rebuilt and signed by FM,
 # it must still start.
 probe_start() {
     adb logcat -c
@@ -339,7 +339,7 @@ PY
     adb shell pm uninstall com.om.apkprobe >/dev/null 2>&1 || true
     log "      rebuilt apk-probe: $entries · install: $inst · start: ${rebuilt:-did not start}"
     if [ "$orig" = started ] && [ "$inst" = Success ] && [ "$rebuilt" = started ] && printf '%s' "$entries" | grep -q "dex=original"; then
-        pass "an app rebuilt by OpenManager's Apktool installs and starts (META-INF/services kept, native library stored, unedited DEX kept byte for byte)"
+        pass "an app rebuilt by FM's Apktool installs and starts (META-INF/services kept, native library stored, unedited DEX kept byte for byte)"
     else
         fail "the rebuilt app does not start: $entries, install '$inst', start '${rebuilt:-nothing}'"
         adb shell cat /sdcard/om_apktool_out.apk.err.txt 2>/dev/null | head -20 | sed 's/^/        /' | tee -a "$REPORT"
@@ -520,7 +520,7 @@ else
     br_fail "the test app could not write its data ($wrote; wal ${wal1:-none})"
 fi
 ssaid1=$(field "$wrote" ssaid)
-# OpenManager writes its own backup and restore scripts (AppBackupScripts), run here as root:
+# FM writes its own backup and restore scripts (AppBackupScripts), run here as root:
 # the emulator gives apps no root, only adb's shell.
 timeout 60 adb shell am start -W -n "$APPS" --es DEMO_BACKUP_SCRIPTS $DPKG >/dev/null 2>&1
 for i in $(seq 1 15); do [ -n "$(sush "ls $BK/restore.sh")" ] && break; sleep 1; done
@@ -699,9 +699,9 @@ om_before=$(om_id)
 probe_before=$(probe_id)
 sh_before=$(shell_id)
 sleep 4   # SettingsProvider writes the file within 2 s
-log "      step 3: Settings.Secure.ANDROID_ID before: com.y.om=$om_before · $PROBE=$probe_before · com.android.shell=$sh_before (global ID, not in the file)"
+log "      step 3: Settings.Secure.ANDROID_ID before: io.fm=$om_before · $PROBE=$probe_before · com.android.shell=$sh_before (global ID, not in the file)"
 if printf '%s' "$om_before" | grep -qE '^[0-9a-f]{16}$' && printf '%s' "$probe_before" | grep -qE '^[0-9a-f]{16}$'; then
-    pass "step 3: ANDROID_ID before the change recorded (com.y.om=$om_before, $PROBE=$probe_before)"
+    pass "step 3: ANDROID_ID before the change recorded (io.fm=$om_before, $PROBE=$probe_before)"
 else
     step_fail "step 3: could not read the ANDROID_ID before the change (om=$om_before probe=$probe_before)"
 fi
@@ -810,8 +810,8 @@ adb pull /data/local/tmp/ssaid_after.txt "$OUT/ssaid_after_abx2xml.txt" >/dev/nu
 file_om=$(grep "package=\"$PKG\"" "$OUT/ssaid_after_abx2xml.txt" | sed -n 's/.* value="\([0-9a-f]*\)".*/\1/p')
 probe_line_after=$(grep "package=\"$PROBE\"" "$OUT/ssaid_after_abx2xml.txt")
 file_probe=$(printf '%s' "$probe_line_after" | sed -n 's/.* value="\([0-9a-f]*\)".*/\1/p')
-log "      step 5: Settings.Secure.ANDROID_ID after: com.y.om=$om_after (written $new_id, before $om_before) · $PROBE=$probe_after (before $probe_before) · com.android.shell=$sh_after (before $sh_before)"
-log "      step 5: in the file after the reboot: com.y.om=$file_om · $PROBE=$file_probe (entry byte-identical to before: $([ "$probe_line_after" = "$probe_line_before" ] && echo yes || echo no))"
+log "      step 5: Settings.Secure.ANDROID_ID after: io.fm=$om_after (written $new_id, before $om_before) · $PROBE=$probe_after (before $probe_before) · com.android.shell=$sh_after (before $sh_before)"
+log "      step 5: in the file after the reboot: io.fm=$file_om · $PROBE=$file_probe (entry byte-identical to before: $([ "$probe_line_after" = "$probe_line_before" ] && echo yes || echo no))"
 if [ -n "$new_id" ] && [ "$om_after" = "$new_id" ] && [ "$om_after" != "$om_before" ]; then
     pass "step 5: after the reboot $PKG gets the new ANDROID_ID ($om_before → $om_after)"
 else

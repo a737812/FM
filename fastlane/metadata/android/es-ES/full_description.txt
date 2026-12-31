@@ -1,4 +1,4 @@
-<b>OpenManager</b> es un gestor de archivos de doble panel, libre y de código abierto, con una suite de ingeniería inversa integrada. Funciona sin root y va más allá con root (Magisk, KernelSU, APatch) o Shizuku.
+<b>FM</b> es un gestor de archivos de doble panel, libre y de código abierto, con una suite de ingeniería inversa integrada. Funciona sin root y va más allá con root (Magisk, KernelSU, APatch) o Shizuku.
 
 <b>Archivos</b>
 • Dos paneles lado a lado: copia, mueve y compara entre ellos
@@ -21,4 +21,4 @@
 <b>Privacidad</b>
 Sin anuncios, sin rastreadores, sin servicios de Google. La app solo se conecta a los servidores que tú añadas.
 
-Código fuente (GPL-3.0): https://github.com/uamo11/OpenManager
+Código fuente (GPL-3.0): https://github.com/a737812/FM

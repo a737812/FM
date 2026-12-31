@@ -7,7 +7,7 @@ PORT=18080
 APP=20180
 OTHER=20181
 
-fw=$(adb shell pm path com.y.om | tr -d '\r' | sed -n 's/^package://p' | head -n 1)
+fw=$(adb shell pm path io.fm | tr -d '\r' | sed -n 's/^package://p' | head -n 1)
 fw="$(dirname "$fw")/lib/$(adb shell getprop ro.product.cpu.abi | tr -d '\r')/libomfw.so"
 
 serve=$(mktemp -d)

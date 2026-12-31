@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -31,7 +31,7 @@
     <string name="om_vault_entries_category">Секретные входы</string>
     <string name="om_vault_entry_add">Удерживать + 2,5 секунды</string>
     <string name="om_vault_entry_home">Удерживать «Домой» 3 секунды</string>
-    <string name="om_vault_entry_title">Удерживать «OpenManager» в боковом меню</string>
+    <string name="om_vault_entry_title">Удерживать «FM» в боковом меню</string>
     <string name="om_vault_entry_code">Секретный код в поиске</string>
     <string name="om_vault_entry_code_summary">Поиск кода открывает сейф; он не сохраняется в истории</string>
     <string name="om_vault_code_set">Секретный код</string>

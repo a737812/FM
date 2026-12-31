@@ -27,6 +27,6 @@
             android:layout_width="match_parent"
             android:layout_height="?actionBarSize"
             android:theme="?actionBarTheme"
-            app:popupTheme="@style/ThemeOverlay.OpenManager.DarkPopup" />
+            app:popupTheme="@style/ThemeOverlay.FM.DarkPopup" />
     </FrameLayout>
 </FrameLayout>

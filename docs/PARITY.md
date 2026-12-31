@@ -1,6 +1,6 @@
 # MT Manager Feature Parity Matrix
 
-Este documento contiene la matriz exhaustiva de paridad de funciones entre **MT Manager** y **OpenManager**. Cada función cuenta con su estado actual (✅ Completo, 🟡 Parcial, ❌ Pendiente) y su evidencia técnica en el repositorio.
+Este documento contiene la matriz exhaustiva de paridad de funciones entre **MT Manager** y **FM**. Cada función cuenta con su estado actual (✅ Completo, 🟡 Parcial, ❌ Pendiente) y su evidencia técnica en el repositorio.
 
 ---
 
@@ -116,7 +116,7 @@ Este documento contiene la matriz exhaustiva de paridad de funciones entre **MT 
 | Función | Estado | Evidencia / Ubicación | Notas |
 | :--- | :---: | :--- | :--- |
 | Listado de apps de Usuario y Sistema | ✅ | `appmanager/InstalledAppsActivity.kt` | Pestañas independientes, carga rápida de iconos mediante Coil. |
-| Extracción de APK estándar | ✅ | `appmanager/InstalledAppsActivity.kt#extractSingleApk` | Copia directa a `/sdcard/OpenManager/apks/`. |
+| Extracción de APK estándar | ✅ | `appmanager/InstalledAppsActivity.kt#extractSingleApk` | Copia directa a `/sdcard/FM/apks/`. |
 | Extracción de Split APKs (APKS divididos) | ✅ | `appmanager/InstalledAppsActivity.kt#extractSplitApk` | Empaquetado en formato `.apks` (Zip con base.apk y splits). |
 | Localizar APK y Datos en explorador | ✅ | `appmanager/InstalledAppsActivity.kt#showAppDetails` | Salto directo a la carpeta `/data/app` o `/Android/data/<pkg>`. |
 | Control Root (Congelar / Inhabilitar / Forzar detención) | ✅ | `appmanager/InstalledAppsActivity.kt` | Comandos `pm enable`, `pm disable`, `am force-stop` vía libsu. |
@@ -129,7 +129,7 @@ Este documento contiene la matriz exhaustiva de paridad de funciones entre **MT 
 | Función | Estado | Evidencia / Ubicación | Notas |
 | :--- | :---: | :--- | :--- |
 | Permisos Android 11+ (`MANAGE_EXTERNAL_STORAGE` / SAF) | ✅ | `FileListActivity.kt`, `ShowRequestStoragePermission...` | Secuencia limpia sin solapamientos ni diálogos redundantes. |
-| Sistema de Errores y Logs Estilo MP-Manager | ✅ | `app/CrashHandler.kt`, `app/CrashReportActivity.kt` | Intercepta crashes y errores de operaciones, guarda logs detallados en `/storage/emulated/0/OpenManager/logs/` y abre pantalla de reporte con copia, apertura de log y reinicio. |
+| Sistema de Errores y Logs Estilo MP-Manager | ✅ | `app/CrashHandler.kt`, `app/CrashReportActivity.kt` | Intercepta crashes y errores de operaciones, guarda logs detallados en `/storage/emulated/0/FM/logs/` y abre pantalla de reporte con copia, apertura de log y reinicio. |
 | Flujo de CI ampliado con pruebas y signing | ✅ | `.github/workflows/android.yml` | Ejecución de pruebas unitarias automáticas, compilación debug y release con firma keystore segura. |
 | Soporte Shizuku en el Explorador | ✅ | `provider/root/ShizukuManager.kt`, `ShizukuShell.kt`, `ShizukuFileServiceLauncher.kt`, `FileListFragment.kt`, `ApkInstallHelper.kt` | Acceso y navegación completa a `/Android/data` y `/Android/obb` en Android 11+ sin root mediante Shizuku; solicitud interactiva de permisos, reconexión reactiva por binder e instalación privilegiada de APKs. |
 | Categorización de Ajustes y Flag de Superusuario MP-Manager | ✅ | `provider/root/SuperuserDetector.kt`, `settings/SuperuserStatusPreference.kt`, `layout/preference_category_mp.xml` | Categorización estructurada con títulos destacados (15.5sp) y descripciones, y flag interactivo en cabecera que detecta KernelSU, KernelSU Next, Magisk, Magisk Delta, APatch, Baka-SU, Shizuku, DFRoot y modo estándar. |

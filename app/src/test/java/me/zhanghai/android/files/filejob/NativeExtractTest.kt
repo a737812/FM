@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -102,7 +102,7 @@ class NativeExtractTest {
         val res = File("src/main/java").takeIf { it.isDirectory } ?: File("app/src/main/java")
         val provider = File(res, "me/zhanghai/android/files/provider/saf/StorageDocumentsProvider.kt").readText()
         // FLAG_EMPTY = 1 << 16: DocumentsUI hides the root in GET_CONTENT/OPEN only (the app item
-        // then opens OpenManager), and keeps it for saving and for picking a folder.
+        // then opens FM), and keeps it for saving and for picking a folder.
         assertTrue(provider.contains("FLAG_EMPTY = 1 shl 16"))
         assertTrue(Regex("Root.FLAG_SUPPORTS_CREATE or Root.FLAG_SUPPORTS_IS_CHILD[\\s\\S]*or FLAG_EMPTY").containsMatchIn(provider))
     }

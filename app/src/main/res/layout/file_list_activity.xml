@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ OpenManager - MT-Style Dual Pane Activity Layout
+  ~ FM - MT-Style Dual Pane Activity Layout
   ~ Unified Top Toolbar, Split Panels, MT-Style Bottom Bar, and Activity DrawerLayout.
   -->
 <androidx.drawerlayout.widget.DrawerLayout
@@ -379,7 +379,7 @@
                     android:id="@+id/drawerHeaderTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="OpenManager"
+                    android:text="FM"
                     android:textColor="#FFFFFF"
                     android:textSize="15sp"
                     android:textStyle="bold" />

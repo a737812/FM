@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -86,8 +86,8 @@ class AdbFastbootTest {
         // n0inv * n[0] == -1 mod 2^32
         val n0 = key.modulus.mod(BigInteger.ONE.shiftLeft(32)).toLong()
         assertEquals(0xFFFFFFFFL, (n0inv * n0) and 0xFFFFFFFFL)
-        val payload = String(AdbProtocol.publicKeyPayload(key, "OpenManager"))
-        assertTrue(payload.endsWith(" OpenManager\u0000"))
+        val payload = String(AdbProtocol.publicKeyPayload(key, "FM"))
+        assertTrue(payload.endsWith(" FM\u0000"))
     }
 
     @Test
@@ -107,7 +107,7 @@ class AdbFastbootTest {
         pipe.queue(AdbProtocol.Message(AdbProtocol.AUTH, AdbProtocol.AUTH_TOKEN, 0, ByteArray(20) { 1 }))
         pipe.queue(AdbProtocol.Message(AdbProtocol.AUTH, AdbProtocol.AUTH_TOKEN, 0, ByteArray(20) { 2 }))
         pipe.queue(AdbProtocol.Message(AdbProtocol.CNXN, AdbProtocol.VERSION, 4096, "device::ro.product.model=Pixel;".toByteArray()))
-        val client = AdbClient(pipe, keys, "OpenManager")
+        val client = AdbClient(pipe, keys, "FM")
         val banner = client.connect { approvalAsked = true }
         assertTrue(approvalAsked)
         assertTrue(banner.startsWith("device::"))

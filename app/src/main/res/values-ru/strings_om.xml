@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 <resources>
@@ -153,7 +153,7 @@
     <string name="settings_black_night_mode_summary">Полностью чёрный фон (#000000) во всём приложении для экономии заряда OLED и меньшего блика</string>
     <string name="root_permission_required">Требуются права root</string>
     <string name="root_permission_required_message">Для доступа к этой папке нужны права root (суперпользователя) или повышенные права.\n\nНажмите, чтобы повторить после выдачи прав в root-менеджере.</string>
-    <string name="about_author_subtitle">Единственный автор и разработчик OpenManager</string>
+    <string name="about_author_subtitle">Единственный автор и разработчик FM</string>
     <string name="about_author_website_title">Сайт</string>
     <string name="settings_category_superuser_title">Права и статус root</string>
     <string name="settings_category_dead_man_title">Dead Man</string>
@@ -218,7 +218,7 @@
     <string name="settings_request_root_permission_title">Запрашивать права root</string>
     <string name="settings_request_root_permission_summary">Запрашивать права root при запуске. После изменения нужен перезапуск.</string>
     <string name="settings_request_shell_permission_title">Права выполнения Shizuku</string>
-    <string name="settings_request_shell_permission_summary">Позволяет OpenManager подключаться к Shizuku, чтобы без root выполнять команды оболочки, управлять процессами, устанавливать приложения и открывать системные папки.</string>
+    <string name="settings_request_shell_permission_summary">Позволяет FM подключаться к Shizuku, чтобы без root выполнять команды оболочки, управлять процессами, устанавливать приложения и открывать системные папки.</string>
     <string name="settings_customize_su_command_title">Своя команда su</string>
     <string name="settings_customize_su_command_summary">Команда для запроса прав root; оставьте пустой для автоопределения.</string>
     <string name="settings_install_shizuku_title">Установить Shizuku</string>
@@ -374,7 +374,7 @@
     <string name="settings_enable_input_box_favorites_summary">Включить избранное в полях ввода с историей.</string>
     <string name="settings_sort_file_menu_title">Сортировка меню файла</string>
     <string name="settings_sort_file_menu_summary">Удерживайте и перетаскивайте для сортировки.</string>
-    <string name="settings_custom_openmanager_dir_title">Своя папка OpenManager</string>
+    <string name="settings_custom_openmanager_dir_title">Своя папка FM</string>
     <string name="settings_custom_openmanager_dir_summary">После смены пути файлы из прежней папки не переносятся автоматически, их нужно переместить вручную.</string>
     <string name="settings_move_to_recycle_bin_on_delete_title">Перемещать в корзину при удалении</string>
     <string name="settings_move_to_recycle_bin_on_delete_summary">Если выключено, файлы удаляются сразу без вопроса о корзине, а корзина не показывается в боковой панели.</string>
@@ -465,14 +465,14 @@
         <item>Без ограничений</item>
     </string-array>
     <string name="settings_cloud_backup_title">Экспортировать резервную копию</string>
-    <string name="settings_cloud_backup_summary">Сохранить настройки OpenManager в память устройства или облачное приложение.</string>
+    <string name="settings_cloud_backup_summary">Сохранить настройки FM в память устройства или облачное приложение.</string>
     <string name="settings_cloud_restore_title">Импортировать резервную копию</string>
-    <string name="settings_cloud_restore_summary">Восстановить настройки OpenManager из файла резервной копии JSON.</string>
+    <string name="settings_cloud_restore_summary">Восстановить настройки FM из файла резервной копии JSON.</string>
     <string name="settings_backup_saved_format">Копия сохранена (настроек: %1$d)</string>
     <string name="settings_backup_save_error_format">Не удалось сохранить копию: %1$s</string>
     <string name="settings_backup_restore_confirm_format">Восстановить %1$d настроек из этой копии? Текущие параметры будут обновлены.</string>
     <string name="settings_backup_restored_format">Восстановлено настроек: %1$d</string>
-    <string name="settings_backup_invalid_file">Неверный или неподдерживаемый файл резервной копии OpenManager</string>
+    <string name="settings_backup_invalid_file">Неверный или неподдерживаемый файл резервной копии FM</string>
     <string name="settings_auto_check_updates_title">Автопроверка обновлений</string>
     <string name="settings_auto_check_updates_summary">Проверять обновления при запуске и сообщать в окне.</string>
     <string name="settings_check_update_title">Проверить обновления</string>
@@ -482,7 +482,7 @@
     <string name="about_check_update_summary">Проверить последний выпуск на GitHub</string>
     <string name="update_checking_title">Проверить обновления</string>
     <string name="update_checking_message">Проверка последнего выпуска на GitHub…</string>
-    <string name="update_up_to_date_title">OpenManager обновлён</string>
+    <string name="update_up_to_date_title">FM обновлён</string>
     <string name="update_up_to_date_message">Установлена последняя версия (%1$s).\n\nТекущий канал: %2$s</string>
     <string name="update_available_title">Доступно обновление</string>
     <string name="update_channel_debug">Отладка</string>
@@ -510,14 +510,14 @@
     <string name="notification_channel_update_download_name">Обновления приложения</string>
     <string name="notification_update_download_title">Загрузка обновления</string>
     <string name="notification_update_ready_title">Обновление загружено</string>
-    <string name="notification_update_ready_text">Нажмите, чтобы установить OpenManager %1$s</string>
+    <string name="notification_update_ready_text">Нажмите, чтобы установить FM %1$s</string>
     <string name="update_download_resuming">Соединение прервано, продолжаем…</string>
     <string name="update_corrupt_apk_error">Скачанный APK неполный или повреждён</string>
     <string name="update_check_error_title">Ошибка проверки</string>
     <string name="update_check_error_message">Не удалось получить данные об обновлении с GitHub: %1$s\nПроверьте подключение к интернету и повторите попытку.</string>
     <string name="update_installing_title">Установка обновления…</string>
     <string name="settings_acknowledgement_title">Благодарности</string>
-    <string name="settings_acknowledgement_summary">Люди и проекты с открытым кодом, которые помогли создать OpenManager.</string>
+    <string name="settings_acknowledgement_summary">Люди и проекты с открытым кодом, которые помогли создать FM.</string>
     <string name="settings_user_agreement_title">Пользовательское соглашение и политика конфиденциальности</string>
     <string name="settings_user_agreement_summary">Прочитано и принято. 100% бесплатно и с открытым кодом (GPLv3).</string>
     <string name="jump_to_path">Перейти по пути</string>
@@ -724,7 +724,7 @@
     <string name="hex_editor_input_type_hex">HEX-значение</string>
     <string name="hex_editor_input_type_text">Текст / строка</string>
     <string name="hex_editor_input_hex_hint">например, 4F 70 65 6E или 90 90</string>
-    <string name="hex_editor_input_text_hint">например, OpenManager</string>
+    <string name="hex_editor_input_text_hint">например, FM</string>
     <string name="hex_editor_unsaved_changes">Файл изменён. Сохранить изменения перед выходом?</string>
     <string name="hex_editor_saved_success">Файл сохранён</string>
     <string name="hex_editor_save_failed">Ошибка сохранения файла: %1$s</string>
@@ -810,7 +810,7 @@
     <string name="shizuku_not_running_title">Служба Shizuku не запущена</string>
     <string name="shizuku_not_running_message">Shizuku установлен, но служба сейчас не запущена. Откройте Shizuku и запустите его через отладку по Wi-Fi или ADB, чтобы получить повышенные права.</string>
     <string name="root_shizuku_not_detected_title">Нужны повышенные права</string>
-    <string name="root_shizuku_not_detected_message">Для доступа к защищённым папкам (например, Android/data, /data или /system) OpenManager нужны права суперпользователя (Root) или Shizuku.</string>
+    <string name="root_shizuku_not_detected_message">Для доступа к защищённым папкам (например, Android/data, /data или /system) FM нужны права суперпользователя (Root) или Shizuku.</string>
     <string name="keystore_generator_title">Генератор KeyStore</string>
     <string name="keystore_generator_subtitle">Создание своих ключей подписи (.jks, .bks, pk8+pem) без командной строки</string>
     <string name="keystore_create_option">Ключ подписи (KeyStore / JKS)</string>
@@ -836,7 +836,7 @@
     <string name="keystore_error_title">Ошибка создания KeyStore</string>
     <string name="keystore_btn_create">Создать</string>
     <string name="crash_report_title">Отчёт о сбое</string>
-    <string name="crash_report_subtitle">В OpenManager произошла непредвиденная ошибка</string>
+    <string name="crash_report_subtitle">В FM произошла непредвиденная ошибка</string>
     <string name="crash_report_saved_format">Отчёт об ошибке сохранён в:\n%s</string>
     <string name="crash_report_copy">Копировать</string>
     <string name="crash_report_share">Поделиться</string>
@@ -1201,9 +1201,9 @@
     <string name="om_proc_force_stop">Остановить приложение</string>
     <string name="om_proc_view_app_details">Сведения о приложении (менеджер приложений)</string>
     <string name="om_proc_copy_info">Копировать сведения о процессе</string>
-    <string name="om_apk_inject_default_title">Изменено в OpenManager</string>
+    <string name="om_apk_inject_default_title">Изменено в FM</string>
     <string name="om_info_title">Информация</string>
-    <string name="om_apk_inject_default_msg">Добро пожаловать в эту версию, изменённую в OpenManager!</string>
+    <string name="om_apk_inject_default_msg">Добро пожаловать в эту версию, изменённую в FM!</string>
     <string name="om_apk_qe_basic_info">ОСНОВНЫЕ СВЕДЕНИЯ</string>
     <string name="om_apk_qe_version_info">ВЕРСИЯ ПРИЛОЖЕНИЯ</string>
     <string name="om_apk_qe_sdk_compat">СОВМЕСТИМОСТЬ SDK</string>
@@ -1491,7 +1491,7 @@
     <string name="om_enc_error_title">Ошибка шифрования</string>
     <string name="om_dec_progress_title">Расшифровка файла</string>
     <string name="om_dec_progress_msg_format">Расшифровка %1$s...</string>
-    <string name="om_dec_unsupported_format">Неподдерживаемый формат или файл зашифрован не OpenManager</string>
+    <string name="om_dec_unsupported_format">Неподдерживаемый формат или файл зашифрован не FM</string>
     <string name="om_dec_corrupt_salt">Файл повреждён: не удалось прочитать соль</string>
     <string name="om_dec_corrupt_iv">Файл повреждён: не удалось прочитать вектор инициализации</string>
     <string name="om_dec_wrong_password">Неверный пароль</string>
@@ -1527,14 +1527,14 @@
     <string name="om_su_line_shizuku_api_ver_format">• Версия Shizuku API: %1$d</string>
     <string name="om_su_line_exec_perm_granted">• Права выполнения: выданы и активны</string>
     <string name="om_su_line_root_not_granted">• Прямые права root: не выданы</string>
-    <string name="om_su_line_shizuku_desc">• OpenManager может выполнять привилегированные команды, управлять процессами, извлекать/устанавливать APK и открывать защищённые пути без root через Shizuku.</string>
+    <string name="om_su_line_shizuku_desc">• FM может выполнять привилегированные команды, управлять процессами, извлекать/устанавливать APK и открывать защищённые пути без root через Shizuku.</string>
     <string name="om_su_line_status_no_root">• Статус: нет Root</string>
     <string name="om_su_line_shizuku_running">• Сервер Shizuku: запущен в системе</string>
     <string name="om_su_line_exec_perm_not_auth">• Права выполнения: ещё не авторизованы</string>
     <string name="om_su_line_shizuku_prompt">Запросить сейчас права выполнения Shizuku для управления процессами и доступа к системным путям?</string>
     <string name="om_su_line_installed_mgr_format">• Установленный менеджер: %1$s</string>
-    <string name="om_su_line_note_disabled">• Примечание: запрос Root отключён в настройках OpenManager.</string>
-    <string name="om_su_line_note_no_perm">• Примечание: менеджер установлен, но у устройства нет root или OpenManager не получил разрешение.</string>
+    <string name="om_su_line_note_disabled">• Примечание: запрос Root отключён в настройках FM.</string>
+    <string name="om_su_line_note_no_perm">• Примечание: менеджер установлен, но у устройства нет root или FM не получил разрешение.</string>
     <string name="om_su_line_dfroot_inactive">• Установленный инструмент: DFRoot (активного root нет)</string>
     <string name="om_su_line_no_mgr_detected">• В системе не найден активный менеджер суперпользователя.</string>
     <string name="om_su_line_shizuku_not_running">• Shizuku: служба не запущена</string>
@@ -1917,7 +1917,7 @@
     <string name="om_mt_folder_date_format">Папка • %1$s</string>
     <string name="om_mt_folder">Папка</string>
     <string name="om_open_apks_msg_format">Пакет APKS или bundle: %1$s\nВарианты: преобразовать в обычный APK или установить.</string>
-    <string name="om_open_plugin_msg_format">OpenManager / MT-плагин: %1$s\nСистемные инструменты и расширения.</string>
+    <string name="om_open_plugin_msg_format">FM / MT-плагин: %1$s\nСистемные инструменты и расширения.</string>
     <string name="om_open_with_set_default">Открывать файлы .%1$s по умолчанию</string>
     <string name="om_open_with_clear_default">Больше не открывать файлы .%1$s этим</string>
     <string name="om_open_with_default_set">Теперь файл .%1$s открывается в: %2$s. Чтобы отменить, снова удерживайте его в «Открыть с помощью…».</string>
@@ -2023,7 +2023,7 @@
     <string name="om_split_install_title">Установка сплит-пакета</string>
     <string name="om_split_install_preparing_format">Подготовка сплита %1$d/%2$d (%3$s)…</string>
     <string name="om_split_install_no_apks_found">В этом пакете нет устанавливаемых сплит-APK</string>
-    <string name="om_split_install_unknown_sources_needed">Дайте OpenManager разрешение «Установка неизвестных приложений» и повторите попытку</string>
+    <string name="om_split_install_unknown_sources_needed">Дайте FM разрешение «Установка неизвестных приложений» и повторите попытку</string>
     <string name="om_split_install_success_format">Установлено: %1$s</string>
     <string name="om_split_install_failed_format">Не удалось установить %1$s: %2$s</string>
     <string name="om_split_subtitle_count_format">Сплит-пакет • %1$s • сплитов: %2$d</string>
@@ -2083,7 +2083,7 @@
     <string name="om_remote_field_passphrase_helper">Только для зашифрованных ключей. Пусто = спросить при подключении.</string>
     <string name="om_remote_section_session">Сессия и ярлыки</string>
     <string name="om_remote_field_startup">Команды после входа</string>
-    <string name="om_remote_field_startup_helper">По одной в строке, например: tmux new -A -s main или cd ~/OpenManager</string>
+    <string name="om_remote_field_startup_helper">По одной в строке, например: tmux new -A -s main или cd ~/FM</string>
     <string name="om_remote_field_shortcuts">Панель ярлыков</string>
     <string name="om_remote_field_shortcuts_helper">По одному в строке: «метка = команда» или просто команда. Они появятся кнопками над клавиатурой.</string>
     <string name="om_remote_field_keepalive">Keepalive (секунды)</string>
@@ -2175,7 +2175,7 @@
     <string name="om_audit2_hint_dead_man">Стирание ОС, цепочки загрузки или всего хранилища всегда блокируется.</string>
     <string name="om_audit2_hint_dfroot">Разделы и системные файлы нельзя изменить.</string>
     <string name="om_audit2_hint_none">Обе защиты выключены: действует только выбор ниже.</string>
-    <string name="om_audit2_dead_man_explain">Перед запуском команды OpenManager определяет каждый затрагиваемый путь (включая относительные пути, «..» и маски). Всё, что стёрло бы /, системные разделы, цепочку загрузки (/dev/block, /data/adb, /data/system…) или всю внутреннюю память, отклоняется, даже если вы разрешили удаления. Прямая запись в блочные устройства и форматирование тоже отклоняются. Изменить: Настройки › Root.</string>
+    <string name="om_audit2_dead_man_explain">Перед запуском команды FM определяет каждый затрагиваемый путь (включая относительные пути, «..» и маски). Всё, что стёрло бы /, системные разделы, цепочку загрузки (/dev/block, /data/adb, /data/system…) или всю внутреннюю память, отклоняется, даже если вы разрешили удаления. Прямая запись в блочные устройства и форматирование тоже отклоняются. Изменить: Настройки › Root.</string>
     <string name="om_audit2_dfroot_explain">С DirtyFlag/DFRoot устройство перестаёт загружаться, если изменить системные или загрузочные файлы. Пока защита активна, команды, удаляющие или записывающие что-либо в системные разделы или цепочку загрузки, отклоняются, а файловый менеджер не будет там редактировать, переименовывать или менять права.</string>
     <string name="om_audit2_guard_switch">Следить за разрушительными командами этого скрипта</string>
     <string name="om_audit2_policy_label">Когда он удаляет файлы:</string>
@@ -2260,7 +2260,7 @@
     <string name="om_conn_copy_fingerprint">Копировать отпечаток</string>
     <string name="om_conn_fingerprint_copied">Отпечаток скопирован</string>
     <string name="om_proc_kill_confirm_title">Завершить этот процесс?</string>
-    <string name="om_proc_kill_self_warning">%1$s — это сам OpenManager: приложение закроется.</string>
+    <string name="om_proc_kill_self_warning">%1$s — это сам FM: приложение закроется.</string>
     <string name="om_proc_kill_system_warning">%1$s — системный процесс. Его завершение может перезапустить системный интерфейс или устройство.</string>
     <string name="om_proc_group_by_app">Группировать процессы по приложениям</string>
     <string name="om_proc_recent_no_pid">Недавно активные · без root нет PID</string>
@@ -2357,7 +2357,7 @@
     <string name="om_key_copy_install">Копировать команду установки</string>
     <string name="om_key_copied">Скопировано</string>
     <string name="om_key_use_key_menu">Входить по ключу (без пароля)</string>
-    <string name="om_key_install_explain">OpenManager создаст ключ Ed25519 для этого профиля (или возьмёт текущий), добавит его в ~/.ssh/authorized_keys на %1$s, введя команду в этой сессии, и будет использовать его со следующего подключения. Запускайте в приглашении оболочки, а не внутри редактора.</string>
+    <string name="om_key_install_explain">FM создаст ключ Ed25519 для этого профиля (или возьмёт текущий), добавит его в ~/.ssh/authorized_keys на %1$s, введя команду в этой сессии, и будет использовать его со следующего подключения. Запускайте в приглашении оболочки, а не внутри редактора.</string>
     <string name="om_key_install_action">Установить ключ</string>
     <string name="om_key_installed_toast">Ключ отправлен на сервер. Следующее подключение будет по нему (сохранённый пароль останется запасным вариантом).</string>
     <string name="om_open_view_pdf">Открыть PDF</string>
@@ -2366,7 +2366,7 @@
     <string name="om_open_play_audio">Воспроизвести аудио</string>
     <string name="om_open_text">Открыть текст</string>
     <string name="om_open_view_document">Открыть документ</string>
-    <string name="om_open_in_openmanager">Открыть в OpenManager</string>
+    <string name="om_open_in_openmanager">Открыть в FM</string>
     <string name="om_remote_files_menu">Файлы VPS</string>
     <string name="om_remote_files_opening">Открытие файлов %1$s…</string>
     <string name="om_remote_files_error_title">Не удалось открыть файлы VPS</string>
@@ -2379,7 +2379,7 @@
     <string name="om_guard_reason_unprivileged">Без root Android защищает систему</string>
     <string name="om_guard_reason_no_policy">Для этого скрипта нет правила удаления</string>
     <string name="om_guard_reason_ordinary_change">Изменяет файлы, ничего не удаляя и не заменяя</string>
-    <string name="om_guard_reason_sentinel_escape">Обошло бы защиту OpenManager (io_uring, ptrace или память другого процесса)</string>
+    <string name="om_guard_reason_sentinel_escape">Обошло бы защиту FM (io_uring, ptrace или память другого процесса)</string>
     <string name="om_guard_mass_title_many">Удалить больше %1$d файлов?</string>
     <string name="om_guard_mass_title_storage">Удалить целую папку хранилища?</string>
     <string name="om_guard_mass_note">Это сразу удалит большую часть ваших файлов, и отменить это нельзя.</string>
@@ -2509,7 +2509,7 @@
     <string name="om_stats_folders_files">Папки: %1$d  Файлы: %2$d</string>
     <string name="om_stats_disk">Диск: %1$s/%2$s</string>
     <string name="om_props_folders_files_size">Папки: %1$d · Файлы: %2$d (%3$s)</string>
-    <string name="om_all_files_access_message">OpenManager нужен доступ ко всем файлам, чтобы управлять, копировать, перемещать, создавать и редактировать файлы на устройстве.</string>
+    <string name="om_all_files_access_message">FM нужен доступ ко всем файлам, чтобы управлять, копировать, перемещать, создавать и редактировать файлы на устройстве.</string>
     <string name="om_grant_permission">Предоставить доступ</string>
     <string name="om_sd_card_named">SD-карта (%1$s)</string>
     <string name="om_chip_add_storage">+ Хранилище</string>
@@ -2639,7 +2639,7 @@
     <string name="om_apk_info_data_dir">Папка данных</string>
     <string name="om_apk_info_first_install">Первая установка</string>
     <string name="om_apk_info_last_update">Последнее обновление</string>
-    <string name="om_user_agreement_message">OpenManager\n\nБесплатное программное обеспечение с открытым исходным кодом (GPLv3).\n\nOpenManager не собирает, не отправляет и не передаёт персональные данные, аналитику или телеметрию. Все операции с файлами выполняются только на вашем устройстве.</string>
+    <string name="om_user_agreement_message">FM\n\nБесплатное программное обеспечение с открытым исходным кодом (GPLv3).\n\nFM не собирает, не отправляет и не передаёт персональные данные, аналитику или телеметрию. Все операции с файлами выполняются только на вашем устройстве.</string>
     <string name="om_bookmark_add_to_home">Добавить на главный экран</string>
     <string name="om_shortcut_unsupported">Ваш лаунчер не поддерживает ярлыки на главном экране</string>
     <string name="om_pdf_keep_screen_on">Не выключать экран</string>
@@ -2663,7 +2663,7 @@
     <string name="om_heat_cause_charging_plain">Заряжается</string>
     <string name="om_heat_cause_gpu">ГП загружен на %1$d%%</string>
     <string name="om_heat_nothing">Сейчас ничто не нагревает телефон</string>
-    <string name="om_self_usage_format">OpenManager: %1$s реальной ОЗУ · приложение %2$s · скрипты (%3$d) %4$s</string>
+    <string name="om_self_usage_format">FM: %1$s реальной ОЗУ · приложение %2$s · скрипты (%3$d) %4$s</string>
     <string name="om_menu_sort_view">Сортировка и вид</string>
     <string name="om_sort_view_entry">Вид: список, сетка или галерея…</string>
     <string name="om_view_title">Вид</string>
@@ -2721,7 +2721,7 @@
     <string name="om_video_pip">Картинка в картинке</string>
     <string name="om_video_pip_auto_on">Картинка в картинке при выходе: вкл.</string>
     <string name="om_video_pip_auto_off">Картинка в картинке при выходе: выкл.</string>
-    <string name="om_video_pip_disabled">Режим «картинка в картинке» отключён для OpenManager в настройках системы</string>
+    <string name="om_video_pip_disabled">Режим «картинка в картинке» отключён для FM в настройках системы</string>
     <string name="om_video_pip_rewind">Назад на 10 с</string>
     <string name="om_video_pip_play">Воспроизвести</string>
     <string name="om_video_pip_pause">Пауза</string>
@@ -2843,7 +2843,7 @@
     <string name="om_backup_batch_restored">Восстановлено: %1$d из %2$d</string>
     <string name="om_backup_batch_restore_confirm">Восстановить последние копии этих приложений (%1$d)? Недостающие будут установлены, у остальных текущие данные будут заменены.\n\n%2$s</string>
     <string name="om_backup_delete_confirm">Удалить копии: %1$d?\n\n%2$s</string>
-    <string name="om_backup_restore_self">OpenManager не может восстановить сам себя: при восстановлении приложение сначала останавливается.</string>
+    <string name="om_backup_restore_self">FM не может восстановить сам себя: при восстановлении приложение сначала останавливается.</string>
     <string name="om_job_hide">Скрыть</string>
     <string name="om_job_done_format">Готово: %1$s</string>
     <string name="om_job_failed_format">Ошибка: %1$s</string>
@@ -2987,7 +2987,7 @@
     <string name="om_usb_installing">Установка %1$d из %2$d: %3$s</string>
     <string name="om_usb_uploading">Копирование %1$d из %2$d: %3$s</string>
     <string name="settings_apk_installer_app_title">Устанавливать APK через</string>
-    <string name="settings_apk_installer_app_default">OpenManager (Shizuku, root или система)</string>
+    <string name="settings_apk_installer_app_default">FM (Shizuku, root или система)</string>
     <string name="om_apk_installer_app_missing_format">%1$s больше не установлено: используется системный установщик</string>
     <string name="om_dhizuku_status_format">Dhizuku: %1$s</string>
     <string name="om_dhizuku_ready">готово</string>
@@ -2995,7 +2995,7 @@
     <string name="om_dhizuku_not_installed">не установлено</string>
     <string name="om_dhizuku_not_active">не активировано (откройте Dhizuku и активируйте его)</string>
     <string name="om_dhizuku_not_responding">не отвечает</string>
-    <string name="om_dhizuku_not_authorized">OpenManager не авторизован</string>
+    <string name="om_dhizuku_not_authorized">FM не авторизован</string>
     <string name="om_dhizuku_installing_title">Установка через Dhizuku…</string>
     <string name="om_dhizuku_failed_title">Dhizuku не смог установить приложение</string>
     <string name="om_dhizuku_fallback_format">%1$s. Используется обычный установщик</string>
@@ -3083,29 +3083,29 @@
     <string name="om_shizuku_diag_installed">Shizuku установлен</string>
     <string name="om_shizuku_diag_not_installed">Shizuku не установлен</string>
     <string name="om_shizuku_diag_sui">Найдена служба Shizuku (Sui)</string>
-    <string name="om_shizuku_diag_setting_on">«Разрешение на выполнение Shizuku» включено в OpenManager</string>
-    <string name="om_shizuku_diag_setting_off">«Разрешение на выполнение Shizuku» выключено в настройках OpenManager</string>
+    <string name="om_shizuku_diag_setting_on">«Разрешение на выполнение Shizuku» включено в FM</string>
+    <string name="om_shizuku_diag_setting_off">«Разрешение на выполнение Shizuku» выключено в настройках FM</string>
     <string name="om_shizuku_diag_running">Служба Shizuku запущена</string>
     <string name="om_shizuku_diag_not_running">Служба Shizuku не запущена</string>
-    <string name="om_shizuku_diag_old_format">Shizuku слишком старый (API %1$d); OpenManager нужен 11 или новее</string>
+    <string name="om_shizuku_diag_old_format">Shizuku слишком старый (API %1$d); FM нужен 11 или новее</string>
     <string name="om_shizuku_diag_version_format">Shizuku API %1$d</string>
-    <string name="om_shizuku_diag_permission_ok">У OpenManager есть разрешение Shizuku</string>
-    <string name="om_shizuku_diag_permission_missing">У OpenManager нет разрешения Shizuku</string>
+    <string name="om_shizuku_diag_permission_ok">У FM есть разрешение Shizuku</string>
+    <string name="om_shizuku_diag_permission_missing">У FM нет разрешения Shizuku</string>
     <string name="om_shizuku_diag_mode_format">Режим: %1$s</string>
     <string name="om_shizuku_diag_command_ok_format">Тестовая команда выполнена через Shizuku (uid %1$s)</string>
     <string name="om_shizuku_diag_command_failed_format">Тестовая команда через Shizuku не выполнилась: %1$s</string>
     <string name="om_shizuku_diag_android_data_ok">Android/data доступна для чтения через Shizuku</string>
     <string name="om_shizuku_diag_android_data_no">На этом телефоне Android/data не читается через Shizuku</string>
-    <string name="om_shizuku_diag_files_ok_format">OpenManager читает файлы через Shizuku (папок в Android/data: %1$d)</string>
-    <string name="om_shizuku_diag_files_failed_format">OpenManager не смог прочитать файлы через Shizuku: %1$s</string>
+    <string name="om_shizuku_diag_files_ok_format">FM читает файлы через Shizuku (папок в Android/data: %1$d)</string>
+    <string name="om_shizuku_diag_files_failed_format">FM не смог прочитать файлы через Shizuku: %1$s</string>
     <string name="om_shizuku_diag_adb_limits">В режиме adb для личных данных других приложений (/data/data) нужен root</string>
     <string name="om_shizuku_diag_how_to_fix">Как исправить:</string>
     <string name="om_shizuku_diag_all_ok">Всё работает. Если действие всё равно не выполняется, скопируйте этот отчёт и отправьте его вместе с шагами.</string>
     <string name="om_shizuku_diag_fix_install">Установите Shizuku с официальной страницы (GitHub или Google Play), запустите его и проверьте снова.</string>
-    <string name="om_shizuku_diag_fix_setting">Включите его кнопкой ниже — после этого OpenManager подключится к Shizuku.</string>
+    <string name="om_shizuku_diag_fix_setting">Включите его кнопкой ниже — после этого FM подключится к Shizuku.</string>
     <string name="om_shizuku_diag_fix_update">Обновите Shizuku с официальной страницы и запустите его снова.</string>
     <string name="om_shizuku_diag_fix_grant">Нажмите кнопку ниже и выберите «Разрешить» в запросе Shizuku.</string>
-    <string name="om_shizuku_diag_fix_denied">Ранее в разрешении было отказано. Откройте Shizuku &gt; «Приложения с доступом» и включите OpenManager.</string>
+    <string name="om_shizuku_diag_fix_denied">Ранее в разрешении было отказано. Откройте Shizuku &gt; «Приложения с доступом» и включите FM.</string>
     <string name="om_shizuku_diag_fix_command">Shizuku отвечает, но не может выполнять команды. Остановите и снова запустите службу в Shizuku (или перезагрузите телефон и запустите её снова), затем проверьте ещё раз.</string>
     <string name="om_shizuku_diag_fix_start_wireless">Запустите через отладку по Wi‑Fi (нужен Wi‑Fi, компьютер и второй телефон не нужны):\n1. Для разработчиков &gt; включите «Отладка по Wi‑Fi».\n2. В Shizuku нажмите «Сопряжение». В «Отладке по Wi‑Fi» нажмите «Подключить устройство с помощью кода» и введите код в уведомлении Shizuku.\n3. Вернитесь в Shizuku и нажмите «Запустить».</string>
     <string name="om_shizuku_diag_fix_start_pc">На Android 10 и старше Shizuku запускается с компьютера: в Shizuku откройте «Запуск через компьютер» &gt; «Показать команду» и выполните её через adb (с включённой отладкой по USB). С root просто нажмите «Запустить» в Shizuku.</string>

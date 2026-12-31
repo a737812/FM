@@ -1,5 +1,5 @@
 /*
- * OpenManager - ExactFrameLayout
+ * FM - ExactFrameLayout
  * Enforces MeasureSpec.EXACTLY for child views like DrawerLayout in split/multi-pane layouts.
  */
 

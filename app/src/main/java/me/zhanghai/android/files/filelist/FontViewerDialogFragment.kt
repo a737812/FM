@@ -115,7 +115,7 @@ class FontViewerDialogFragment : AppCompatDialogFragment() {
         addSample(getString(R.string.om_font_sample_upper), "A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z", 20f)
         addSample(getString(R.string.om_font_sample_lower), "a b c d e f g h i j k l m n ñ o p q r s t u v w x y z", 20f)
         addSample(getString(R.string.om_font_sample_numbers), "0 1 2 3 4 5 6 7 8 9 ! @ # $ % & * ( ) _ +", 22f)
-        addSample(getString(R.string.om_font_sample_headline), "OpenManager Font Viewer", 28f)
+        addSample(getString(R.string.om_font_sample_headline), "FM Font Viewer", 28f)
         addSample(getString(R.string.om_font_sample_scripts), "中文 漢字 永和九年 · ひらがな カタカナ · 한국어 · Кириллица · Ελληνικά · العربية", 20f)
 
         val appContext = context.applicationContext

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -36,7 +36,7 @@ class V2075StabilityAndSplitInstallTest {
         assertTrue(ApkInstallHelper.isSplitApkBundleName("Quetta_v2.0.8.apks"))
         assertTrue(ApkInstallHelper.isSplitApkBundleName("game_bundle.XAPK"))
         assertTrue(ApkInstallHelper.isSplitApkBundleName("app_release.ApKm"))
-        assertFalse(ApkInstallHelper.isSplitApkBundleName("OpenManager.apk"))
+        assertFalse(ApkInstallHelper.isSplitApkBundleName("FM.apk"))
         assertFalse(ApkInstallHelper.isSplitApkBundleName("archive.zip"))
         assertFalse(ApkInstallHelper.isSplitApkBundleName("noextension"))
     }
@@ -189,9 +189,9 @@ class V2075StabilityAndSplitInstallTest {
         }
 
         val buildGradle = resolveAppBuildGradle().readText()
-        assertTrue("app/build.gradle must default to versionCode 277", buildGradle.contains(": 277"))
-        assertTrue("app/build.gradle must default to versionName '3.8.38'", buildGradle.contains(": '3.8.38'"))
-        assertTrue(UpdateChecker.isVersionNewer("3.8.38", "3.8.37"))
+        assertTrue("app/build.gradle must default to versionCode 1", buildGradle.contains(": 1"))
+        assertTrue("app/build.gradle must default to versionName '1.0.0'", buildGradle.contains(": '1.0.0'"))
+        assertTrue(UpdateChecker.isVersionNewer("1.0.0", "0.9.9"))
         assertTrue(UpdateChecker.isVersionNewer("3.4.4", "1.9.73"))
     }
 }

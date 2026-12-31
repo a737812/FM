@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -12,7 +12,7 @@ import org.junit.Test
 
 class RecycleBinLogicTest {
 
-    private val recycleBinBasePath = "/storage/emulated/0/OpenManager/.recycle"
+    private val recycleBinBasePath = "/storage/emulated/0/FM/.recycle"
 
     private fun isPathInsideRecycleBin(pathStr: String, baseRecycleStr: String = recycleBinBasePath): Boolean {
         val cleanRecycle = baseRecycleStr.trimEnd('/')
@@ -83,19 +83,19 @@ class RecycleBinLogicTest {
     @Test
     fun testIsInsideRecycleBinDetection() {
         // Base folder
-        assertTrue(isPathInsideRecycleBin("/storage/emulated/0/OpenManager/.recycle"))
-        assertTrue(isPathInsideRecycleBin("/storage/emulated/0/OpenManager/.recycle/"))
+        assertTrue(isPathInsideRecycleBin("/storage/emulated/0/FM/.recycle"))
+        assertTrue(isPathInsideRecycleBin("/storage/emulated/0/FM/.recycle/"))
 
         // Subfolders and files inside recycle bin
-        assertTrue(isPathInsideRecycleBin("/storage/emulated/0/OpenManager/.recycle/document.pdf"))
-        assertTrue(isPathInsideRecycleBin("/storage/emulated/0/OpenManager/.recycle/subfolder/document.pdf"))
-        assertTrue(isPathInsideRecycleBin("/storage/emulated/0/OpenManager/.recycle/nested/a/b/c.zip"))
+        assertTrue(isPathInsideRecycleBin("/storage/emulated/0/FM/.recycle/document.pdf"))
+        assertTrue(isPathInsideRecycleBin("/storage/emulated/0/FM/.recycle/subfolder/document.pdf"))
+        assertTrue(isPathInsideRecycleBin("/storage/emulated/0/FM/.recycle/nested/a/b/c.zip"))
 
         // Paths outside recycle bin
-        assertFalse(isPathInsideRecycleBin("/storage/emulated/0/OpenManager"))
-        assertFalse(isPathInsideRecycleBin("/storage/emulated/0/OpenManager/downloads"))
+        assertFalse(isPathInsideRecycleBin("/storage/emulated/0/FM"))
+        assertFalse(isPathInsideRecycleBin("/storage/emulated/0/FM/downloads"))
         assertFalse(isPathInsideRecycleBin("/storage/emulated/0/Download/test.apk"))
-        assertFalse(isPathInsideRecycleBin("/storage/emulated/0/OpenManager/.recycle_other"))
+        assertFalse(isPathInsideRecycleBin("/storage/emulated/0/FM/.recycle_other"))
         assertFalse(isPathInsideRecycleBin("/storage/emulated/0"))
     }
 
@@ -116,13 +116,13 @@ class RecycleBinLogicTest {
 
     @Test
     fun testDisplayPathFormatting() {
-        val rootDisplay = formatRecycleDisplayPath("/storage/emulated/0/OpenManager/.recycle", localizedBinName = "Papelera de reciclaje")
+        val rootDisplay = formatRecycleDisplayPath("/storage/emulated/0/FM/.recycle", localizedBinName = "Papelera de reciclaje")
         assertEquals("Papelera de reciclaje/", rootDisplay)
 
-        val subDisplay = formatRecycleDisplayPath("/storage/emulated/0/OpenManager/.recycle/Photos/vacation.jpg", localizedBinName = "Papelera de reciclaje")
+        val subDisplay = formatRecycleDisplayPath("/storage/emulated/0/FM/.recycle/Photos/vacation.jpg", localizedBinName = "Papelera de reciclaje")
         assertEquals("Papelera de reciclaje/Photos/vacation.jpg/", subDisplay)
 
-        val englishRoot = formatRecycleDisplayPath("/storage/emulated/0/OpenManager/.recycle", localizedBinName = "Recycle Bin")
+        val englishRoot = formatRecycleDisplayPath("/storage/emulated/0/FM/.recycle", localizedBinName = "Recycle Bin")
         assertEquals("Recycle Bin/", englishRoot)
 
         val outsideDisplay = formatRecycleDisplayPath("/storage/emulated/0/Music")

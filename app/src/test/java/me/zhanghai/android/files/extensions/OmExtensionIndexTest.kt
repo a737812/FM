@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -65,7 +65,7 @@ class OmExtensionIndexTest {
         )) {
             assertFalse(other, OmStoreClient.isOfficialRepo(other))
         }
-        assertEquals("uamo11", OmStoreClient.repoOwner(OmExtensionStorage.DEFAULT_OFFICIAL_REPO))
+        assertEquals("a737812", OmStoreClient.repoOwner(OmExtensionStorage.DEFAULT_OFFICIAL_REPO))
         assertEquals("someone", OmStoreClient.repoOwner("someone/plugins"))
         assertNull(OmStoreClient.repoOwner("https://example.com/custom/registry.json"))
     }
@@ -122,7 +122,7 @@ class OmExtensionIndexTest {
         val registry = OmRegistry.parse(OFFICIAL_REGISTRY)
 
         assertEquals(1, registry.schemaVersion)
-        assertEquals("OpenManager Plugins", registry.name)
+        assertEquals("FM Plugins", registry.name)
         assertEquals("https://github.com/uamo11/OpenManager-Plugins", registry.homepage)
         assertEquals(0, registry.skippedItems)
         assertEquals(
@@ -177,7 +177,7 @@ class OmExtensionIndexTest {
             runner = OmRunner(kind = OmRunnerKind.TERMINAL_COMMAND, commandTemplate = "python3 {path}")
         )
         val manifest = OmPluginManifest(
-            id = "org.openmanager.run-python", name = "Python Runner", version = "1.0.0", author = "uamo11",
+            id = "org.openmanager.run-python", name = "Python Runner", version = "1.0.0", author = "a737812",
             description = "", permissions = listOf(OmPermission.TERMINAL_EXEC, OmPermission.FILE_READ),
             actions = listOf(runPython)
         )
@@ -261,7 +261,7 @@ class OmExtensionIndexTest {
 
     private fun themeZip(version: String): ByteArray {
         val manifest = OmThemeManifest(
-            id = THEME_ID, name = "Test", version = version, author = "uamo11", description = "",
+            id = THEME_ID, name = "Test", version = version, author = "a737812", description = "",
             mode = OmThemeMode.DARK, colors = mapOf("accent" to "#10B981"),
             icons = mapOf("terminal_send" to "icons/terminal_send.png")
         )
@@ -306,7 +306,7 @@ class OmExtensionIndexTest {
                   "id": "org.openmanager.run-python",
                   "name": "Python Runner",
                   "version": "1.1.0",
-                  "author": "uamo11",
+                  "author": "a737812",
                   "description": "Run Python scripts",
                   "downloadUrl": "https://raw.githubusercontent.com/uamo11/OpenManager-Plugins/main/dist/run-python-1.1.0.omplugin",
                   "sha256": "${"a".repeat(64)}",
@@ -357,8 +357,8 @@ class OmExtensionIndexTest {
         val OFFICIAL_REGISTRY = """
             {
               "schemaVersion": 1,
-              "name": "OpenManager Plugins",
-              "description": "Official plugins (.omplugin) and themes (.omtheme) for OpenManager",
+              "name": "FM Plugins",
+              "description": "Official plugins (.omplugin) and themes (.omtheme) for FM",
               "homepage": "https://github.com/uamo11/OpenManager-Plugins",
               "items": [
                 {
@@ -366,8 +366,8 @@ class OmExtensionIndexTest {
                   "id": "org.openmanager.run-python",
                   "name": "Python Runner",
                   "version": "1.0.0",
-                  "author": "uamo11",
-                  "description": "Run .py scripts directly from OpenManager files in the built-in terminal",
+                  "author": "a737812",
+                  "description": "Run .py scripts directly from FM files in the built-in terminal",
                   "downloadUrl": "https://raw.githubusercontent.com/uamo11/OpenManager-Plugins/main/dist/run-python-1.0.0.omplugin",
                   "sha256": "c950a5e9d011cca91768626f232024da5c646618369a3eea980959dc4fd39784",
                   "sizeBytes": 2156,
@@ -385,8 +385,8 @@ class OmExtensionIndexTest {
                   "id": "org.openmanager.text-translator",
                   "name": "Text Translator",
                   "version": "1.0.0",
-                  "author": "uamo11",
-                  "description": "Translate selected text right inside OpenManager's text editor",
+                  "author": "a737812",
+                  "description": "Translate selected text right inside FM's text editor",
                   "downloadUrl": "https://raw.githubusercontent.com/uamo11/OpenManager-Plugins/main/dist/text-translator-1.0.0.omplugin",
                   "sha256": "f0dc454749181602120864ae75b8d19e9bf94832721e857b7b614bea5198146d",
                   "sizeBytes": 3140,
@@ -404,7 +404,7 @@ class OmExtensionIndexTest {
                   "id": "org.openmanager.theme.cyber-emerald",
                   "name": "Cyber Emerald",
                   "version": "1.0.0",
-                  "author": "uamo11",
+                  "author": "a737812",
                   "description": "Deep obsidian surfaces with emerald accents and custom terminal, drawer, toolbar, and bottom-bar icons",
                   "downloadUrl": "https://raw.githubusercontent.com/uamo11/OpenManager-Plugins/main/dist/cyber-emerald-1.0.0.omtheme",
                   "sha256": "83b76403074342687c461b74ab01305444cf55eada3b9b693a9c1e00fe0d3357",

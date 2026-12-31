@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -127,7 +127,7 @@ class ServerRedirectTest {
         val archiveDialog = resDir.resolve("layout/create_archive_dialog.xml").readText()
         val archiveStyles = resDir.resolve("values/styles_archive.xml").readText()
         assertTrue("Archive formats must use CreateArchiveTypeRadioGroup, a row with an arrow for the rest", archiveDialog.contains("CreateArchiveTypeRadioGroup"))
-        assertTrue("Archive format buttons must use CreateArchiveType style", archiveDialog.contains("@style/Widget.OpenManager.CreateArchiveType"))
+        assertTrue("Archive format buttons must use CreateArchiveType style", archiveDialog.contains("@style/Widget.FM.CreateArchiveType"))
         assertTrue("Archive format radio buttons should enforce single-line labels", archiveStyles.contains("<item name=\"android:maxLines\">1</item>"))
     }
 }

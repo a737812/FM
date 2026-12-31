@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -13,7 +13,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Pure Kotlin JSON backup and restore helper for OpenManager SharedPreferences.
+ * Pure Kotlin JSON backup and restore helper for FM SharedPreferences.
  * Excludes device-local secrets and sensitive Vault/DeadMan/Update state.
  */
 object SettingsBackupHelper {
@@ -65,7 +65,7 @@ object SettingsBackupHelper {
 
     fun defaultBackupFileName(nowMs: Long = System.currentTimeMillis()): String {
         val dateStr = SimpleDateFormat("yyyyMMdd", Locale.US).format(Date(nowMs))
-        return "OpenManager-backup-$dateStr.json"
+        return "FM-backup-$dateStr.json"
     }
 
     fun exportToJson(

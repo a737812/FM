@@ -5,7 +5,7 @@
 #   bash tools/create-dialogs-e2e.sh [debug apk to install]
 # Screenshots and dumps go to out/. It fails (exit 1) if any check does.
 set -u
-PKG=com.y.om; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
+PKG=io.fm; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 OUT=out; mkdir -p "$OUT"; FAILED=0; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 S=/storage/emulated/0; D=$S/om_dlg; NAME=om_dlg_src
 adb shell settings put global hide_error_dialogs 1
@@ -255,11 +255,11 @@ P
     else
         fail "the .om is not listed: $(ui texts | cut -c1-300)"
     fi
-    # "com.y.om" ends like one of these archives, but it is the folder of the app.
-    adb shell am force-stop $PKG; adb shell mkdir -p $D/com.y.om/inside
+    # "io.fm" ends like one of these archives, but it is the folder of the app.
+    adb shell am force-stop $PKG; adb shell mkdir -p $D/io.fm/inside
     adb shell am start -W -n "$MAIN" -a android.intent.action.VIEW --es $PKG.extra.PATH_URI "file://$D" >/dev/null 2>&1; sleep 6
-    dump; pos=$(ui text com.y.om); [ -n "$pos" ] && adb shell input tap $pos; sleep 3; dump
-    case "$(ui texts)" in *inside*) pass "a folder called com.y.om is a folder" ;; *) fail "the folder com.y.om: $(ui texts | cut -c1-300)" ;; esac
+    dump; pos=$(ui text io.fm); [ -n "$pos" ] && adb shell input tap $pos; sleep 3; dump
+    case "$(ui texts)" in *inside*) pass "a folder called io.fm is a folder" ;; *) fail "the folder io.fm: $(ui texts | cut -c1-300)" ;; esac
 fi
 
 echo "=== The other dialogs ==="

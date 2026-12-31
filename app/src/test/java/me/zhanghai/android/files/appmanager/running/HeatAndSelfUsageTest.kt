@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -76,7 +76,7 @@ class HeatAndSelfUsageTest {
     fun selfUsageSplitsTheAppFromItsScripts() {
         val uid = 10123
         val list = listOf(
-            RunningAppModel(pid = 100, uid = uid, processName = "com.y.om", label = "OpenManager", isApp = true, memoryBytes = 80L shl 20),
+            RunningAppModel(pid = 100, uid = uid, processName = "io.fm", label = "FM", isApp = true, memoryBytes = 80L shl 20),
             RunningAppModel(pid = 200, uid = uid, processName = "bash", label = "backup.sh", isApp = false, memoryBytes = 4L shl 20),
             RunningAppModel(pid = 201, uid = uid, processName = "sh", label = "sh", isApp = false, memoryBytes = 2L shl 20),
             // Another user's process and a "recent app" row (no pid) are not ours.

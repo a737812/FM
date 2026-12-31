@@ -5,7 +5,7 @@
 # a command typed by the app must create a file on the runner.
 set -u
 
-PKG=com.y.om
+PKG=io.fm
 MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 OUT=remote-e2e
 mkdir -p "$OUT"
@@ -158,7 +158,7 @@ adb wait-for-device
 while [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" != "1" ]; do sleep 3; done
 APK=$(find apk-to-test -name "*.apk" | head -n 1)
 adb install -r -d -t "$APK"
-# OpenManager follows the system theme by default (2.0.62); the checks below were written for the
+# FM follows the system theme by default (2.0.62); the checks below were written for the
 # dark theme it used to start with, so it is chosen here, with the emulator's system left light.
 adb shell am start -W -n $PKG/me.zhanghai.android.files.settings.SettingsActivity --es DEMO_THEME dark >/dev/null 2>&1; sleep 3
 adb shell am force-stop $PKG
@@ -199,9 +199,9 @@ log "=== Apktool memory: the app gets Android's large heap (user OOM building an
 heap=$(adb shell dumpsys package $PKG 2>/dev/null | tr -d '\r' | grep -m 1 -o "LARGE_HEAP" || true)
 log "      heap: $(adb shell getprop dalvik.vm.heapgrowthlimit | tr -d '\r') normal, $(adb shell getprop dalvik.vm.heapsize | tr -d '\r') large; flag: ${heap:-none}"
 if [ "$heap" = LARGE_HEAP ]; then
-    pass "OpenManager runs with the large heap, so big APK builds have room"
+    pass "FM runs with the large heap, so big APK builds have room"
 else
-    fail "OpenManager is not flagged LARGE_HEAP"
+    fail "FM is not flagged LARGE_HEAP"
 fi
 
 log "=== Side bar: every tool in a row, no More tools, tighter spacing (owner, 3.5.4) ==="
@@ -1050,7 +1050,7 @@ if find_text "⋮" >/dev/null; then
 import re, sys
 text = sys.stdin.read()
 for rec in re.split(r"\n\s*NotificationRecord\(", text)[1:]:
-    if "pkg=com.y.om" not in rec.split("\n", 1)[0]:
+    if "pkg=io.fm" not in rec.split("\n", 1)[0]:
         continue
     keys = re.findall(r"android\.(title|text|subText)=\w+ \((.*?)\)\s*$", rec, re.M)
     if keys:
@@ -2837,7 +2837,7 @@ import sys
 objs = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
         "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
         None, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
-stream = b"BT /F1 24 Tf 40 100 Td (OpenManager PDF) Tj ET"
+stream = b"BT /F1 24 Tf 40 100 Td (FM PDF) Tj ET"
 out = bytearray(b"%PDF-1.4\n"); offsets = []
 for i, body in enumerate(objs, 1):
     offsets.append(len(out))
@@ -2856,11 +2856,11 @@ adb push "$OUT/om_received.pdf" /sdcard/Download/om_pdf_test/om_received.pdf >/d
 adb shell cmd package query-activities --brief -a android.intent.action.VIEW \
     -d file:///sdcard/Download/om_pdf_test/om_received.pdf -t application/pdf > "$OUT/pdf_handlers.txt" 2>&1
 entries=$(grep -o "$PKG/[A-Za-z0-9_.]*" "$OUT/pdf_handlers.txt" | sort -u | wc -l | tr -d ' ')
-log "      OpenManager entries for a PDF: $entries"
+log "      FM entries for a PDF: $entries"
 if [ "$entries" = "1" ]; then
-    pass "Android lists OpenManager once for a PDF (View PDF)"
+    pass "Android lists FM once for a PDF (View PDF)"
 else
-    fail "OpenManager appears $entries times for a PDF"
+    fail "FM appears $entries times for a PDF"
 fi
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -a android.intent.action.VIEW -t application/pdf \
@@ -3056,7 +3056,7 @@ def chunk(t, d): return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zl
 png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
 open(sys.argv[1], "wb").write(png)
 PY
-printf 'OpenManager received text\nline 2\n' > "$OUT/om_received.txt"
+printf 'FM received text\nline 2\n' > "$OUT/om_received.txt"
 adb push "$OUT/om_received.png" /sdcard/Download/om_pdf_test/om_received.png >/dev/null
 adb push "$OUT/om_received.txt" /sdcard/Download/om_pdf_test/om_received.txt >/dev/null
 for spec in "png:image/png:19_image" "txt:text/plain:20_text"; do
@@ -3064,7 +3064,7 @@ for spec in "png:image/png:19_image" "txt:text/plain:20_text"; do
     f=/sdcard/Download/om_pdf_test/om_received.$ext
     adb shell cmd package query-activities --brief -a android.intent.action.VIEW -d file://$f -t $mime > "$OUT/handlers_$ext.txt" 2>&1
     n=$(grep -o "$PKG/[A-Za-z0-9_.]*" "$OUT/handlers_$ext.txt" | sort -u | wc -l | tr -d ' ')
-    if [ "$n" = "1" ]; then pass "Android lists OpenManager once for $mime"; else fail "OpenManager appears $n times for $mime"; fi
+    if [ "$n" = "1" ]; then pass "Android lists FM once for $mime"; else fail "FM appears $n times for $mime"; fi
     adb shell am force-stop $PKG; sleep 1
     adb shell am start -a android.intent.action.VIEW -t $mime -d file://$f \
         -n $PKG/me.zhanghai.android.files.filelist.SmartOpenActivity >/dev/null
@@ -3335,7 +3335,7 @@ PY
         if pos=$(wait_text 5 "Export…" "Exportar…"); then adb shell input tap $pos; sleep 4; fi
     fi
     shot 33e_compare_export_picker
-    # OpenManager offers itself to pick the folder too; the test goes through the system's Files.
+    # FM offers itself to pick the folder too; the test goes through the system's Files.
     if pos=$(wait_text 8 "Files"); then
         adb shell input tap $pos; sleep 1
         if pos=$(find_text "JUST ONCE" "Just once"); then adb shell input tap $pos; sleep 4; fi
@@ -3693,7 +3693,7 @@ if [ $web_ok -eq 1 ]; then
         fail "the server answers without the right code (wrong=$wrong)"
     fi
     page=$(curl -s "$B/?k=$WEB_CODE")
-    echo "$page" | grep -q "OpenManager" && echo "$page" | grep -q "uploadAll" && pass "the file manager page loads with the code" || fail "the web page did not load with the code"
+    echo "$page" | grep -q "FM" && echo "$page" | grep -q "uploadAll" && pass "the file manager page loads with the code" || fail "the web page did not load with the code"
     echo "hello from the PC $RANDOM" > "$OUT/from_pc.txt"
     up=$(curl -s -o /dev/null -w "%{http_code}" -H "X-OM-Key: $WEB_CODE" -T "$OUT/from_pc.txt" "$B/api/up?p=/Download&n=from_pc.txt")
     on_phone=$(adb shell cat /sdcard/Download/from_pc.txt 2>/dev/null | tr -d '\r')
@@ -4539,7 +4539,7 @@ adb shell am force-stop $PKG; sleep 1
 adb shell rm -rf /sdcard/om_axml
 rm -f "$OUT/om_protected_manifest.xml"
 
-log "=== Running apps without root: real RAM of OpenManager and its scripts ==="
+log "=== Running apps without root: real RAM of FM and its scripts ==="
 open_running_apps() {
     adb shell am force-stop $PKG; sleep 1
     adb shell am start -W -n "$MAIN" >/dev/null; sleep 4
@@ -4555,7 +4555,7 @@ if open_running_apps; then
     sleep 8
     shot 51_running_apps_noroot
     if pos=$(find_contains "real RAM" "RAM real"); then
-        pass "without root the header shows OpenManager's real RAM (app and scripts)"
+        pass "without root the header shows FM's real RAM (app and scripts)"
     else
         fail "no real-RAM summary without root"
     fi
@@ -4570,7 +4570,7 @@ if open_running_apps; then
     pss=$(echo "$line" | grep -o "pss=[0-9]*" | cut -d= -f2)
     rss=$(echo "$line" | grep -o "rss=[0-9]*" | cut -d= -f2)
     if [ -n "$pss" ] && [ -n "$rss" ] && [ "$pss" -gt 0 ] && [ "$pss" -lt "$rss" ]; then
-        pass "OpenManager's memory is its real PSS ($((pss / 1048576)) MB) instead of RSS ($((rss / 1048576)) MB)"
+        pass "FM's memory is its real PSS ($((pss / 1048576)) MB) instead of RSS ($((rss / 1048576)) MB)"
     else
         fail "the memory shown is not the real PSS (pss=$pss rss=$rss)"
     fi
@@ -4835,7 +4835,7 @@ else
 fi
 adb shell input keyevent KEYCODE_BACK; sleep 1
 
-log "=== Side bar: Exit closes OpenManager (user request) ==="
+log "=== Side bar: Exit closes FM (user request) ==="
 demo drawer; sleep 2
 # The logo sits on the icon column instead of the screen edge, and the entry reads "About".
 timeout 45 adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1
@@ -4886,8 +4886,8 @@ if pos=$(node_center_by_id btnDrawerNightMode); then
 else
     fail "no theme button in the side bar header"
 fi
-# Owner report (Android 11): a phone in light mode got OpenManager dark (MT Manager was light).
-# With no theme chosen, OpenManager follows the system, like MT.
+# Owner report (Android 11): a phone in light mode got FM dark (MT Manager was light).
+# With no theme chosen, FM follows the system, like MT.
 adb shell am force-stop $PKG; sleep 1
 PREFS=/data/data/$PKG/shared_prefs/${PKG}_preferences.xml
 adb shell "run-as $PKG cp $PREFS $PREFS.e2e" 2>/dev/null || true
@@ -4909,16 +4909,16 @@ for mode in no yes; do
 done
 log "      no theme chosen: toolbar lum $def_no with the system light, $def_yes with the system dark"
 if [ "$def_no" -gt 150 ]; then
-    pass "with no theme chosen and the phone in light mode OpenManager is light (it used to start dark; see 41d)"
+    pass "with no theme chosen and the phone in light mode FM is light (it used to start dark; see 41d)"
 else
-    fail "light phone, no theme chosen: OpenManager is not light (lum $def_no; see 41d)"
+    fail "light phone, no theme chosen: FM is not light (lum $def_no; see 41d)"
 fi
 if [ "$night_applied" != yes ]; then
     log "      (this Android 10 emulator ignores 'cmd uimode night yes': the dark half is checked in the Android 12 job)"
 elif [ "$def_yes" -ge 0 ] && [ "$def_yes" -lt 100 ]; then
-    pass "with no theme chosen and the phone in dark mode OpenManager is dark"
+    pass "with no theme chosen and the phone in dark mode FM is dark"
 else
-    fail "dark phone, no theme chosen: OpenManager is not dark (lum $def_yes; see 41d)"
+    fail "dark phone, no theme chosen: FM is not dark (lum $def_yes; see 41d)"
 fi
 # Same report: APK icons in the list had a black (light theme) or white border. That was the
 # dark frame behind photo thumbnails showing through the icon's transparent edges.
@@ -4988,19 +4988,19 @@ for _ in 1 2 3 4; do
 done
 if [ -n "$pos" ]; then
     # Exit is on screen, so the entry above it is too.
-    if grep -q 'text="About"' "$OUT/ui.xml" && ! grep -q 'text="About OpenManager"' "$OUT/ui.xml"; then
+    if grep -q 'text="About"' "$OUT/ui.xml" && ! grep -q 'text="About FM"' "$OUT/ui.xml"; then
         pass "the side bar entry reads 'About'"
     else
-        fail "the side bar entry still reads 'About OpenManager' (or is missing)"
+        fail "the side bar entry still reads 'About FM' (or is missing)"
     fi
     adb shell input tap $pos; sleep 3
     left=$(adb shell dumpsys activity activities 2>/dev/null | grep -c "$PKG/me.zhanghai.android.files.filelist.FileListActivity" || true)
     recents=$(adb shell dumpsys activity recents 2>/dev/null | grep -c "A=.*$PKG\|cmp=$PKG" || true)
     log "      after Exit: FileListActivity records=$left, recent tasks=$recents"
     if [ "${left:-1}" -eq 0 ]; then
-        pass "Exit in the side bar closes OpenManager"
+        pass "Exit in the side bar closes FM"
     else
-        fail "Exit left OpenManager's screen open"
+        fail "Exit left FM's screen open"
     fi
 else
     fail "no Exit in the side bar"
@@ -5065,7 +5065,7 @@ fi
 if [ "$editor_ok" = 1 ]; then
     shot 60_editor_new_document
     pos=$(node_center_by_id codeEditor) && adb shell input tap $pos; sleep 1
-    adb shell input text "hello%sfrom%sOpenManager"; sleep 1
+    adb shell input text "hello%sfrom%sFM"; sleep 1
     adb shell input keyevent KEYCODE_ENTER
     adb shell input text "second%sline"; sleep 1
     # Hide the on-screen keyboard if it is up (a BACK without it would ask to discard the text).
@@ -5099,7 +5099,7 @@ PY
     pos=$(find_text "SAVE" "GUARDAR" "Save" "Guardar") && adb shell input tap $pos; sleep 4
     saved=$(adb shell cat /sdcard/om_editor_test/om_note.txt 2>/dev/null | tr -d '\r')
     log "      saved file: $(printf '%s' "$saved" | tr '\n' '|')"
-    if [ "$saved" = "$(printf 'hello from OpenManager\nsecond line')" ]; then
+    if [ "$saved" = "$(printf 'hello from FM\nsecond line')" ]; then
         pass "a new document is saved with its text where the user chose"
     else
         fail "the new document was not saved as om_note.txt"
@@ -5729,7 +5729,7 @@ files = {
     "main.cpp": '#include <stdio.h>\n/* Block comment\n   over two lines */\nint main(void) {\n    const char* s = "hello"; // greeting\n    for (int i = 0; i < 10; i++) { s++; }\n    return 0x2A;\n}\n',
     "Main.kt": 'package demo\n\n@Suppress("unused")\nclass Foo(val n: Int) {\n    override fun toString(): String = "n=$n" // comment\n    fun twice(): Int = n * 2 + 1\n}\n',
     "small.xml": '<?xml version="1.0" encoding="utf-8"?>\n<!-- comment -->\n<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n    package="com.example">\n    <application android:label="Demo" android:debuggable="true">\n        <activity android:name=".Main" android:exported="true" />\n    </application>\n</manifest>\n',
-    "data.json": '{\n  "name": "OpenManager",\n  "version": 212,\n  "ratio": 0.75,\n  "tags": ["a", "b"],\n  "ok": true,\n  "none": null\n}\n',
+    "data.json": '{\n  "name": "FM",\n  "version": 212,\n  "ratio": 0.75,\n  "tags": ["a", "b"],\n  "ok": true,\n  "none": null\n}\n',
     "run.sh": '#!/bin/sh\n# comment\nfor f in "$@"; do\n  if [ -n "$f" ]; then echo "file: $f"; fi\ndone\nexit 0\n',
     # What lost its colors halfway (user report, 3.8.7): an apostrophe or a quote alone used to turn
     # the rest of the line, or of the file, into a string.
@@ -5909,7 +5909,7 @@ log "=== Text editor: changing the syntax recolors the text ==="
 cat > "$OUT/om_code.txt" <<'JAVA'
 public class Hello {
     // A comment that turns gray
-    private static final String NAME = "OpenManager";
+    private static final String NAME = "FM";
     public static void main(String[] args) {
         int count = 42;
         for (int i = 0; i < count; i++) {
@@ -7452,7 +7452,7 @@ fi
 adb shell am force-stop $PKG; sleep 1
 adb shell rm -f /sdcard/Pictures/om_transparent.png
 
-log "=== System file picker: OpenManager as a documents provider (user request) ==="
+log "=== System file picker: FM as a documents provider (user request) ==="
 adb shell rm -rf /sdcard/om_dp; adb shell mkdir -p /sdcard/om_dp
 adb shell "echo 'OM DOCS OK' > /sdcard/om_dp/hello.txt"
 auth="$PKG.documents"
@@ -7463,9 +7463,9 @@ outside=$(adb shell "su 0 content query --uri content://$auth/document/%2Fdata%2
 log "      roots: $(printf '%s' "$roots" | grep -o 'title=[^,]*' | head -2 | tr '\n' ' ')"
 log "      om_dp children: $(printf '%s' "$kids" | grep -o '_display_name=[^,]*' | tr '\n' ' ')"
 log "      hello.txt read through the picker: ${body:-nothing}"
-if printf '%s' "$roots" | grep -q "title=OpenManager" && printf '%s' "$kids" | grep -q "_display_name=hello.txt" \
+if printf '%s' "$roots" | grep -q "title=FM" && printf '%s' "$kids" | grep -q "_display_name=hello.txt" \
     && [ "$body" = "OM DOCS OK" ]; then
-    pass "other apps can browse and open files through OpenManager in the system file picker"
+    pass "other apps can browse and open files through FM in the system file picker"
 else
     fail "the documents provider did not list or open files (roots: ${roots:0:120})"
 fi
@@ -7520,9 +7520,9 @@ if pos=$(wait_text 15 "pack.bin"); then
             adb shell input tap $pos3; sleep 4
             shot 82_archive_inside
             if find_text "inside_marker.txt" >/dev/null; then
-                pass "the archive viewer opens a zip named .bin inside OpenManager"
+                pass "the archive viewer opens a zip named .bin inside FM"
             else
-                fail "the archive viewer did not open the archive inside OpenManager"
+                fail "the archive viewer did not open the archive inside FM"
             fi
         fi
     else
@@ -7986,7 +7986,7 @@ else
 fi
 # Hibernate and close: an app left in background ends; the hibernated one is in standby.
 # Android never puts system apps (or battery-whitelisted ones) in standby: a user app is used,
-# OpenManager itself, sent to background.
+# FM itself, sent to background.
 bg_victim=$PKG
 adb shell dumpsys deviceidle whitelist -$PKG >/dev/null 2>&1
 bg_start() {
@@ -10415,7 +10415,7 @@ fi
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell rm -rf /sdcard/om_same
 
-log "=== System file picker: tapping OpenManager opens OpenManager to pick the file (user request, 3.0.7) ==="
+log "=== System file picker: tapping FM opens FM to pick the file (user request, 3.0.7) ==="
 adb shell "rm -rf /sdcard/0pick; mkdir -p /sdcard/0pick; echo photo > /sdcard/0pick/photo.png"
 adb shell am force-stop $PKG; adb shell am force-stop com.android.documentsui; sleep 1
 adb logcat -c
@@ -10427,7 +10427,7 @@ picked=""; pick_mode=""
 if pos=$(find_text "Show roots" "Mostrar raíces"); then adb shell input tap $pos; sleep 2; fi
 shot 93b_picker_roots
 # The entry of the side drawer (left half), not the "Browse files in other apps" tile behind it.
-if pos=$(node_in_half left OpenManager); then
+if pos=$(node_in_half left FM); then
     adb shell input tap $pos; sleep 6
     pick_mode=$(adb logcat -d -s OMPick 2>/dev/null | grep "mode=" | tail -1 | sed 's/.*OMPick *: //')
     shot 93c_openmanager_picking
@@ -10440,23 +10440,23 @@ if pos=$(node_in_half left OpenManager); then
     fi
 fi
 top=$(adb shell dumpsys activity activities 2>/dev/null | grep -m1 "mResumedActivity" | tr -d '\r')
-log "      picker → OpenManager: ${pick_mode:-not opened}; picked: ${picked:-nothing}; now on top: ${top##* u0 }"
+log "      picker → FM: ${pick_mode:-not opened}; picked: ${picked:-nothing}; now on top: ${top##* u0 }"
 if printf '%s' "$pick_mode" | grep -q "mode=OPEN_FILE" && printf '%s' "$picked" | grep -q "count=1 uri=content://"; then
-    pass "in the system picker OpenManager is an app entry: tapping it opens OpenManager, and tapping a file returns it to the asking app"
+    pass "in the system picker FM is an app entry: tapping it opens FM, and tapping a file returns it to the asking app"
 else
     fail "system picker: mode '${pick_mode:-none}', result '${picked:-none}' (see 93*_picker*)"
 fi
-# Saving a file still lists OpenManager's storage (a root is needed there).
+# Saving a file still lists FM's storage (a root is needed there).
 adb shell am force-stop com.android.documentsui; adb shell am force-stop $PKG
 adb shell am start -n $DOCS_UI -a android.intent.action.CREATE_DOCUMENT -t "text/plain" -c android.intent.category.OPENABLE --es android.intent.extra.TITLE om.txt >/dev/null 2>&1; sleep 5
 if pos=$(find_text "Show roots" "Mostrar raíces"); then adb shell input tap $pos; sleep 2; fi
 shot 93d_save_roots
 top_save=$(adb shell dumpsys activity activities 2>/dev/null | grep -m1 "mResumedActivity" | tr -d '\r')
 # Informative: the Android 10 picker of the emulator lists only Downloads when saving (see 93d).
-if printf '%s' "$top_save" | grep -q documentsui && node_in_half left OpenManager >/dev/null; then
-    log "      saving a file: the picker lists OpenManager's storage"
+if printf '%s' "$top_save" | grep -q documentsui && node_in_half left FM >/dev/null; then
+    log "      saving a file: the picker lists FM's storage"
 else
-    log "      saving a file: the picker does not list OpenManager's storage here (see 93d_save_roots)"
+    log "      saving a file: the picker does not list FM's storage here (see 93d_save_roots)"
 fi
 adb shell input keyevent KEYCODE_BACK; adb shell input keyevent KEYCODE_BACK
 adb shell am force-stop com.android.documentsui; adb shell rm -rf /sdcard/0pick
@@ -11075,17 +11075,17 @@ else
     fail "no Thumbnails button in the vault's toolbar"
 fi
 
-# + picks the videos in OpenManager's own file list, like MT (all of the storage, the original
+# + picks the videos in FM's own file list, like MT (all of the storage, the original
 # can be deleted), not in the system picker that took over the phone (owner, 3.4.6).
 if fpos=$(node_center_by_id fab); then
     adb shell input tap $fpos; sleep 3
     top_pick=$(adb shell dumpsys activity activities 2>/dev/null | grep -m1 -E "topResumedActivity|mResumedActivity" | tr -d '\r')
     log "      vault +: $top_pick"
     if printf '%s' "$top_pick" | grep -q "$PKG/.*FileListActivity"; then
-        pass "the vault's + opens OpenManager's own file list to pick videos"
+        pass "the vault's + opens FM's own file list to pick videos"
     else
         shot 99_vault_pick
-        fail "the vault's + did not open OpenManager's file list ($top_pick)"
+        fail "the vault's + did not open FM's file list ($top_pick)"
     fi
     for _ in 1 2 3 4 5 6; do
         adb shell dumpsys activity activities 2>/dev/null | grep -m1 -E "topResumedActivity|mResumedActivity" | grep -q "FileListActivity" || break
@@ -11198,7 +11198,7 @@ if pos=$(node_center_by_id drawerHeaderTitle); then
     adb shell input swipe $pos $pos 2200; sleep 2
 fi
 if vault_unlock_wait 15; then
-    pass "holding the OpenManager title in the side menu opens the vault"
+    pass "holding the FM title in the side menu opens the vault"
     adb shell input keyevent BACK; sleep 1
 else
     fail "holding the side menu title did not open the vault"
@@ -12262,9 +12262,9 @@ adb shell "run-as $PKG sh -c 'cp files/om_extensions/repos.json files/om_extensi
 adb shell am start -W -n "$MAIN" >/dev/null 2>&1; sleep 3
 demo_bg store; sleep 6
 if rp=$(find_text "Repos"); then adb shell input tap $rp; sleep 2; fi
-find_text "uamo11, Verified by OpenManager" >/dev/null; owner_ok=$?
+find_text "a737812, Verified by FM" >/dev/null; owner_ok=$?
 shot 53e_store_repos
-badges=$(grep -o 'content-desc="[^"]*Verified by OpenManager"' "$OUT/ui.xml" | sort | tr '\n' ';')
+badges=$(grep -o 'content-desc="[^"]*Verified by FM"' "$OUT/ui.xml" | sort | tr '\n' ';')
 log "      badges in Repos: $badges"
 if [ "$owner_ok" = 0 ] && [ "$(echo "$badges" | grep -o "Verified by" | wc -l)" = 2 ] \
     && find_text "someone" >/dev/null; then
@@ -12451,7 +12451,7 @@ termex_wait() {
     return 1
 }
 adb shell am force-stop $PKG; sleep 1
-adb uninstall com.y.om.termex >/dev/null 2>&1
+adb uninstall io.fm.termex >/dev/null 2>&1
 adb shell "rm -rf /sdcard/om_termex; mkdir -p /sdcard/om_termex"
 if curl -fsSL -o "$OUT/bootstrap.zip" https://github.com/termux/termux-packages/releases/latest/download/bootstrap-x86_64.zip &&
     adb push "$OUT/bootstrap.zip" /sdcard/om_termex/bootstrap.zip >/dev/null; then
@@ -12471,7 +12471,7 @@ if curl -fsSL -o "$OUT/bootstrap.zip" https://github.com/termux/termux-packages/
     else
         fail "Android's installer does not accept the extension"
     fi
-    if [ -n "$(adb shell pm path com.y.om.termex | tr -d '\r')" ]; then
+    if [ -n "$(adb shell pm path io.fm.termex | tr -d '\r')" ]; then
         pass "the extension is installed"
         adb shell input keyevent KEYCODE_BACK; sleep 1
         adb shell am start -W -n "$MAIN" >/dev/null 2>&1; sleep 2
@@ -12492,7 +12492,7 @@ EOF
     else
         fail "the extension was not installed"
     fi
-    adb uninstall com.y.om.termex >/dev/null 2>&1
+    adb uninstall io.fm.termex >/dev/null 2>&1
     # The dialog also leads to the plugin that has git.
     adb shell am start -W -n "$MAIN" >/dev/null 2>&1; sleep 2
     demo_bg termex_dialog; sleep 2
@@ -12517,7 +12517,7 @@ adb shell am force-stop $PKG; sleep 1
 adb shell rm -rf /sdcard/om_termex
 
 log "=== Monkey: 4,000 random taps, swipes and keys inside the app (bug hunt, 3.1.0) ==="
-# Only com.y.om, no system keys, fixed seed (a crash can be replayed with the same seed).
+# Only io.fm, no system keys, fixed seed (a crash can be replayed with the same seed).
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -W -n "$MAIN" >/dev/null 2>&1; sleep 3
 adb logcat -c
@@ -12527,9 +12527,9 @@ adb shell monkey -p $PKG -s $mk_seed --throttle 120 --pct-syskeys 0 --pct-appswi
 mk_end=$(grep -E "Monkey finished|// CRASH|// NOT RESPONDING|aborted" "$OUT/monkey.txt" | head -3 | tr '\n' ' ')
 log "      monkey seed $mk_seed: ${mk_end:-?}"
 adb logcat -d -b crash 2>/dev/null | grep -A14 "FATAL EXCEPTION" > "$OUT/monkey_crash.txt"
-# Only OpenManager counts: the keyboard of the emulator (com.android.inputmethod.latin) crashes too.
+# Only FM counts: the keyboard of the emulator (com.android.inputmethod.latin) crashes too.
 grep -qE "Process: $PKG(:|,|$)" "$OUT/monkey_crash.txt" || : > "$OUT/monkey_crash.txt"
-grep "// CRASH" "$OUT/monkey.txt" | grep -v "CRASH: $PKG" | sort | uniq -c | sed 's/^/      not OpenManager: /' | tee -a "$REPORT"
+grep "// CRASH" "$OUT/monkey.txt" | grep -v "CRASH: $PKG" | sort | uniq -c | sed 's/^/      not FM: /' | tee -a "$REPORT"
 if grep -q "// CRASH: $PKG" "$OUT/monkey.txt" || [ -s "$OUT/monkey_crash.txt" ]; then
     sed 's/^/      /' "$OUT/monkey_crash.txt" | head -20 | tee -a "$REPORT"
     grep -A12 "// CRASH: $PKG" "$OUT/monkey.txt" | head -14 | sed 's/^/      /' | tee -a "$REPORT"

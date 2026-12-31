@@ -453,7 +453,7 @@ static FilteredSysnum proot_sysnums[] = {
 };
 
 /**
- * OpenManager: getrandom(2) needs Linux 3.17, and programs such as git
+ * FM: getrandom(2) needs Linux 3.17, and programs such as git
  * have no other way.  Where it is missing translate_syscall_exit()
  * answers it, so its sysexit has to be reported.  Elsewhere it isn't
  * even filtered.

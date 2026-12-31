@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -212,12 +212,12 @@ class BlocklistManagerTest {
         store.add("hagezi_tif", "||b.example.com^\n||evil.net^\n")
         val file = folder.newFile("hosts")
         assertEquals(HostsSummary(3, false), store.writeHosts(file))
-        assertEquals("# OpenManager\n0.0.0.0 a.example.com\n0.0.0.0 b.example.com\n0.0.0.0 evil.net\n", file.readText())
+        assertEquals("# FM\n0.0.0.0 a.example.com\n0.0.0.0 b.example.com\n0.0.0.0 evil.net\n", file.readText())
     }
 
     @Test
     fun onlyOurHostsAreTakenAway() {
-        val mount = BlocklistManager.mountHostsScript("/data/user/0/com.y.om/it's")
+        val mount = BlocklistManager.mountHostsScript("/data/user/0/io.fm/it's")
         // What is there is copied after taking ours away, or it would grow each time.
         assertTrue(mount.indexOf("umount /system/etc/hosts") < mount.indexOf("cat /system/etc/hosts"))
         assertTrue(mount.indexOf("chcon") < mount.indexOf("mount -o bind /data/adb/om_hosts /system/etc/hosts"))

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -22,7 +22,7 @@ class NetworkSnapshotTest {
             """
             Netid State      Recv-Q Send-Q Local Address:Port                 Peer Address:Port
             udp   UNCONN     0      0      *:5353                *:*                   users:(("system_server",pid=1500,fd=99)) uid:1000 ino:300 sk:1
-            tcp   LISTEN     0      50     [::ffff:127.0.0.1]:38765              *:*   users:(("com.y.om",pid=20,fd=3)) uid:10200 ino:301 sk:2 <->
+            tcp   LISTEN     0      50     [::ffff:127.0.0.1]:38765              *:*   users:(("io.fm",pid=20,fd=3)) uid:10200 ino:301 sk:2 <->
             tcp   ESTAB      0      0      192.168.1.5:43210                142.250.1.1:443                 users:(("chrome",pid=21,fd=56),("chrome",pid=22,fd=57)) uid:1010147 ino:302 sk:3 <->
             tcp   ESTAB      0      0      [2001:DB8::5]:40000    [2001:db8::1]:853    ino:303 sk:4
             udp   ESTAB      0      0      [fe80::1]%wlan0:546    [fe80::2]:547
@@ -34,7 +34,7 @@ class NetworkSnapshotTest {
         )
         assertEquals(
             listOf(
-                "udp UNCONN * 5353 * 0 1000 1500=system_server", "tcp LISTEN 127.0.0.1 38765 * 0 10200 20=com.y.om",
+                "udp UNCONN * 5353 * 0 1000 1500=system_server", "tcp LISTEN 127.0.0.1 38765 * 0 10200 20=io.fm",
                 "tcp ESTAB 192.168.1.5 43210 142.250.1.1 443 1010147 21=chrome, 22=chrome",
                 // It says who has it, except when it is root.
                 "tcp ESTAB 2001:db8::5 40000 2001:db8::1 853 0", "udp ESTAB fe80::1%wlan0 546 fe80::2 547 null", "tcp TIME-WAIT 10.0.0.2 5000 10.0.0.3 80 null",

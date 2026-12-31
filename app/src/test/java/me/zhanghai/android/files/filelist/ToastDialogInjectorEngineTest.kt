@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -185,7 +185,7 @@ class ToastDialogInjectorEngineTest {
 
     @Test
     fun testFindActivitiesOnRealApkIfAvailable() {
-        val sampleApk = File("build_apk/OpenManager-debug.apk/app-debug.apk")
+        val sampleApk = File("build_apk/FM-debug.apk/app-debug.apk")
         if (!sampleApk.exists()) {
             return
         }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 <resources>
@@ -153,7 +153,7 @@
     <string name="settings_black_night_mode_summary">Latar hitam murni (#000000) di seluruh aplikasi untuk menghemat baterai OLED dan mengurangi silau</string>
     <string name="root_permission_required">Perlu izin root</string>
     <string name="root_permission_required_message">Perlu root (superuser) atau izin lebih tinggi untuk mengakses folder ini.\n\nKetuk untuk mencoba lagi setelah memberi izin di pengelola root.</string>
-    <string name="about_author_subtitle">Satu-satunya penulis dan pengembang OpenManager</string>
+    <string name="about_author_subtitle">Satu-satunya penulis dan pengembang FM</string>
     <string name="about_author_website_title">Situs web</string>
     <string name="settings_category_superuser_title">Hak akses &amp; status root</string>
     <string name="settings_category_dead_man_title">Dead Man</string>
@@ -218,7 +218,7 @@
     <string name="settings_request_root_permission_title">Minta izin root</string>
     <string name="settings_request_root_permission_summary">Minta izin root saat aplikasi dibuka. Setelah diubah, perlu restart agar berlaku.</string>
     <string name="settings_request_shell_permission_title">Izin eksekusi Shizuku</string>
-    <string name="settings_request_shell_permission_summary">Mengizinkan OpenManager terhubung ke Shizuku untuk menjalankan perintah shell, mengelola proses, memasang aplikasi, dan mengakses folder sistem tanpa root.</string>
+    <string name="settings_request_shell_permission_summary">Mengizinkan FM terhubung ke Shizuku untuk menjalankan perintah shell, mengelola proses, memasang aplikasi, dan mengakses folder sistem tanpa root.</string>
     <string name="settings_customize_su_command_title">Sesuaikan perintah su</string>
     <string name="settings_customize_su_command_summary">Perintah untuk meminta izin root; kosongkan untuk deteksi otomatis.</string>
     <string name="settings_install_shizuku_title">Pasang Shizuku</string>
@@ -374,7 +374,7 @@
     <string name="settings_enable_input_box_favorites_summary">Aktifkan fitur favorit di kotak input yang punya riwayat.</string>
     <string name="settings_sort_file_menu_title">Urutkan menu file</string>
     <string name="settings_sort_file_menu_summary">Tekan lama lalu seret untuk mengurutkan.</string>
-    <string name="settings_custom_openmanager_dir_title">Folder OpenManager kustom</string>
+    <string name="settings_custom_openmanager_dir_title">Folder FM kustom</string>
     <string name="settings_custom_openmanager_dir_summary">Setelah jalur diubah, file di folder lama tidak dipindah otomatis; pindahkan secara manual.</string>
     <string name="settings_move_to_recycle_bin_on_delete_title">Pindahkan ke tempat sampah saat menghapus</string>
     <string name="settings_move_to_recycle_bin_on_delete_summary">Jika nonaktif, file langsung dihapus tanpa tanya soal tempat sampah, dan tempat sampah tidak muncul di sidebar.</string>
@@ -465,14 +465,14 @@
         <item>Tanpa batas</item>
     </string-array>
     <string name="settings_cloud_backup_title">Ekspor cadangan pengaturan</string>
-    <string name="settings_cloud_backup_summary">Simpan pengaturan OpenManager ke penyimpanan lokal atau aplikasi cloud.</string>
+    <string name="settings_cloud_backup_summary">Simpan pengaturan FM ke penyimpanan lokal atau aplikasi cloud.</string>
     <string name="settings_cloud_restore_title">Impor cadangan pengaturan</string>
-    <string name="settings_cloud_restore_summary">Pulihkan pengaturan OpenManager dari file cadangan JSON.</string>
+    <string name="settings_cloud_restore_summary">Pulihkan pengaturan FM dari file cadangan JSON.</string>
     <string name="settings_backup_saved_format">Cadangan disimpan (%1$d pengaturan)</string>
     <string name="settings_backup_save_error_format">Gagal menyimpan cadangan: %1$s</string>
     <string name="settings_backup_restore_confirm_format">Pulihkan %1$d pengaturan dari cadangan ini? Preferensi yang ada akan diperbarui.</string>
     <string name="settings_backup_restored_format">%1$d pengaturan dipulihkan</string>
-    <string name="settings_backup_invalid_file">File cadangan OpenManager tidak valid atau tidak didukung</string>
+    <string name="settings_backup_invalid_file">File cadangan FM tidak valid atau tidak didukung</string>
     <string name="settings_auto_check_updates_title">Periksa pembaruan otomatis</string>
     <string name="settings_auto_check_updates_summary">Periksa pembaruan saat aplikasi dibuka dan beri tahu lewat jendela.</string>
     <string name="settings_check_update_title">Periksa pembaruan</string>
@@ -482,7 +482,7 @@
     <string name="about_check_update_summary">Periksa rilis terbaru di GitHub</string>
     <string name="update_checking_title">Periksa pembaruan</string>
     <string name="update_checking_message">Memeriksa rilis terbaru di GitHub…</string>
-    <string name="update_up_to_date_title">OpenManager sudah versi terbaru</string>
+    <string name="update_up_to_date_title">FM sudah versi terbaru</string>
     <string name="update_up_to_date_message">Anda memakai versi terbaru (%1$s).\n\nKanal saat ini: %2$s</string>
     <string name="update_available_title">Pembaruan tersedia</string>
     <string name="update_channel_debug">Debug</string>
@@ -510,14 +510,14 @@
     <string name="notification_channel_update_download_name">Pembaruan aplikasi</string>
     <string name="notification_update_download_title">Mengunduh pembaruan</string>
     <string name="notification_update_ready_title">Pembaruan sudah diunduh</string>
-    <string name="notification_update_ready_text">Ketuk untuk memasang OpenManager %1$s</string>
+    <string name="notification_update_ready_text">Ketuk untuk memasang FM %1$s</string>
     <string name="update_download_resuming">Koneksi terputus, melanjutkan…</string>
     <string name="update_corrupt_apk_error">APK yang diunduh tidak lengkap atau rusak</string>
     <string name="update_check_error_title">Pemeriksaan gagal</string>
     <string name="update_check_error_message">Tidak bisa mengambil info pembaruan dari GitHub: %1$s\nPeriksa koneksi internet lalu coba lagi.</string>
     <string name="update_installing_title">Memasang pembaruan…</string>
     <string name="settings_acknowledgement_title">Ucapan terima kasih</string>
-    <string name="settings_acknowledgement_summary">Orang dan proyek open source yang membantu pengembangan OpenManager.</string>
+    <string name="settings_acknowledgement_summary">Orang dan proyek open source yang membantu pengembangan FM.</string>
     <string name="settings_user_agreement_title">Perjanjian pengguna dan kebijakan privasi</string>
     <string name="settings_user_agreement_summary">Sudah dibaca dan disetujui. 100% gratis &amp; open source (GPLv3).</string>
     <string name="jump_to_path">Lompat ke jalur</string>
@@ -724,7 +724,7 @@
     <string name="hex_editor_input_type_hex">Nilai hex</string>
     <string name="hex_editor_input_type_text">Teks / string</string>
     <string name="hex_editor_input_hex_hint">mis. 4F 70 65 6E atau 90 90</string>
-    <string name="hex_editor_input_text_hint">mis. OpenManager</string>
+    <string name="hex_editor_input_text_hint">mis. FM</string>
     <string name="hex_editor_unsaved_changes">File telah diubah. Simpan perubahan sebelum keluar?</string>
     <string name="hex_editor_saved_success">File berhasil disimpan</string>
     <string name="hex_editor_save_failed">Error menyimpan file: %1$s</string>
@@ -810,7 +810,7 @@
     <string name="shizuku_not_running_title">Layanan Shizuku tidak berjalan</string>
     <string name="shizuku_not_running_message">Shizuku sudah terpasang, tetapi layanannya belum berjalan. Buka Shizuku dan jalankan lewat Debug nirkabel atau ADB untuk mendapat akses lebih tinggi.</string>
     <string name="root_shizuku_not_detected_title">Perlu akses lebih tinggi</string>
-    <string name="root_shizuku_not_detected_message">Untuk mengakses folder yang dilindungi (seperti Android/data, /data, atau /system), OpenManager perlu superuser (Root) atau Shizuku.</string>
+    <string name="root_shizuku_not_detected_message">Untuk mengakses folder yang dilindungi (seperti Android/data, /data, atau /system), FM perlu superuser (Root) atau Shizuku.</string>
     <string name="keystore_generator_title">Pembuat KeyStore</string>
     <string name="keystore_generator_subtitle">Buat kunci tanda tangan sendiri (.jks, .bks, pk8+pem) tanpa perintah konsol</string>
     <string name="keystore_create_option">Kunci tanda tangan (KeyStore / JKS)</string>
@@ -836,7 +836,7 @@
     <string name="keystore_error_title">Gagal membuat KeyStore</string>
     <string name="keystore_btn_create">Buat</string>
     <string name="crash_report_title">Laporan crash</string>
-    <string name="crash_report_subtitle">OpenManager mengalami error tak terduga</string>
+    <string name="crash_report_subtitle">FM mengalami error tak terduga</string>
     <string name="crash_report_saved_format">Laporan error disimpan di:\n%s</string>
     <string name="crash_report_copy">Salin</string>
     <string name="crash_report_share">Bagikan</string>
@@ -1201,9 +1201,9 @@
     <string name="om_proc_force_stop">Paksa berhenti aplikasi</string>
     <string name="om_proc_view_app_details">Lihat detail aplikasi (pengelola aplikasi)</string>
     <string name="om_proc_copy_info">Salin info proses</string>
-    <string name="om_apk_inject_default_title">Dimodifikasi dengan OpenManager</string>
+    <string name="om_apk_inject_default_title">Dimodifikasi dengan FM</string>
     <string name="om_info_title">Informasi</string>
-    <string name="om_apk_inject_default_msg">Selamat datang di versi yang dimodifikasi dengan OpenManager!</string>
+    <string name="om_apk_inject_default_msg">Selamat datang di versi yang dimodifikasi dengan FM!</string>
     <string name="om_apk_qe_basic_info">INFORMASI DASAR</string>
     <string name="om_apk_qe_version_info">VERSI APLIKASI</string>
     <string name="om_apk_qe_sdk_compat">KOMPATIBILITAS SDK</string>
@@ -1488,7 +1488,7 @@
     <string name="om_enc_error_title">Error enkripsi</string>
     <string name="om_dec_progress_title">Mendekripsi file</string>
     <string name="om_dec_progress_msg_format">Mendekripsi %1$s...</string>
-    <string name="om_dec_unsupported_format">Format tidak didukung atau file tidak dienkripsi oleh OpenManager</string>
+    <string name="om_dec_unsupported_format">Format tidak didukung atau file tidak dienkripsi oleh FM</string>
     <string name="om_dec_corrupt_salt">File rusak: salt tidak terbaca</string>
     <string name="om_dec_corrupt_iv">File rusak: vektor inisialisasi tidak terbaca</string>
     <string name="om_dec_wrong_password">Kata sandi salah</string>
@@ -1524,14 +1524,14 @@
     <string name="om_su_line_shizuku_api_ver_format">• Versi API Shizuku: %1$d</string>
     <string name="om_su_line_exec_perm_granted">• Izin eksekusi: diberikan dan aktif</string>
     <string name="om_su_line_root_not_granted">• Hak root langsung: tidak diberikan</string>
-    <string name="om_su_line_shizuku_desc">• OpenManager bisa menjalankan perintah istimewa, mengelola proses, mengekstrak/memasang APK, dan mengakses jalur terlindungi tanpa root lewat Shizuku.</string>
+    <string name="om_su_line_shizuku_desc">• FM bisa menjalankan perintah istimewa, mengelola proses, mengekstrak/memasang APK, dan mengakses jalur terlindungi tanpa root lewat Shizuku.</string>
     <string name="om_su_line_status_no_root">• Status: tanpa Root</string>
     <string name="om_su_line_shizuku_running">• Server Shizuku: berjalan di sistem</string>
     <string name="om_su_line_exec_perm_not_auth">• Izin eksekusi: belum diizinkan</string>
     <string name="om_su_line_shizuku_prompt">Minta izin eksekusi Shizuku sekarang untuk mengelola proses dan mengakses jalur sistem?</string>
     <string name="om_su_line_installed_mgr_format">• Pengelola terpasang di sistem: %1$s</string>
-    <string name="om_su_line_note_disabled">• Catatan: permintaan Root dinonaktifkan di Pengaturan OpenManager.</string>
-    <string name="om_su_line_note_no_perm">• Catatan: aplikasi pengelola ada, tetapi perangkat tidak punya akses root atau OpenManager belum diberi izin.</string>
+    <string name="om_su_line_note_disabled">• Catatan: permintaan Root dinonaktifkan di Pengaturan FM.</string>
+    <string name="om_su_line_note_no_perm">• Catatan: aplikasi pengelola ada, tetapi perangkat tidak punya akses root atau FM belum diberi izin.</string>
     <string name="om_su_line_dfroot_inactive">• Alat terpasang: DFRoot (tidak ada akses root aktif)</string>
     <string name="om_su_line_no_mgr_detected">• Tidak ada pengelola superuser aktif yang terdeteksi.</string>
     <string name="om_su_line_shizuku_not_running">• Shizuku: layanan tidak terdeteksi berjalan</string>
@@ -1914,7 +1914,7 @@
     <string name="om_mt_folder_date_format">Folder • %1$s</string>
     <string name="om_mt_folder">Folder</string>
     <string name="om_open_apks_msg_format">Paket APKS atau bundle: %1$s\nOpsi: ubah ke APK standar atau pasang.</string>
-    <string name="om_open_plugin_msg_format">OpenManager / MT-Plugin: %1$s\nIntegrasi alat sistem dan ekstensi.</string>
+    <string name="om_open_plugin_msg_format">FM / MT-Plugin: %1$s\nIntegrasi alat sistem dan ekstensi.</string>
     <string name="om_open_with_set_default">Jadikan bawaan untuk file .%1$s</string>
     <string name="om_open_with_clear_default">Berhenti membuka file .%1$s dengan ini</string>
     <string name="om_open_with_default_set">Mengetuk file .%1$s sekarang membuka %2$s. Untuk membatalkan, tahan lagi di Buka dengan….</string>
@@ -2020,7 +2020,7 @@
     <string name="om_split_install_title">Memasang paket split</string>
     <string name="om_split_install_preparing_format">Menyiapkan split %1$d/%2$d (%3$s)…</string>
     <string name="om_split_install_no_apks_found">Tidak ada split APK yang bisa dipasang di paket ini</string>
-    <string name="om_split_install_unknown_sources_needed">Beri OpenManager izin \'Pasang aplikasi tidak dikenal\' lalu coba lagi</string>
+    <string name="om_split_install_unknown_sources_needed">Beri FM izin \'Pasang aplikasi tidak dikenal\' lalu coba lagi</string>
     <string name="om_split_install_success_format">Berhasil dipasang: %1$s</string>
     <string name="om_split_install_failed_format">Gagal memasang %1$s: %2$s</string>
     <string name="om_split_subtitle_count_format">Paket split • %1$s • %2$d split</string>
@@ -2080,7 +2080,7 @@
     <string name="om_remote_field_passphrase_helper">Hanya untuk kunci terenkripsi. Kosong = tanya saat terhubung.</string>
     <string name="om_remote_section_session">Sesi dan pintasan</string>
     <string name="om_remote_field_startup">Perintah setelah login</string>
-    <string name="om_remote_field_startup_helper">Satu per baris, mis. tmux new -A -s main atau cd ~/OpenManager</string>
+    <string name="om_remote_field_startup_helper">Satu per baris, mis. tmux new -A -s main atau cd ~/FM</string>
     <string name="om_remote_field_shortcuts">Bilah pintasan</string>
     <string name="om_remote_field_shortcuts_helper">Satu per baris: “label = perintah” atau perintahnya saja. Muncul sebagai tombol di atas keyboard.</string>
     <string name="om_remote_field_keepalive">Keepalive (detik)</string>
@@ -2169,7 +2169,7 @@
     <string name="om_audit2_hint_dead_man">Menghapus OS, rantai boot, atau seluruh penyimpanan selalu diblokir.</string>
     <string name="om_audit2_hint_dfroot">Partisi dan file sistem tidak bisa diubah.</string>
     <string name="om_audit2_hint_none">Kedua perlindungan mati: hanya pilihan di bawah yang berlaku.</string>
-    <string name="om_audit2_dead_man_explain">Sebelum perintah berjalan, OpenManager menelusuri setiap jalur yang disentuhnya (termasuk jalur relatif, \"..\" dan wildcard). Apa pun yang akan menghapus /, partisi sistem, rantai boot (/dev/block, /data/adb, /data/system…) atau seluruh penyimpanan internal ditolak, meskipun Anda mengizinkan penghapusan. Penulisan mentah ke perangkat blok dan format juga ditolak. Ubah di Pengaturan › Root.</string>
+    <string name="om_audit2_dead_man_explain">Sebelum perintah berjalan, FM menelusuri setiap jalur yang disentuhnya (termasuk jalur relatif, \"..\" dan wildcard). Apa pun yang akan menghapus /, partisi sistem, rantai boot (/dev/block, /data/adb, /data/system…) atau seluruh penyimpanan internal ditolak, meskipun Anda mengizinkan penghapusan. Penulisan mentah ke perangkat blok dan format juga ditolak. Ubah di Pengaturan › Root.</string>
     <string name="om_audit2_dfroot_explain">Dengan DirtyFlag/DFRoot perangkat tidak bisa menyala jika file sistem atau boot berubah. Selama aktif, perintah yang menghapus atau menulis apa pun di partisi sistem atau rantai boot ditolak, dan pengelola file tidak akan mengedit, mengganti nama, atau mengubah izin di sana.</string>
     <string name="om_audit2_guard_switch">Awasi perintah merusak dari skrip ini</string>
     <string name="om_audit2_policy_label">Saat skrip menghapus file:</string>
@@ -2251,7 +2251,7 @@
     <string name="om_conn_copy_fingerprint">Salin sidik jari</string>
     <string name="om_conn_fingerprint_copied">Sidik jari disalin</string>
     <string name="om_proc_kill_confirm_title">Akhiri proses ini?</string>
-    <string name="om_proc_kill_self_warning">%1$s adalah OpenManager sendiri: aplikasi akan ditutup.</string>
+    <string name="om_proc_kill_self_warning">%1$s adalah FM sendiri: aplikasi akan ditutup.</string>
     <string name="om_proc_kill_system_warning">%1$s adalah proses sistem. Mengakhirinya bisa memulai ulang UI sistem atau perangkat.</string>
     <string name="om_proc_group_by_app">Kelompokkan proses per aplikasi</string>
     <string name="om_proc_recent_no_pid">Baru aktif · tanpa PID tanpa root</string>
@@ -2342,7 +2342,7 @@
     <string name="om_key_copy_install">Salin perintah pemasangan</string>
     <string name="om_key_copied">Disalin</string>
     <string name="om_key_use_key_menu">Masuk dengan kunci (tanpa kata sandi)</string>
-    <string name="om_key_install_explain">OpenManager akan membuat kunci Ed25519 untuk profil ini (atau memakai yang ada), menambahkannya ke ~/.ssh/authorized_keys di %1$s dengan mengetik perintah di sesi ini, lalu memakainya mulai koneksi berikutnya. Jalankan di prompt shell, bukan di dalam editor.</string>
+    <string name="om_key_install_explain">FM akan membuat kunci Ed25519 untuk profil ini (atau memakai yang ada), menambahkannya ke ~/.ssh/authorized_keys di %1$s dengan mengetik perintah di sesi ini, lalu memakainya mulai koneksi berikutnya. Jalankan di prompt shell, bukan di dalam editor.</string>
     <string name="om_key_install_action">Pasang kunci</string>
     <string name="om_key_installed_toast">Kunci dikirim ke server. Koneksi berikutnya akan memakainya (kata sandi tersimpan tetap jadi cadangan).</string>
     <string name="om_open_view_pdf">Lihat PDF</string>
@@ -2351,7 +2351,7 @@
     <string name="om_open_play_audio">Putar audio</string>
     <string name="om_open_text">Buka teks</string>
     <string name="om_open_view_document">Lihat dokumen</string>
-    <string name="om_open_in_openmanager">Buka di OpenManager</string>
+    <string name="om_open_in_openmanager">Buka di FM</string>
     <string name="om_remote_files_menu">File VPS</string>
     <string name="om_remote_files_opening">Membuka file %1$s…</string>
     <string name="om_remote_files_error_title">Gagal membuka file VPS</string>
@@ -2364,7 +2364,7 @@
     <string name="om_guard_reason_unprivileged">Tanpa root, Android melindungi sistem</string>
     <string name="om_guard_reason_no_policy">Skrip ini tidak punya aturan penghapusan</string>
     <string name="om_guard_reason_ordinary_change">Mengubah berkas tanpa menghapus atau mengganti</string>
-    <string name="om_guard_reason_sentinel_escape">Akan melewati perlindungan OpenManager (io_uring, ptrace, atau memori proses lain)</string>
+    <string name="om_guard_reason_sentinel_escape">Akan melewati perlindungan FM (io_uring, ptrace, atau memori proses lain)</string>
     <string name="om_guard_mass_title_many">Hapus lebih dari %1$d file?</string>
     <string name="om_guard_mass_title_storage">Hapus seluruh folder penyimpanan?</string>
     <string name="om_guard_mass_note">Ini menghapus sebagian besar file Anda sekaligus dan tidak bisa dibatalkan.</string>
@@ -2484,7 +2484,7 @@
     <string name="om_stats_folders_files">Folder: %1$d  Berkas: %2$d</string>
     <string name="om_stats_disk">Disk: %1$s/%2$s</string>
     <string name="om_props_folders_files_size">Folder: %1$d · Berkas: %2$d (%3$s)</string>
-    <string name="om_all_files_access_message">OpenManager memerlukan akses ke semua berkas untuk mengelola, menyalin, memindahkan, membuat, dan mengedit berkas di perangkat Anda.</string>
+    <string name="om_all_files_access_message">FM memerlukan akses ke semua berkas untuk mengelola, menyalin, memindahkan, membuat, dan mengedit berkas di perangkat Anda.</string>
     <string name="om_grant_permission">Berikan izin</string>
     <string name="om_sd_card_named">Kartu SD (%1$s)</string>
     <string name="om_chip_add_storage">+ Penyimpanan</string>
@@ -2614,7 +2614,7 @@
     <string name="om_apk_info_data_dir">Folder data</string>
     <string name="om_apk_info_first_install">Pemasangan pertama</string>
     <string name="om_apk_info_last_update">Pembaruan terakhir</string>
-    <string name="om_user_agreement_message">OpenManager\n\nPerangkat lunak gratis dan sumber terbuka (GPLv3).\n\nOpenManager tidak mengumpulkan, mengirim, atau membagikan data pribadi, analitik, maupun telemetri. Semua operasi berkas tetap berada di perangkat Anda.</string>
+    <string name="om_user_agreement_message">FM\n\nPerangkat lunak gratis dan sumber terbuka (GPLv3).\n\nFM tidak mengumpulkan, mengirim, atau membagikan data pribadi, analitik, maupun telemetri. Semua operasi berkas tetap berada di perangkat Anda.</string>
     <string name="om_bookmark_add_to_home">Tambahkan ke layar utama</string>
     <string name="om_shortcut_unsupported">Peluncur Anda tidak mendukung pintasan layar utama</string>
     <string name="om_pdf_keep_screen_on">Layar tetap menyala</string>
@@ -2638,7 +2638,7 @@
     <string name="om_heat_cause_charging_plain">Sedang mengisi daya</string>
     <string name="om_heat_cause_gpu">GPU %1$d%%</string>
     <string name="om_heat_nothing">Saat ini tidak ada yang membuat ponsel panas</string>
-    <string name="om_self_usage_format">OpenManager: RAM nyata %1$s · aplikasi %2$s · skrip (%3$d) %4$s</string>
+    <string name="om_self_usage_format">FM: RAM nyata %1$s · aplikasi %2$s · skrip (%3$d) %4$s</string>
     <string name="om_menu_sort_view">Urutkan dan tampilan</string>
     <string name="om_sort_view_entry">Tampilan: daftar, kisi, atau galeri…</string>
     <string name="om_view_title">Tampilan</string>
@@ -2696,7 +2696,7 @@
     <string name="om_video_pip">Gambar-dalam-gambar</string>
     <string name="om_video_pip_auto_on">Gambar-dalam-gambar saat keluar: aktif</string>
     <string name="om_video_pip_auto_off">Gambar-dalam-gambar saat keluar: nonaktif</string>
-    <string name="om_video_pip_disabled">Gambar-dalam-gambar dinonaktifkan untuk OpenManager di pengaturan sistem</string>
+    <string name="om_video_pip_disabled">Gambar-dalam-gambar dinonaktifkan untuk FM di pengaturan sistem</string>
     <string name="om_video_pip_rewind">Mundur 10 dtk</string>
     <string name="om_video_pip_play">Putar</string>
     <string name="om_video_pip_pause">Jeda</string>
@@ -2818,7 +2818,7 @@
     <string name="om_backup_batch_restored">Dipulihkan: %1$d dari %2$d</string>
     <string name="om_backup_batch_restore_confirm">Pulihkan cadangan terbaru dari %1$d aplikasi ini? Yang belum ada akan dipasang; data saat ini pada yang lain akan diganti.\n\n%2$s</string>
     <string name="om_backup_delete_confirm">Hapus cadangan: %1$d?\n\n%2$s</string>
-    <string name="om_backup_restore_self">OpenManager tidak dapat memulihkan dirinya sendiri: pemulihan menghentikan aplikasi terlebih dahulu.</string>
+    <string name="om_backup_restore_self">FM tidak dapat memulihkan dirinya sendiri: pemulihan menghentikan aplikasi terlebih dahulu.</string>
     <string name="om_job_hide">Sembunyikan</string>
     <string name="om_job_done_format">Selesai: %1$s</string>
     <string name="om_job_failed_format">Gagal: %1$s</string>
@@ -2962,7 +2962,7 @@
     <string name="om_usb_installing">Memasang %1$d dari %2$d: %3$s</string>
     <string name="om_usb_uploading">Menyalin %1$d dari %2$d: %3$s</string>
     <string name="settings_apk_installer_app_title">Pasang APK dengan</string>
-    <string name="settings_apk_installer_app_default">OpenManager (Shizuku, root, atau sistem)</string>
+    <string name="settings_apk_installer_app_default">FM (Shizuku, root, atau sistem)</string>
     <string name="om_apk_installer_app_missing_format">%1$s sudah tidak terpasang: memakai pemasang sistem</string>
     <string name="om_dhizuku_status_format">Dhizuku: %1$s</string>
     <string name="om_dhizuku_ready">siap</string>
@@ -2970,7 +2970,7 @@
     <string name="om_dhizuku_not_installed">tidak terpasang</string>
     <string name="om_dhizuku_not_active">tidak aktif (buka Dhizuku lalu aktifkan)</string>
     <string name="om_dhizuku_not_responding">tidak merespons</string>
-    <string name="om_dhizuku_not_authorized">OpenManager belum diizinkan</string>
+    <string name="om_dhizuku_not_authorized">FM belum diizinkan</string>
     <string name="om_dhizuku_installing_title">Memasang dengan Dhizuku…</string>
     <string name="om_dhizuku_failed_title">Dhizuku tidak dapat memasangnya</string>
     <string name="om_dhizuku_fallback_format">%1$s. Memakai pemasang biasa</string>
@@ -3058,29 +3058,29 @@
     <string name="om_shizuku_diag_installed">Shizuku terpasang</string>
     <string name="om_shizuku_diag_not_installed">Shizuku belum terpasang</string>
     <string name="om_shizuku_diag_sui">Layanan Shizuku ditemukan (Sui)</string>
-    <string name="om_shizuku_diag_setting_on">“Izin eksekusi Shizuku” aktif di OpenManager</string>
-    <string name="om_shizuku_diag_setting_off">“Izin eksekusi Shizuku” nonaktif di pengaturan OpenManager</string>
+    <string name="om_shizuku_diag_setting_on">“Izin eksekusi Shizuku” aktif di FM</string>
+    <string name="om_shizuku_diag_setting_off">“Izin eksekusi Shizuku” nonaktif di pengaturan FM</string>
     <string name="om_shizuku_diag_running">Layanan Shizuku sedang berjalan</string>
     <string name="om_shizuku_diag_not_running">Layanan Shizuku tidak berjalan</string>
-    <string name="om_shizuku_diag_old_format">Shizuku terlalu lama (API %1$d); OpenManager butuh 11 atau lebih baru</string>
+    <string name="om_shizuku_diag_old_format">Shizuku terlalu lama (API %1$d); FM butuh 11 atau lebih baru</string>
     <string name="om_shizuku_diag_version_format">Shizuku API %1$d</string>
-    <string name="om_shizuku_diag_permission_ok">OpenManager memiliki izin Shizuku</string>
-    <string name="om_shizuku_diag_permission_missing">OpenManager tidak memiliki izin Shizuku</string>
+    <string name="om_shizuku_diag_permission_ok">FM memiliki izin Shizuku</string>
+    <string name="om_shizuku_diag_permission_missing">FM tidak memiliki izin Shizuku</string>
     <string name="om_shizuku_diag_mode_format">Mode: %1$s</string>
     <string name="om_shizuku_diag_command_ok_format">Perintah uji berjalan lewat Shizuku (uid %1$s)</string>
     <string name="om_shizuku_diag_command_failed_format">Perintah uji gagal lewat Shizuku: %1$s</string>
     <string name="om_shizuku_diag_android_data_ok">Android/data dapat dibaca lewat Shizuku</string>
     <string name="om_shizuku_diag_android_data_no">Android/data tidak dapat dibaca lewat Shizuku di ponsel ini</string>
-    <string name="om_shizuku_diag_files_ok_format">OpenManager membaca berkas melalui Shizuku (%1$d folder di Android/data)</string>
-    <string name="om_shizuku_diag_files_failed_format">OpenManager tidak dapat membaca berkas melalui Shizuku: %1$s</string>
+    <string name="om_shizuku_diag_files_ok_format">FM membaca berkas melalui Shizuku (%1$d folder di Android/data)</string>
+    <string name="om_shizuku_diag_files_failed_format">FM tidak dapat membaca berkas melalui Shizuku: %1$s</string>
     <string name="om_shizuku_diag_adb_limits">Dalam mode adb, data pribadi aplikasi lain (/data/data) memerlukan root</string>
     <string name="om_shizuku_diag_how_to_fix">Cara memperbaikinya:</string>
     <string name="om_shizuku_diag_all_ok">Semua berfungsi. Jika suatu tindakan masih gagal, salin laporan ini dan kirim beserta langkah-langkahnya.</string>
     <string name="om_shizuku_diag_fix_install">Pasang Shizuku dari halaman resminya (GitHub atau Google Play), jalankan, lalu periksa lagi.</string>
-    <string name="om_shizuku_diag_fix_setting">Aktifkan dengan tombol di bawah; OpenManager lalu terhubung ke Shizuku.</string>
+    <string name="om_shizuku_diag_fix_setting">Aktifkan dengan tombol di bawah; FM lalu terhubung ke Shizuku.</string>
     <string name="om_shizuku_diag_fix_update">Perbarui Shizuku dari halaman resminya lalu jalankan lagi.</string>
     <string name="om_shizuku_diag_fix_grant">Ketuk tombol di bawah dan pilih Izinkan pada permintaan Shizuku.</string>
-    <string name="om_shizuku_diag_fix_denied">Izin pernah ditolak. Buka Shizuku &gt; Aplikasi yang diizinkan dan aktifkan OpenManager.</string>
+    <string name="om_shizuku_diag_fix_denied">Izin pernah ditolak. Buka Shizuku &gt; Aplikasi yang diizinkan dan aktifkan FM.</string>
     <string name="om_shizuku_diag_fix_command">Shizuku merespons tetapi tidak dapat menjalankan perintah. Hentikan dan jalankan lagi layanan di Shizuku (atau mulai ulang ponsel lalu jalankan lagi), kemudian periksa lagi.</string>
     <string name="om_shizuku_diag_fix_start_wireless">Jalankan dengan Debugging nirkabel (Wi‑Fi, tanpa komputer dan tanpa ponsel kedua):\n1. Opsi pengembang &gt; aktifkan Debugging nirkabel.\n2. Di Shizuku ketuk Pemasangan. Di Debugging nirkabel ketuk “Sambungkan perangkat dengan kode penyambungan” lalu ketik kodenya di notifikasi Shizuku.\n3. Kembali ke Shizuku dan ketuk Mulai.</string>
     <string name="om_shizuku_diag_fix_start_pc">Di Android 10 ke bawah Shizuku dijalankan dari komputer: di Shizuku buka “Mulai lewat komputer” &gt; Lihat perintah lalu jalankan dengan adb (debugging USB aktif). Dengan root, cukup ketuk Mulai di Shizuku.</string>

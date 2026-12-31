@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 <resources>
@@ -33,7 +33,7 @@
     <string name="om_fw_wifi_blocked">Wi-Fi diblokir</string>
     <string name="om_fw_mobile_allowed">Data seluler diizinkan</string>
     <string name="om_fw_mobile_blocked">Data seluler diblokir</string>
-    <string name="om_fw_protected_self">OpenManager tidak pernah diblokir oleh firewall-nya sendiri</string>
+    <string name="om_fw_protected_self">FM tidak pernah diblokir oleh firewall-nya sendiri</string>
     <string name="om_fw_protected_system">Ini layanan Android. Untuk mengubahnya, matikan “%1$s” di menu</string>
     <string name="om_fw_block_wifi_all">Blokir Wi-Fi untuk semua</string>
     <string name="om_fw_block_mobile_all">Blokir data seluler untuk semua</string>
@@ -50,7 +50,7 @@
     <string name="om_fw_kill_done">Koneksi ditutup: %1$d</string>
     <string name="om_fw_kill_none">Tidak ada koneksi yang terbuka</string>
     <string name="om_fw_kill_failed">Koneksi tidak dapat ditutup. Perlu root dan kernel yang mengizinkannya</string>
-    <string name="om_fw_vpn_label">Firewall OpenManager</string>
+    <string name="om_fw_vpn_label">Firewall FM</string>
     <string name="om_fw_vpn_notification">Aplikasi tanpa jaringan sekarang: %1$d</string>
     <string name="om_fw_empty">Tidak ada aplikasi di sini</string>
     <string name="om_net_title">Statistik jaringan</string>

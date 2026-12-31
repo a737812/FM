@@ -1,4 +1,4 @@
-//! om-sentinel: runs a program (a script's shell, a binary) as OpenManager's root sentinel.
+//! om-sentinel: runs a program (a script's shell, a binary) as FM's root sentinel.
 //!
 //!   om-sentinel [--dfroot] [--deadman] [--user-policy block|ask] [--guard-dir DIR] [--exempt DIR]...
 //!               [--stats FILE] [--log FILE] [--quiet] [--test-system DIR]... -- PROGRAM [ARGS...]
@@ -8,8 +8,8 @@
 //! the ways around the sentinel (io_uring, ptrace, writing another program's memory) are refused.
 //! Hiding the command does not help: the kernel tells the sentinel the real syscall and path.
 //! With --user-policy, deleting or overwriting any file that already exists (outside --exempt) follows
-//! the script's policy: block refuses it, ask lets OpenManager ask (through --guard-dir); both are
-//! written to OpenManager's Activity log. It needs no root: a program may trace its own children.
+//! the script's policy: block refuses it, ask lets FM ask (through --guard-dir); both are
+//! written to FM's Activity log. It needs no root: a program may trace its own children.
 //!
 //! With --app-guard (the one-tap protected launcher) the program may not run code hidden in memory,
 //! pose as a kernel thread, read or change other apps' private data, install itself to start at
@@ -234,7 +234,7 @@ fn main() {
         let mut ptrs: Vec<*const libc::c_char> = cargs.iter().map(|c| c.as_ptr()).collect();
         ptrs.push(std::ptr::null());
         unsafe { libc::execvp(ptrs[0], ptrs.as_ptr()) };
-        eprintln!("[OpenManager] {}: {}", program[0], std::io::Error::last_os_error());
+        eprintln!("[FM] {}: {}", program[0], std::io::Error::last_os_error());
         std::process::exit(127);
     }
     let log = log_path.and_then(|p| std::fs::OpenOptions::new().create(true).append(true).open(p).ok());

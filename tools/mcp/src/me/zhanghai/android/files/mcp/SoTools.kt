@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -141,7 +141,7 @@ class SoTools internal constructor(private val isReady: () -> Boolean, private v
     }
 
     companion object {
-        internal const val MISSING = "The plugin 'r2-decompiler' (radare2 + Ghidra) is not installed or is turned off: ask the person to install 'r2-decompiler' from the OpenManager Plugins Store. elf_info works without it"
+        internal const val MISSING = "The plugin 'r2-decompiler' (radare2 + Ghidra) is not installed or is turned off: ask the person to install 'r2-decompiler' from the FM Plugins Store. elf_info works without it"
         /** For the lists, without what goes around them. */
         private const val ROOM = McpResult.MAX_TEXT - 2_000
         private const val LIMIT = 200

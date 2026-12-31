@@ -670,7 +670,7 @@ int handle_tracee_event(Tracee *tracee, int tracee_status)
 					assert(!seccomp_after_ptrace_enter);
 					tracee->seccomp_already_handled_enter = false;
 					tracee->restart_how = PTRACE_SYSCALL;
-					/* OpenManager: the sysexit stage is still to come,
+					/* FM: the sysexit stage is still to come,
 					 * but the switch above took this stop for it and
 					 * forgot that.  The PTRACE_EVENT_CLONE|FORK|VFORK
 					 * stop in between then restarted the parent with

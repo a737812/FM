@@ -3,7 +3,7 @@
 # items and size of folders, side menu with a swipe, disk analysis and browser access with its chat.
 #   bash tools/basics-e2e.sh [app.apk]      screenshots and page answers in out/
 set -u
-PKG=com.y.om; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
+PKG=io.fm; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 APK=${1:-}; D=/storage/emulated/0/om46; PORT=18088; FAILED=0; mkdir -p out
 pass() { echo "PASS  $*"; }; fail() { echo "FAIL  $*"; FAILED=1; }
 shot() { adb exec-out screencap -p > "out/$1.png" 2>/dev/null; }
@@ -39,7 +39,7 @@ for p in READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE POST_NOTIFICATIONS; do adb
 read -r W H < <(adb shell wm size | tail -1 | grep -o '[0-9]*x[0-9]*' | tr 'x' ' ')
 adb shell settings put global hide_error_dialogs 1
 adb logcat -c 2>/dev/null
-adb shell "rm -rf $D /storage/emulated/0/Download/OpenManager; mkdir -p $D/big/deep/deeper $D/pictures $D/empty
+adb shell "rm -rf $D /storage/emulated/0/Download/FM; mkdir -p $D/big/deep/deeper $D/pictures $D/empty
 dd if=/dev/zero of=$D/big/movie.mp4 bs=1024 count=6144 2>/dev/null; dd if=/dev/zero of=$D/big/deep/deeper/song.mp3 bs=1024 count=2048 2>/dev/null
 dd if=/dev/zero of=$D/pictures/photo.jpg bs=1024 count=1024 2>/dev/null; echo hello > $D/note.txt"
 
@@ -105,7 +105,7 @@ print(next(iter(re.findall(r" text=\"([A-HJ-NP-Z2-9]{8})\"", open("out/ui.xml", 
         && pass "the chat needs the code" || fail "the chat answers without the code"
     web POST /api/chat --data-binary '<b>from the browser</b>' > out/chat-send.json
     printf 'file from the browser' | web PUT '/api/chat/up?n=..%2F..%2Fsent.txt' --data-binary @- > out/chat-file.json
-    [ "$(adb shell cat /storage/emulated/0/Download/OpenManager/sent.txt | tr -d '\r')" = "file from the browser" ] && pass "a file arrives, only in its folder" || fail "the file did not arrive"
+    [ "$(adb shell cat /storage/emulated/0/Download/FM/sent.txt | tr -d '\r')" = "file from the browser" ] && pass "a file arrives, only in its folder" || fail "the file did not arrive"
     scroll_to "Chat with the browser"; tap "Chat with the browser"; wait_for "from the browser" 15; shot chat
     has "<b>from the browser</b>" && pass "the message shows in the phone as it was written" || fail "the message does not show"
     has "sent.txt" && pass "the file shows in the phone" || fail "the file does not show"
@@ -134,5 +134,5 @@ else shot web; fail "the browser access does not start"; fi
 
 adb logcat -d 2>/dev/null > out/logcat.txt
 grep -A3 "FATAL EXCEPTION" out/logcat.txt | grep -q "$PKG" && { fail "the app crashed"; grep -A25 "FATAL EXCEPTION" out/logcat.txt | head -60; } || pass "no crashes"
-adb shell rm -rf $D /storage/emulated/0/Download/OpenManager
+adb shell rm -rf $D /storage/emulated/0/Download/FM
 [ $FAILED = 0 ] && echo "ALL PASSED" || { echo "SOME FAILED"; exit 1; }

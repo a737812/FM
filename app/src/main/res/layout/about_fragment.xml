@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -337,7 +337,7 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Card 2: Author of OpenManager (Uamo11) -->
+                <!-- Card 2: Author of FM (a737812) -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardAuthor"
                     android:layout_width="match_parent"
@@ -665,7 +665,7 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Material Files, the project OpenManager started from: one discreet line (its full
+                <!-- Material Files, the project FM started from: one discreet line (its full
                      notice is in Licenses). -->
                 <TextView
                     android:id="@+id/baseProjectNote"

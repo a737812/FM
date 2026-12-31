@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -38,34 +38,34 @@ class UpdateCheckerLogicTest {
     @Test
     fun testSelectAssetForDebugAndReleaseChannels() {
         val assets = listOf(
-            ReleaseAsset("OpenManager-v1.9.51-release.apk", 36622438L, "https://github.com/uamo11/OpenManager/releases/download/v1.9.51/OpenManager-v1.9.51-release.apk"),
-            ReleaseAsset("OpenManager-v1.9.51-debug.apk", 36879410L, "https://github.com/uamo11/OpenManager/releases/download/v1.9.51/OpenManager-v1.9.51-debug.apk")
+            ReleaseAsset("FM-v1.9.51-release.apk", 36622438L, "https://github.com/a737812/FM/releases/download/v1.9.51/FM-v1.9.51-release.apk"),
+            ReleaseAsset("FM-v1.9.51-debug.apk", 36879410L, "https://github.com/a737812/FM/releases/download/v1.9.51/FM-v1.9.51-debug.apk")
         )
 
         // Debug build must pick debug APK
         val debugAsset = UpdateChecker.selectAssetForDevice(assets, isDebug = true)
         assertNotNull(debugAsset)
-        assertEquals("OpenManager-v1.9.51-debug.apk", debugAsset!!.name)
+        assertEquals("FM-v1.9.51-debug.apk", debugAsset!!.name)
 
         // Release build must pick release APK
         val releaseAsset = UpdateChecker.selectAssetForDevice(assets, isDebug = false)
         assertNotNull(releaseAsset)
-        assertEquals("OpenManager-v1.9.51-release.apk", releaseAsset!!.name)
+        assertEquals("FM-v1.9.51-release.apk", releaseAsset!!.name)
     }
 
     @Test
     fun testSelectAssetFallbackWhenOnlySingleApkPresent() {
         val assets = listOf(
-            ReleaseAsset("OpenManager-v1.9.51-universal.apk", 35000000L, "https://github.com/uamo11/OpenManager/releases/download/v1.9.51/OpenManager-v1.9.51-universal.apk")
+            ReleaseAsset("FM-v1.9.51-universal.apk", 35000000L, "https://github.com/a737812/FM/releases/download/v1.9.51/FM-v1.9.51-universal.apk")
         )
 
         val debugAsset = UpdateChecker.selectAssetForDevice(assets, isDebug = true)
         assertNotNull(debugAsset)
-        assertEquals("OpenManager-v1.9.51-universal.apk", debugAsset!!.name)
+        assertEquals("FM-v1.9.51-universal.apk", debugAsset!!.name)
 
         val releaseAsset = UpdateChecker.selectAssetForDevice(assets, isDebug = false)
         assertNotNull(releaseAsset)
-        assertEquals("OpenManager-v1.9.51-universal.apk", releaseAsset!!.name)
+        assertEquals("FM-v1.9.51-universal.apk", releaseAsset!!.name)
     }
 
     @Test
@@ -78,19 +78,19 @@ class UpdateCheckerLogicTest {
         val mockJson = """
             {
               "tag_name": "v1.9.51",
-              "name": "OpenManager v1.9.51: Update System",
-              "html_url": "https://github.com/uamo11/OpenManager/releases/tag/v1.9.51",
+              "name": "FM v1.9.51: Update System",
+              "html_url": "https://github.com/a737812/FM/releases/tag/v1.9.51",
               "body": "- Added in-app updater\n- Added auto-check switch",
               "assets": [
                 {
-                  "name": "OpenManager-v1.9.51-debug.apk",
+                  "name": "FM-v1.9.51-debug.apk",
                   "size": 36879410,
-                  "browser_download_url": "https://github.com/uamo11/OpenManager/releases/download/v1.9.51/OpenManager-v1.9.51-debug.apk"
+                  "browser_download_url": "https://github.com/a737812/FM/releases/download/v1.9.51/FM-v1.9.51-debug.apk"
                 },
                 {
-                  "name": "OpenManager-v1.9.51-release.apk",
+                  "name": "FM-v1.9.51-release.apk",
                   "size": 36622438,
-                  "browser_download_url": "https://github.com/uamo11/OpenManager/releases/download/v1.9.51/OpenManager-v1.9.51-release.apk"
+                  "browser_download_url": "https://github.com/a737812/FM/releases/download/v1.9.51/FM-v1.9.51-release.apk"
                 }
               ]
             }
@@ -101,14 +101,14 @@ class UpdateCheckerLogicTest {
         assertNotNull(releaseInfo)
         assertEquals("v1.9.51", releaseInfo!!.tagName)
         assertEquals("1.9.51", releaseInfo.version)
-        assertEquals("OpenManager-v1.9.51-release.apk", releaseInfo.targetAsset.name)
+        assertEquals("FM-v1.9.51-release.apk", releaseInfo.targetAsset.name)
         assertEquals(36622438L, releaseInfo.targetAsset.size)
         assertFalse(releaseInfo.isDebugChannel)
 
         // Test Debug parsing
         val debugInfo = UpdateChecker.parseReleaseJson(mockJson, isDebug = true)
         assertNotNull(debugInfo)
-        assertEquals("OpenManager-v1.9.51-debug.apk", debugInfo!!.targetAsset.name)
+        assertEquals("FM-v1.9.51-debug.apk", debugInfo!!.targetAsset.name)
         assertEquals(36879410L, debugInfo.targetAsset.size)
         assertTrue(debugInfo.isDebugChannel)
     }
@@ -119,26 +119,26 @@ class UpdateCheckerLogicTest {
             [
               {
                 "tag_name": "v1.9.59",
-                "name": "OpenManager v1.9.59",
+                "name": "FM v1.9.59",
                 "body": "Fixed insets and latency",
                 "assets": [
-                  { "name": "OpenManager-v1.9.59-release.apk", "size": 30000000, "browser_download_url": "https://example.com/v1.9.59.apk" }
+                  { "name": "FM-v1.9.59-release.apk", "size": 30000000, "browser_download_url": "https://example.com/v1.9.59.apk" }
                 ]
               },
               {
                 "tag_name": "v1.9.65",
-                "name": "OpenManager v1.9.65",
+                "name": "FM v1.9.65",
                 "body": "Added DOCX reader",
                 "assets": [
-                  { "name": "OpenManager-v1.9.65-release.apk", "size": 31000000, "browser_download_url": "https://example.com/v1.9.65.apk" }
+                  { "name": "FM-v1.9.65-release.apk", "size": 31000000, "browser_download_url": "https://example.com/v1.9.65.apk" }
                 ]
               },
               {
                 "tag_name": "v1.9.60",
-                "name": "OpenManager v1.9.60",
+                "name": "FM v1.9.60",
                 "body": "Fixed update dialog buttons",
                 "assets": [
-                  { "name": "OpenManager-v1.9.60-release.apk", "size": 30500000, "browser_download_url": "https://example.com/v1.9.60.apk" }
+                  { "name": "FM-v1.9.60-release.apk", "size": 30500000, "browser_download_url": "https://example.com/v1.9.60.apk" }
                 ]
               }
             ]
@@ -149,7 +149,7 @@ class UpdateCheckerLogicTest {
         // Must choose 1.9.65 as highest version regardless of order in list!
         assertEquals("1.9.65", parsed!!.version)
         assertEquals("v1.9.65", parsed.tagName)
-        assertEquals("OpenManager-v1.9.65-release.apk", parsed.targetAsset.name)
+        assertEquals("FM-v1.9.65-release.apk", parsed.targetAsset.name)
 
         // Must show ONLY the notes of the latest release (1.9.65), never old releases!
         assertTrue(parsed.body.contains("Added DOCX reader"))
@@ -164,14 +164,14 @@ class UpdateCheckerLogicTest {
             <feed xmlns="http://www.w3.org/2005/Atom">
               <entry>
                 <id>tag:github.com,2008:Repository/1438677536/v1.9.65</id>
-                <title>OpenManager v1.9.65: DOCX Reader</title>
-                <link rel="alternate" type="text/html" href="https://github.com/uamo11/OpenManager/releases/tag/v1.9.65"/>
+                <title>FM v1.9.65: DOCX Reader</title>
+                <link rel="alternate" type="text/html" href="https://github.com/a737812/FM/releases/tag/v1.9.65"/>
                 <content type="html">&lt;h1&gt;Word Reader&lt;/h1&gt;&lt;p&gt;Added DOCX support&lt;/p&gt;</content>
               </entry>
               <entry>
                 <id>tag:github.com,2008:Repository/1438677536/v1.9.64</id>
-                <title>OpenManager v1.9.64: PDF Reader</title>
-                <link rel="alternate" type="text/html" href="https://github.com/uamo11/OpenManager/releases/tag/v1.9.64"/>
+                <title>FM v1.9.64: PDF Reader</title>
+                <link rel="alternate" type="text/html" href="https://github.com/a737812/FM/releases/tag/v1.9.64"/>
                 <content type="html">&lt;h1&gt;PDF Reader&lt;/h1&gt;&lt;p&gt;Added PDF viewer&lt;/p&gt;</content>
               </entry>
             </feed>
@@ -181,8 +181,8 @@ class UpdateCheckerLogicTest {
         assertNotNull(parsed)
         assertEquals("1.9.65", parsed!!.version)
         assertEquals("v1.9.65", parsed.tagName)
-        assertEquals("OpenManager-v1.9.65-release.apk", parsed.targetAsset.name)
-        assertTrue(parsed.targetAsset.downloadUrl.contains("v1.9.65/OpenManager-v1.9.65-release.apk"))
+        assertEquals("FM-v1.9.65-release.apk", parsed.targetAsset.name)
+        assertTrue(parsed.targetAsset.downloadUrl.contains("v1.9.65/FM-v1.9.65-release.apk"))
         assertTrue(parsed.body.contains("Word Reader") || parsed.body.contains("DOCX support"))
         assertFalse(parsed.body.contains("PDF Reader"))
         assertFalse(parsed.body.contains("PDF viewer"))
@@ -197,13 +197,13 @@ class UpdateCheckerLogicTest {
               <entry>
                 <id>tag:github.com,2008:Repository/1438677536/v3.0.4</id>
                 <title>v3.0.4</title>
-                <link rel="alternate" type="text/html" href="https://github.com/uamo11/OpenManager/releases/tag/v3.0.4"/>
+                <link rel="alternate" type="text/html" href="https://github.com/a737812/FM/releases/tag/v3.0.4"/>
                 <content type="html"></content>
               </entry>
               <entry>
                 <id>tag:github.com,2008:Repository/1438677536/v3.0.3</id>
-                <title>OpenManager v3.0.3</title>
-                <link rel="alternate" type="text/html" href="https://github.com/uamo11/OpenManager/releases/tag/v3.0.3"/>
+                <title>FM v3.0.3</title>
+                <link rel="alternate" type="text/html" href="https://github.com/a737812/FM/releases/tag/v3.0.3"/>
                 <content type="html">&lt;p&gt;Uninstall&lt;/p&gt;</content>
               </entry>
             </feed>
@@ -212,7 +212,7 @@ class UpdateCheckerLogicTest {
             it.version != "3.0.4"
         }
         assertEquals("3.0.3", published!!.version)
-        assertTrue(published.targetAsset.downloadUrl.endsWith("v3.0.3/OpenManager-v3.0.3-release.apk"))
+        assertTrue(published.targetAsset.downloadUrl.endsWith("v3.0.3/FM-v3.0.3-release.apk"))
         assertNull(UpdateChecker.parseReleaseAtomFeed(atom, isDebug = false, currentVersion = "3.0.2") { false })
         // Without the check (tests, old behavior) the newest tag wins.
         assertEquals("3.0.4", UpdateChecker.parseReleaseAtomFeed(atom, isDebug = false, currentVersion = "3.0.2")!!.version)
@@ -221,7 +221,7 @@ class UpdateCheckerLogicTest {
     @Test
     fun testCleanReleaseNotesStripsOldReleasesAndMarkdownClutter() {
         val rawNotes = """
-            # OpenManager v1.9.67: UI Scale and Inset Fixes
+            # FM v1.9.67: UI Scale and Inset Fixes
 
             ### 📐 Insets
             - **Navigation Bar**:
@@ -230,13 +230,13 @@ class UpdateCheckerLogicTest {
 
             ---
 
-            # OpenManager v1.9.66: Old Update
+            # FM v1.9.66: Old Update
             - Old feature from previous release
         """.trimIndent()
 
         val clean = UpdateChecker.cleanReleaseNotes(rawNotes)
         // Redundant top title stripped
-        assertFalse(clean.contains("# OpenManager v1.9.67"))
+        assertFalse(clean.contains("# FM v1.9.67"))
         // Markdown headings converted
         assertTrue(clean.contains("📐 Insets:"))
         // Bold stripped
@@ -248,7 +248,7 @@ class UpdateCheckerLogicTest {
         // Sub-bullets formatted
         assertTrue(clean.contains("   ▫ Automatically insets"))
         // Old release (v1.9.66) completely excluded!
-        assertFalse(clean.contains("OpenManager v1.9.66"))
+        assertFalse(clean.contains("FM v1.9.66"))
         assertFalse(clean.contains("Old feature"))
     }
 
@@ -342,7 +342,7 @@ class UpdateCheckerLogicTest {
     }
 
     @Test
-    fun updatesGoToThePlatformInstallerNotToOpenManager() {
+    fun updatesGoToThePlatformInstallerNotToFM() {
         assertEquals(
             "com.google.android.packageinstaller",
             UpdateChecker.pickInstaller(listOf("com.other.apkviewer", "com.google.android.packageinstaller"))

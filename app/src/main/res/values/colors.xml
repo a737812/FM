@@ -49,4 +49,9 @@
     <color name="file_parent_directory_badge_bg">#FFF3D6</color>
     <color name="file_parent_directory_folder_fill">#F59E0B</color>
     <color name="file_parent_directory_arrow_fill">#FFFFFF</color>
+
+    <!-- FM launcher icon background, sampled from the original FM icon artwork. -->
+    <color name="fm_icon_background">#2B6CF6</color>
+    <!-- FM brand accent. -->
+    <color name="fm_brand_blue">#2B6CF6</color>
 </resources>

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -21,7 +21,7 @@ class McpSoToolsTest {
     private val asked = ArrayList<List<String>>()
 
     private val tools = SoTools({ isInstalled }) { call ->
-        if (call.string("path").startsWith("/data/data/")) throw McpToolException("The private folder of OpenManager is not available")
+        if (call.string("path").startsWith("/data/data/")) throw McpToolException("The private folder of FM is not available")
         R2Session(call.string("path"), { arguments, _ -> asked += arguments; answer }) { closed++ }
     }.tools
     private val protocol = McpProtocol("1", "", tools, emptyList(), { _, _, _ -> true }) { _, _, _, _ -> }
@@ -91,7 +91,7 @@ class McpSoToolsTest {
         for (tool in tools) {
             val answer = if ("target" in tool.schema.properties.map { it.name }) call(tool.name, "target" to "main") else call(tool.name)
             assertTrue(tool.name, answer.isError())
-            assertTrue(answer.text(), "install 'r2-decompiler' from the OpenManager Plugins Store" in answer.text())
+            assertTrue(answer.text(), "install 'r2-decompiler' from the FM Plugins Store" in answer.text())
         }
         assertTrue(asked.isEmpty())
     }
@@ -129,7 +129,7 @@ class McpSoToolsTest {
         val before = asked.size
         assertTrue(call("so_decompile", "target" to "main; !id").run { isError() && "The target must be" in text() })
         assertTrue(call("so_functions", "filter" to "--limit").run { isError() && "The filter must be" in text() })
-        assertTrue(call("so_info", "path" to "/data/data/com.y.om/x.so").run { isError() && "private folder" in text() })
+        assertTrue(call("so_info", "path" to "/data/data/io.fm/x.so").run { isError() && "private folder" in text() })
         assertEquals(before, asked.size)
     }
 

@@ -1,4 +1,4 @@
-// OpenManager website: language, pickers that swap a screenshot, menu, reveal on scroll and the
+// FM website: language, pickers that swap a screenshot, menu, reveal on scroll and the
 // screenshot viewer. No scroll handlers, no animation loops: after load, nothing runs unless you
 // tap something or a section comes into view.
 (() => {
@@ -32,38 +32,40 @@
   // Promo video: Spanish for Spanish, English for every other language; portrait on a phone held
   // upright. Only the poster loads with the page: the player is made on the first tap.
   const vid = document.getElementById("vid");
-  const vidImg = vid.querySelector("img");
-  const vidPlay = vid.querySelector(".play");
-  const vidSeg = document.getElementById("vidFmt");
-  const vidDl = document.getElementById("vidDl");
-  let vidLang = current === "es" ? "es" : "en";
-  let vidFmt = matchMedia("(max-width: 600px) and (orientation: portrait)").matches ? "9x16" : "16x9";
-  function showVideo() {
-    const name = vidLang + "-" + vidFmt;
-    const poster = root + "video/poster-" + name + ".webp";
-    const tall = vidFmt === "9x16";
-    const player = vid.querySelector("video");
-    if (player) {
-      player.pause();
-      player.removeAttribute("src");
-      player.load();
-      player.remove();
+  if (vid) {
+    const vidImg = vid.querySelector("img");
+    const vidPlay = vid.querySelector(".play");
+    const vidSeg = document.getElementById("vidFmt");
+    const vidDl = document.getElementById("vidDl");
+    let vidLang = current === "es" ? "es" : "en";
+    let vidFmt = matchMedia("(max-width: 600px) and (orientation: portrait)").matches ? "9x16" : "16x9";
+    function showVideo() {
+      const name = vidLang + "-" + vidFmt;
+      const poster = root + "video/poster-" + name + ".webp";
+      const tall = vidFmt === "9x16";
+      const player = vid.querySelector("video");
+      if (player) {
+        player.pause();
+        player.removeAttribute("src");
+        player.load();
+        player.remove();
+      }
+      vid.classList.toggle("tall", tall);
+      vidImg.width = tall ? 540 : 1280;
+      vidImg.height = tall ? 960 : 720;
+      if (vidImg.getAttribute("src") !== poster) vidImg.src = poster;
+      vidImg.hidden = false;
+      vidPlay.hidden = false;
+      vidDl.href = root + "video/FM-promo-" + name + ".mp4";
+      for (const b of vidSeg.querySelectorAll("[data-fmt]")) b.setAttribute("aria-selected", String(b.dataset.fmt === vidFmt));
+      placePill(vidSeg);
     }
-    vid.classList.toggle("tall", tall);
-    vidImg.width = tall ? 540 : 1280;
-    vidImg.height = tall ? 960 : 720;
-    if (vidImg.getAttribute("src") !== poster) vidImg.src = poster;
-    vidImg.hidden = false;
-    vidPlay.hidden = false;
-    vidDl.href = root + "video/OpenManager-promo-" + name + ".mp4";
-    for (const b of vidSeg.querySelectorAll("[data-fmt]")) b.setAttribute("aria-selected", String(b.dataset.fmt === vidFmt));
-    placePill(vidSeg);
+    function videoLang(lang) {
+      const l = lang === "es" ? "es" : "en";
+      if (l === vidLang) return;
+      vidLang = l;
+      showVideo();
   }
-  function videoLang(lang) {
-    const l = lang === "es" ? "es" : "en";
-    if (l === vidLang) return;
-    vidLang = l;
-    showVideo();
   }
   vidPlay.addEventListener("click", () => {
     const player = document.createElement("video");
@@ -130,7 +132,7 @@
     html.dir = lang === "ar" ? "rtl" : "ltr";
     langBtn.querySelector(".flag use").setAttribute("href", item.querySelector("use").getAttribute("href"));
     for (const i of langItems) i.setAttribute("aria-checked", String(i === item));
-    videoLang(lang);
+    if (vid) videoLang(lang);
     showAppIn(html.lang);
     placeAll();
   }
@@ -429,7 +431,7 @@
     if (cached && Date.now() - cached.t < 3600000) {
       showRelease(cached);
     } else {
-      fetch("https://api.github.com/repos/uamo11/OpenManager/releases/latest")
+      fetch("https://api.github.com/repos/a737812/FM/releases/latest")
         .then((r) => (r.ok ? r.json() : null))
         .then((j) => {
           if (!j || !j.tag_name) return;

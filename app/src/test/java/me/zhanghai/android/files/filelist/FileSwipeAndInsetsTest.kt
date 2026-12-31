@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -311,7 +311,7 @@ class FileSwipeAndInsetsTest {
     }
 
     @Test
-    fun theExplorerForAnotherAppDoesNotCloseWhatIsOpenInOpenManager() {
+    fun theExplorerForAnotherAppDoesNotCloseWhatIsOpenInFM() {
         val flags = ExternalOpenTask.explorerFlags(enabled = true, fromOtherApp = true)
         assertNotEquals(0, flags and Intent.FLAG_ACTIVITY_NEW_TASK)
         assertEquals(0, flags and (Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK))

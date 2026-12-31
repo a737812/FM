@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -16,7 +16,7 @@
     <string name="om_web_hotspot_summary">Нет Wi-Fi поблизости? Создайте сеть без интернета, к которой подключится другое устройство.</string>
     <string name="om_web_hotspot_explanation">Android создаст сеть Wi-Fi без интернета со своим именем и паролем. На некоторых телефонах Wi-Fi при этом отключается. Она выключится, когда доступ из браузера будет остановлен.</string>
     <string name="om_web_hotspot_permission_nearby">Для этого Android запросит разрешение на устройства поблизости.</string>
-    <string name="om_web_hotspot_permission_location">Для этого данная версия Android запросит доступ к местоположению. OpenManager не читает и не сохраняет ваше местоположение.</string>
+    <string name="om_web_hotspot_permission_location">Для этого данная версия Android запросит доступ к местоположению. FM не читает и не сохраняет ваше местоположение.</string>
     <string name="om_web_hotspot_denied">Без разрешения Android не позволит приложению создать точку доступа. Можно включить её в настройках телефона.</string>
     <string name="om_web_hotspot_location_off">Эта версия Android создаёт точку доступа только при включённом местоположении. Включите его и повторите попытку.</string>
     <string name="om_web_hotspot_open_settings">Открыть настройки</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -17,7 +17,7 @@
             android:minHeight="?attr/actionBarSize"
         android:background="#2C2C2C"
         android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
-        app:popupTheme="@style/ThemeOverlay.OpenManager.DarkPopup"
+        app:popupTheme="@style/ThemeOverlay.FM.DarkPopup"
         app:titleTextColor="#FFFFFF"
         app:subtitleTextColor="#AAAAAA"
         app:navigationIcon="@drawable/arrow_back_icon_white_24dp"

@@ -79,12 +79,12 @@ open_editor $FOLDER/300k.txt
 long_press $x $((top + 30)) && tap_menu "Select all" && copied "a whole text of 300 000 characters" 280000 310000 ||
     fail "no menu for a whole long text"
 
-adb shell am start -W -S -n com.y.om/me.zhanghai.android.files.settings.SettingsActivity --es DEMO_PERF_MODE on >/dev/null
+adb shell am start -W -S -n io.fm/me.zhanghai.android.files.settings.SettingsActivity --es DEMO_PERF_MODE on >/dev/null
 sleep 2
 open_editor $FOLDER/words.txt
 long_press $x $((top + 30)) && copied "a word in Ultra Performance mode" 16 18 || fail "no menu in Ultra Performance mode"
 
-adb shell am force-stop com.y.om
+adb shell am force-stop io.fm
 adb shell rm -rf $FOLDER
 rm -f "$UI" /tmp/100k.txt /tmp/300k.txt /tmp/line.json
 exit $FAILED

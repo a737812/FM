@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -16,7 +16,7 @@
     <string name="om_web_hotspot_summary">Sem Wi-Fi por perto? Crie uma rede sem internet para o outro dispositivo entrar.</string>
     <string name="om_web_hotspot_explanation">O Android cria uma rede Wi-Fi sem internet, com nome e senha próprios. Em alguns celulares o Wi-Fi se desconecta enquanto ela está ativa. Ela é desligada quando o acesso pelo navegador para.</string>
     <string name="om_web_hotspot_permission_nearby">Para isso, o Android pede a permissão de dispositivos próximos.</string>
-    <string name="om_web_hotspot_permission_location">Para isso, esta versão do Android pede a permissão de localização. O OpenManager não lê nem guarda sua localização.</string>
+    <string name="om_web_hotspot_permission_location">Para isso, esta versão do Android pede a permissão de localização. O FM não lê nem guarda sua localização.</string>
     <string name="om_web_hotspot_denied">Sem a permissão, o Android não deixa o app criar um ponto de acesso. Você ainda pode ativar o das configurações do celular.</string>
     <string name="om_web_hotspot_location_off">Esta versão do Android só cria o ponto de acesso com a localização ativada. Ative-a e tente de novo.</string>
     <string name="om_web_hotspot_open_settings">Abrir configurações</string>

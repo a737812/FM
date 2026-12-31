@@ -2,7 +2,7 @@
 name = "om-box"
 version = "0.1.0"
 edition = "2021"
-description = "OpenManager multi-call tools for the terminal (ls, cat, head, tail, find, grep, stat, sha256sum, xxd, tar, zstd, base64): same behaviour on every Android, no root, no extra APK."
+description = "FM multi-call tools for the terminal (ls, cat, head, tail, find, grep, stat, sha256sum, xxd, tar, zstd, base64): same behaviour on every Android, no root, no extra APK."
 publish = false
 
 [lib]

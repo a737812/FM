@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -9,7 +9,7 @@ import java.util.Locale
 
 /** What the person reads, in the languages of the app: English, Spanish, Chinese, Russian, Portuguese, Indonesian and Vietnamese. */
 internal enum class Texts(private vararg val texts: String) {
-    ABOUT("Lets an AI assistant that you choose (Claude Code, OpenCode…) work with this phone through OpenManager. Add it below, choose what it can do, and turn it on.", "Permite que un asistente de IA que tú elijas (Claude Code, OpenCode…) trabaje con este teléfono a través de OpenManager. Añádelo abajo, elige qué puede hacer y enciéndelo.", "让你选择的 AI 助手（Claude Code、OpenCode……）通过 OpenManager 操作此手机。在下方添加它，选择它能做什么，然后开启。", "Позволяет выбранному вами ИИ-ассистенту (Claude Code, OpenCode…) работать с этим телефоном через OpenManager. Добавьте его ниже, выберите, что ему можно, и включите.", "Permite que um assistente de IA que você escolher (Claude Code, OpenCode…) trabalhe com este telefone pelo OpenManager. Adicione-o abaixo, escolha o que ele pode fazer e ligue.", "Memungkinkan asisten AI pilihan Anda (Claude Code, OpenCode…) bekerja dengan ponsel ini lewat OpenManager. Tambahkan di bawah, pilih apa yang boleh dilakukan, lalu nyalakan.", "Cho phép trợ lý AI bạn chọn (Claude Code, OpenCode…) làm việc với điện thoại này qua OpenManager. Thêm nó bên dưới, chọn những gì được phép, rồi bật."),
+    ABOUT("Lets an AI assistant that you choose (Claude Code, OpenCode…) work with this phone through FM. Add it below, choose what it can do, and turn it on.", "Permite que un asistente de IA que tú elijas (Claude Code, OpenCode…) trabaje con este teléfono a través de FM. Añádelo abajo, elige qué puede hacer y enciéndelo.", "让你选择的 AI 助手（Claude Code、OpenCode……）通过 FM 操作此手机。在下方添加它，选择它能做什么，然后开启。", "Позволяет выбранному вами ИИ-ассистенту (Claude Code, OpenCode…) работать с этим телефоном через FM. Добавьте его ниже, выберите, что ему можно, и включите.", "Permite que um assistente de IA que você escolher (Claude Code, OpenCode…) trabalhe com este telefone pelo FM. Adicione-o abaixo, escolha o que ele pode fazer e ligue.", "Memungkinkan asisten AI pilihan Anda (Claude Code, OpenCode…) bekerja dengan ponsel ini lewat FM. Tambahkan di bawah, pilih apa yang boleh dilakukan, lalu nyalakan.", "Cho phép trợ lý AI bạn chọn (Claude Code, OpenCode…) làm việc với điện thoại này qua FM. Thêm nó bên dưới, chọn những gì được phép, rồi bật."),
     ON("On", "Encendido", "已开启", "Включено", "Ligado", "Menyala", "Đang bật"),
     OFF("Off", "Apagado", "已关闭", "Выключено", "Desligado", "Mati", "Đang tắt"),
     STARTING("Starting…", "Iniciando…", "正在启动…", "Запуск…", "Iniciando…", "Memulai…", "Đang khởi động…"),
@@ -57,7 +57,7 @@ internal enum class Texts(private vararg val texts: String) {
     DATA("Bytes and databases", "Bytes y bases de datos", "字节和数据库", "Байты и базы данных", "Bytes e bancos de dados", "Byte dan basis data", "Byte và cơ sở dữ liệu"),
     DATA_D("Hexadecimal, native libraries and SQLite", "Hexadecimal, librerías nativas y SQLite", "十六进制、原生库和 SQLite", "Hex, нативные библиотеки и SQLite", "Hexadecimal, bibliotecas nativas e SQLite", "Heksadesimal, pustaka native, dan SQLite", "Hex, thư viện native và SQLite"),
     TERMINAL("Terminal", "Terminal", "终端", "Терминал", "Terminal", "Terminal", "Terminal"),
-    TERMINAL_D("Any command: with it, it can do all that OpenManager can", "Cualquier comando: con ella puede hacer todo lo que puede OpenManager", "任何命令：有了它就能做 OpenManager 能做的一切", "Любые команды: с ним можно всё, что может OpenManager", "Qualquer comando: com ele pode fazer tudo o que o OpenManager pode", "Perintah apa pun: bisa melakukan semua yang bisa dilakukan OpenManager", "Mọi lệnh: làm được mọi thứ OpenManager làm được"),
+    TERMINAL_D("Any command: with it, it can do all that FM can", "Cualquier comando: con ella puede hacer todo lo que puede FM", "任何命令：有了它就能做 FM 能做的一切", "Любые команды: с ним можно всё, что может FM", "Qualquer comando: com ele pode fazer tudo o que o FM pode", "Perintah apa pun: bisa melakukan semua yang bisa dilakukan FM", "Mọi lệnh: làm được mọi thứ FM làm được"),
     SYSTEM("System", "Sistema", "系统", "Система", "Sistema", "Sistem", "Hệ thống"),
     SYSTEM_D("Processes, settings, log and screen captures", "Procesos, ajustes, registro y capturas de pantalla", "进程、设置、日志和屏幕截图", "Процессы, настройки, журнал и снимки экрана", "Processos, configurações, registro e capturas de tela", "Proses, setelan, log, dan tangkapan layar", "Tiến trình, cài đặt, nhật ký và ảnh màn hình"),
     NETWORK("Network", "Red", "网络", "Сеть", "Rede", "Jaringan", "Mạng"),

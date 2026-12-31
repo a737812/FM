@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * Syscall & Root Diagnostic Probe (C Implementation)
  */
 
@@ -165,7 +165,7 @@ void print_syscall_probe_result(const SyscallProbeResult* res) {
     if (!res) return;
 
     printf("\n=======================================================\n");
-    printf("   OpenManager Low-Level Syscall & Kernel Diagnostic   \n");
+    printf("   FM Low-Level Syscall & Kernel Diagnostic   \n");
     printf("=======================================================\n");
     printf(" [Process Credentials (via direct syscall)]\n");
     printf("   - PID  : %d | PPID: %d\n", res->pid, res->ppid);

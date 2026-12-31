@@ -1,11 +1,11 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 package androidx.media3.decoder.av1;
 
 /**
- * OpenManager: decides how many AV1 frames that nothing depends on to leave undecoded when the
+ * FM: decides how many AV1 frames that nothing depends on to leave undecoded when the
  * processor cannot decode every frame in time (4K60 on a phone without AV1 hardware).
  *
  * <p>Skipping none wastes work: frames are decoded late and then dropped (a Galaxy A07 decoded 35

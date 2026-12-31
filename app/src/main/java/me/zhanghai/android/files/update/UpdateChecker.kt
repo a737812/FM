@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -91,7 +91,7 @@ data class ReleaseInfo(
 )
 
 object UpdateChecker {
-    const val GITHUB_REPO = "uamo11/OpenManager"
+    const val GITHUB_REPO = "a737812/FM"
     const val GITHUB_RELEASES_LIST_URL = "https://api.github.com/repos/$GITHUB_REPO/releases?per_page=20"
     const val GITHUB_LATEST_RELEASE_URL = "https://api.github.com/repos/$GITHUB_REPO/releases/latest"
     const val GITHUB_RELEASES_ATOM_URL = "https://github.com/$GITHUB_REPO/releases.atom"
@@ -109,7 +109,7 @@ object UpdateChecker {
     private const val MIN_CLEANUP_AGE_MS = 15_000L
     private const val STALE_TMP_AGE_MS = 3_600_000L
     private const val DOWNLOAD_BUFFER_SIZE = 65_536
-    private val UPDATE_APK_NAME_REGEX = Regex("(?i)^OpenManager-v([0-9][0-9.]*).*\\.apk$")
+    private val UPDATE_APK_NAME_REGEX = Regex("(?i)^FM-v([0-9][0-9.]*).*\\.apk$")
 
     private class DownloadProgress(
         val downloaded: Long, val total: Long, val speed: Long = 0L,
@@ -250,7 +250,7 @@ object UpdateChecker {
                 conn.instanceFollowRedirects = false
                 conn.connectTimeout = 15000
                 conn.readTimeout = 15000
-                conn.setRequestProperty("User-Agent", "OpenManager-Android/${BuildConfig.VERSION_NAME}")
+                conn.setRequestProperty("User-Agent", "FM-Android/${BuildConfig.VERSION_NAME}")
                 conn.responseCode in 200..399
             } finally {
                 conn.disconnect()
@@ -484,7 +484,7 @@ object UpdateChecker {
             val tagName = root.optString("tag_name")
             if (tagName.isNullOrEmpty()) return parseReleaseJsonFallback(jsonString, isDebug)
             val version = tagName.removePrefix("v").removePrefix("V").trim()
-            val name = root.optString("name", "OpenManager $tagName")
+            val name = root.optString("name", "FM $tagName")
             val rawBody = root.optString("body", "")
             val body = cleanReleaseNotes(rawBody)
             val htmlUrl = root.optString("html_url", "https://github.com/$GITHUB_REPO/releases/tag/$tagName")
@@ -504,7 +504,7 @@ object UpdateChecker {
             }
             val targetAsset = selectAssetForDevice(assets, isDebug) ?: run {
                 val channelSuffix = if (isDebug) "debug" else "release"
-                val fallbackName = "OpenManager-$tagName-$channelSuffix.apk"
+                val fallbackName = "FM-$tagName-$channelSuffix.apk"
                 val fallbackUrl = "https://github.com/$GITHUB_REPO/releases/download/$tagName/$fallbackName"
                 ReleaseAsset(fallbackName, 0L, fallbackUrl)
             }
@@ -538,7 +538,7 @@ object UpdateChecker {
                 val tagName = obj.optString("tag_name")
                 if (tagName.isNullOrEmpty()) continue
                 val version = tagName.removePrefix("v").removePrefix("V").trim()
-                val name = obj.optString("name", "OpenManager $tagName")
+                val name = obj.optString("name", "FM $tagName")
                 val body = obj.optString("body", "")
                 val htmlUrl = obj.optString("html_url", "https://github.com/$GITHUB_REPO/releases/tag/$tagName")
 
@@ -557,7 +557,7 @@ object UpdateChecker {
                 }
                 val targetAsset = selectAssetForDevice(assets, isDebug) ?: run {
                     val channelSuffix = if (isDebug) "debug" else "release"
-                    val fallbackName = "OpenManager-$tagName-$channelSuffix.apk"
+                    val fallbackName = "FM-$tagName-$channelSuffix.apk"
                     val fallbackUrl = "https://github.com/$GITHUB_REPO/releases/download/$tagName/$fallbackName"
                     ReleaseAsset(fallbackName, 0L, fallbackUrl)
                 }
@@ -693,15 +693,15 @@ object UpdateChecker {
         if (raw.isBlank()) return ""
         val section = raw.trim()
 
-        val dividerRegex = Regex("(?i)^(?:---+|___+|\\*\\*\\*+|<hr\\s*/?>|#+\\s+OpenManager\\s+v[0-9.]+|#+\\s+v[0-9.]+)[:\\s]*$")
+        val dividerRegex = Regex("(?i)^(?:---+|___+|\\*\\*\\*+|<hr\\s*/?>|#+\\s+FM\\s+v[0-9.]+|#+\\s+v[0-9.]+)[:\\s]*$")
         val lines = section.lines()
         val currentLines = mutableListOf<String>()
         var foundTopTitle = false
 
         for (line in lines) {
             val trimmed = line.trim()
-            // Skip redundant top release title "# OpenManager v1.9.XX: ..." or "# v1.9.XX"
-            if (!foundTopTitle && trimmed.matches(Regex("(?i)^#+\\s*(OpenManager\\s+)?v[0-9.]+.*"))) {
+            // Skip redundant top release title "# FM v1.9.XX: ..." or "# v1.9.XX"
+            if (!foundTopTitle && trimmed.matches(Regex("(?i)^#+\\s*(FM\\s+)?v[0-9.]+.*"))) {
                 foundTopTitle = true
                 continue
             }
@@ -771,7 +771,7 @@ object UpdateChecker {
                 val version = tagName.removePrefix("v").removePrefix("V").trim()
 
                 val titleMatch = Regex("<title>([\\s\\S]*?)</title>").find(entryBlock)
-                val name = titleMatch?.groupValues?.get(1)?.trim() ?: "OpenManager $tagName"
+                val name = titleMatch?.groupValues?.get(1)?.trim() ?: "FM $tagName"
 
                 val linkMatch = Regex("<link[^>]*href=\"([^\"]+)\"").find(entryBlock)
                 val htmlUrl = linkMatch?.groupValues?.get(1)?.trim() ?: "https://github.com/$GITHUB_REPO/releases/tag/$tagName"
@@ -781,7 +781,7 @@ object UpdateChecker {
                 val cleanedBody = cleanHtmlToMarkdown(rawHtml)
 
                 val channelSuffix = if (isDebug) "debug" else "release"
-                val apkName = "OpenManager-$tagName-$channelSuffix.apk"
+                val apkName = "FM-$tagName-$channelSuffix.apk"
                 val downloadUrl = "https://github.com/$GITHUB_REPO/releases/download/$tagName/$apkName"
                 val targetAsset = ReleaseAsset(apkName, 0L, downloadUrl)
 
@@ -823,7 +823,7 @@ object UpdateChecker {
         val version = tagName.removePrefix("v").removePrefix("V").trim()
 
         val nameMatch = Regex("\"name\"\\s*:\\s*\"([^\"]+)\"").find(json)
-        val name = nameMatch?.groupValues?.get(1) ?: "OpenManager $tagName"
+        val name = nameMatch?.groupValues?.get(1) ?: "FM $tagName"
 
         val htmlUrlMatch = Regex("\"html_url\"\\s*:\\s*\"([^\"]+)\"").find(json)
         val htmlUrl = htmlUrlMatch?.groupValues?.get(1) ?: "https://github.com/$GITHUB_REPO/releases"
@@ -844,7 +844,7 @@ object UpdateChecker {
 
         val targetAsset = selectAssetForDevice(assets, isDebug) ?: run {
             val channelSuffix = if (isDebug) "debug" else "release"
-            val fallbackName = "OpenManager-$tagName-$channelSuffix.apk"
+            val fallbackName = "FM-$tagName-$channelSuffix.apk"
             val fallbackUrl = "https://github.com/$GITHUB_REPO/releases/download/$tagName/$fallbackName"
             ReleaseAsset(fallbackName, 0L, fallbackUrl)
         }
@@ -891,7 +891,7 @@ object UpdateChecker {
             connection.instanceFollowRedirects = true
             connection.connectTimeout = 15000
             connection.readTimeout = 30000
-            connection.setRequestProperty("User-Agent", "OpenManager-Android/${BuildConfig.VERSION_NAME}")
+            connection.setRequestProperty("User-Agent", "FM-Android/${BuildConfig.VERSION_NAME}")
             if (rangeStartBytes > 0L) {
                 connection.setRequestProperty("Range", "bytes=$rangeStartBytes-")
             }
@@ -923,7 +923,7 @@ object UpdateChecker {
             readTimeout = 18000
             instanceFollowRedirects = true
             setRequestProperty("Accept", "application/vnd.github.v3+json, application/atom+xml, */*")
-            setRequestProperty("User-Agent", "OpenManager-Android/${BuildConfig.VERSION_NAME}")
+            setRequestProperty("User-Agent", "FM-Android/${BuildConfig.VERSION_NAME}")
             if (!etag.isNullOrBlank()) {
                 setRequestProperty("If-None-Match", etag)
             }
@@ -1675,7 +1675,7 @@ object UpdateChecker {
 
     private const val APK_MIME = "application/vnd.android.package-archive"
 
-    /** The device's package installer (never OpenManager), or null to let Android choose. */
+    /** The device's package installer (never FM), or null to let Android choose. */
     fun systemInstallerPackage(context: Context, apkUri: Uri): String? {
         val pm = context.packageManager
         @Suppress("DEPRECATION")
@@ -1731,8 +1731,8 @@ object UpdateChecker {
                 val intent = Intent(Intent.ACTION_VIEW).apply {
                     setDataAndType(apkUri, APK_MIME)
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    // OpenManager itself opens APKs too: without this Android asks "Open with" and
-                    // picking OpenManager would show the APK instead of installing the update.
+                    // FM itself opens APKs too: without this Android asks "Open with" and
+                    // picking FM would show the APK instead of installing the update.
                     systemInstallerPackage(activity, apkUri)?.let { setPackage(it) }
                 }
                 activity.startActivity(intent)

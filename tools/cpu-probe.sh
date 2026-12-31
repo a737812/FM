@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# CPU probe: per-thread CPU of com.y.om while it sits still on each screen, in the background and
+# CPU probe: per-thread CPU of io.fm while it sits still on each screen, in the background and
 # while scrolling (owner report: the phone warms up, CPU sometimes high). A file manager that is
 # not being touched should use ~0 % CPU; anything above that is a loop to find.
 # Output: cpu-probe/report.txt, cpu-probe/cpu.csv, per-scenario thread tables.
 set -u
 
-PKG=com.y.om
+PKG=io.fm
 OUT=cpu-probe
 mkdir -p "$OUT"
 REPORT="$OUT/report.txt"
@@ -42,7 +42,7 @@ if command -v ffmpeg >/dev/null; then
     adb push /tmp/omcpu_v.mp4 /sdcard/OM_Cpu/videos/v_00.mp4 >/dev/null 2>&1 || true
     adb shell "cd /sdcard/OM_Cpu/videos && i=1; while [ \$i -lt 60 ]; do cp v_00.mp4 v_\$(printf %02d \$i).mp4; i=\$((i+1)); done"
 fi
-adb shell "cp /data/app/*/com.y.om*/base.apk /sdcard/OM_Cpu/media/om.apk 2>/dev/null; cp /system/app/*/*.apk /sdcard/OM_Cpu/media/ 2>/dev/null" || true
+adb shell "cp /data/app/*/io.fm*/base.apk /sdcard/OM_Cpu/media/om.apk 2>/dev/null; cp /system/app/*/*.apk /sdcard/OM_Cpu/media/ 2>/dev/null" || true
 adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/OM_Cpu/media >/dev/null 2>&1 || true
 
 pid_of() { adb shell pidof $PKG | tr -d '\r' | awk '{print $1}'; }
@@ -138,7 +138,7 @@ to_background() {
     adb shell input keyevent KEYCODE_HOME
 }
 
-log "Idle CPU of com.y.om per screen (${IDLE_SECONDS} s each, after 8 s to settle); 100 % = one core"
+log "Idle CPU of io.fm per screen (${IDLE_SECONDS} s each, after 8 s to settle); 100 % = one core"
 
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/me.zhanghai.android.files.filelist.FileListActivity >/dev/null 2>&1

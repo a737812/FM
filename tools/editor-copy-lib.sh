@@ -1,5 +1,5 @@
 # What the two tests of copying in the text editor share: editor-copy-test.sh, editor-copy-ways-test.sh.
-ACTIVITY=com.y.om/me.zhanghai.android.files.viewer.text.TextEditorActivity
+ACTIVITY=io.fm/me.zhanghai.android.files.viewer.text.TextEditorActivity
 UI=$(mktemp)
 FAILED=0
 
@@ -59,8 +59,8 @@ tap_menu() {  # <button>
 }
 
 open_editor() {  # <file>
-    adb shell am force-stop com.y.om
-    adb shell am start -W -n "$ACTIVITY" --es com.y.om.extra.PATH_URI "file://$1" >/dev/null
+    adb shell am force-stop io.fm
+    adb shell am start -W -n "$ACTIVITY" --es io.fm.extra.PATH_URI "file://$1" >/dev/null
     # The text is drawn once the progress circle goes away.
     for _ in $(seq 10); do
         [ -n "$(bounds codeEditor)" ] && ! grep -q ':id/progress"' "$UI" && break

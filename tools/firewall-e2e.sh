@@ -3,7 +3,7 @@
 # root, which is run with the su of adb because the emulator gives none to the apps.
 set -u
 
-PKG=com.y.om
+PKG=io.fm
 MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 BLOCKED=com.android.settings
 FAILED=0
@@ -28,7 +28,7 @@ for _ in $(seq 1 15); do [ -n "$(vpn)" ] && break; sleep 1; done
 if [ -n "$(vpn)" ]; then pass "the VPN is up"; else fail "there is no VPN"; fi
 UID_OM=$(device dumpsys package $PKG | grep -m1 -oE 'userId=[0-9]+' | cut -d= -f2)
 vpn
-if vpn | grep -oE 'Uids: <[^>]*>' | grep -q "\b$UID_OM\b"; then fail "OpenManager is in its own VPN"; else pass "OpenManager is out of the VPN"; fi
+if vpn | grep -oE 'Uids: <[^>]*>' | grep -q "\b$UID_OM\b"; then fail "FM is in its own VPN"; else pass "FM is out of the VPN"; fi
 sleep 2
 shot 18d_firewall_on.png
 device logcat -d -s OMFirewall | tail -n 12
@@ -100,5 +100,5 @@ else
     kill $SERVER 2>/dev/null
 fi
 
-if device logcat -d -b crash | grep -q "Process: $PKG"; then fail "OpenManager crashed"; device logcat -d -b crash | tail -n 40; fi
+if device logcat -d -b crash | grep -q "Process: $PKG"; then fail "FM crashed"; device logcat -d -b crash | tail -n 40; fi
 exit $FAILED

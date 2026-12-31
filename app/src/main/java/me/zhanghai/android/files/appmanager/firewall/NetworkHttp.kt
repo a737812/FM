@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -41,7 +41,7 @@ internal object NetworkHttp {
                 connection.instanceFollowRedirects = false
                 connection.connectTimeout = timeoutMs
                 connection.readTimeout = timeoutMs
-                connection.setRequestProperty("User-Agent", "OpenManager")
+                connection.setRequestProperty("User-Agent", "FM")
                 if (url.host == first.host) headers.forEach { (name, value) -> connection.setRequestProperty(name, value) }
                 val code = connection.responseCode
                 if (code in REDIRECTS) {

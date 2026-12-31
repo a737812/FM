@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  *
  * Lightweight native Python 3 runner powered by PocketPy v2.2.1 (MIT).
@@ -68,7 +68,7 @@ static char* read_file_bounded(const char* path, size_t* out_len) {
 
 static int run_repl(void) {
     char line[OM_PY_REPL_LINE_MAX];
-    printf("OpenManager Python (PocketPy %s)\n", PK_VERSION);
+    printf("FM Python (PocketPy %s)\n", PK_VERSION);
     for (;;) {
         fputs(">>> ", stdout);
         fflush(stdout);

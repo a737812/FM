@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Central orchestrator for Ultra Performance & Low-RAM Mode (`Settings.VISUAL_PERFORMANCE_MODE`).
- * When disabled (`isEnabled == false`), every subsystem preserves 100% of OpenManager's normal
+ * When disabled (`isEnabled == false`), every subsystem preserves 100% of FM's normal
  * defaults and rich visual caches. When enabled (`isEnabled == true`), every heavy cache, pool,
  * decoder, transcript buffer, and transition animation drops to a strict minimal-RAM budget.
  */

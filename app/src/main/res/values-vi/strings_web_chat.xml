@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -16,7 +16,7 @@
     <string name="om_web_hotspot_summary">Không có Wi-Fi gần đây? Hãy tạo một mạng không có internet để thiết bị kia kết nối.</string>
     <string name="om_web_hotspot_explanation">Android tạo một mạng Wi-Fi không có internet với tên và mật khẩu riêng. Trên một số điện thoại, Wi-Fi sẽ ngắt kết nối khi mạng này bật. Mạng tắt khi bạn dừng truy cập từ trình duyệt.</string>
     <string name="om_web_hotspot_permission_nearby">Để làm việc này, Android yêu cầu quyền thiết bị ở gần.</string>
-    <string name="om_web_hotspot_permission_location">Để làm việc này, phiên bản Android này yêu cầu quyền vị trí. OpenManager không đọc hay lưu vị trí của bạn.</string>
+    <string name="om_web_hotspot_permission_location">Để làm việc này, phiên bản Android này yêu cầu quyền vị trí. FM không đọc hay lưu vị trí của bạn.</string>
     <string name="om_web_hotspot_denied">Không có quyền này, Android không cho ứng dụng tạo điểm phát sóng. Bạn vẫn có thể bật điểm phát sóng trong cài đặt điện thoại.</string>
     <string name="om_web_hotspot_location_off">Phiên bản Android này chỉ tạo điểm phát sóng khi bật vị trí. Hãy bật rồi thử lại.</string>
     <string name="om_web_hotspot_open_settings">Mở cài đặt</string>

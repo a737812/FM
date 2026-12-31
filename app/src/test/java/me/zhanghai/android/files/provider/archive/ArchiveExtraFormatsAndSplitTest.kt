@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -423,7 +423,7 @@ class ArchiveExtraFormatsAndSplitTest {
 
     // Through libarchive itself
 
-    private val content = ("OpenManager \u00f1 \u5206\u5377 ".repeat(20_000)).toByteArray() + randomBytes(100_000)
+    private val content = ("FM \u00f1 \u5206\u5377 ".repeat(20_000)).toByteArray() + randomBytes(100_000)
 
     private fun assumeLibarchive() {
         val isLoaded = try {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 <resources>
@@ -33,7 +33,7 @@
     <string name="om_fw_wifi_blocked">Chặn Wi-Fi</string>
     <string name="om_fw_mobile_allowed">Cho phép dữ liệu di động</string>
     <string name="om_fw_mobile_blocked">Chặn dữ liệu di động</string>
-    <string name="om_fw_protected_self">OpenManager không bao giờ bị tường lửa của chính nó chặn</string>
+    <string name="om_fw_protected_self">FM không bao giờ bị tường lửa của chính nó chặn</string>
     <string name="om_fw_protected_system">Đây là dịch vụ của Android. Để thay đổi, hãy tắt “%1$s” trong menu</string>
     <string name="om_fw_block_wifi_all">Chặn Wi-Fi cho tất cả</string>
     <string name="om_fw_block_mobile_all">Chặn dữ liệu di động cho tất cả</string>
@@ -50,7 +50,7 @@
     <string name="om_fw_kill_done">Đã đóng kết nối: %1$d</string>
     <string name="om_fw_kill_none">Không có kết nối nào đang mở</string>
     <string name="om_fw_kill_failed">Không thể đóng kết nối. Cần root và nhân cho phép</string>
-    <string name="om_fw_vpn_label">Tường lửa OpenManager</string>
+    <string name="om_fw_vpn_label">Tường lửa FM</string>
     <string name="om_fw_vpn_notification">Ứng dụng không có mạng lúc này: %1$d</string>
     <string name="om_fw_empty">Không có ứng dụng nào</string>
     <string name="om_net_title">Thống kê mạng</string>

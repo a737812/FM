@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -31,7 +31,7 @@
     <string name="om_vault_entries_category">Pintu masuk rahasia</string>
     <string name="om_vault_entry_add">Tahan + selama 2,5 detik</string>
     <string name="om_vault_entry_home">Tahan Beranda selama 3 detik</string>
-    <string name="om_vault_entry_title">Tahan “OpenManager” di menu samping</string>
+    <string name="om_vault_entry_title">Tahan “FM” di menu samping</string>
     <string name="om_vault_entry_code">Kode rahasia di pencarian</string>
     <string name="om_vault_entry_code_summary">Mencari kode membuka brankas; tidak pernah disimpan di riwayat</string>
     <string name="om_vault_code_set">Kode rahasia</string>

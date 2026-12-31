@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -90,9 +90,9 @@ class SecurityHardeningTest {
         )
 
         // Valid package name
-        val validPkg = "com.y.om"
+        val validPkg = "io.fm"
         val dir3 = ApktoolPaths.getPackageDir(validPkg)
-        assertEquals(File(baseDir, "com.y.om").canonicalPath, dir3.canonicalPath)
+        assertEquals(File(baseDir, "io.fm").canonicalPath, dir3.canonicalPath)
     }
 
     @Test
@@ -228,7 +228,7 @@ class SecurityHardeningTest {
             cSource.contains("EXEMPTION_PREFIXES")
         )
 
-        // Verify required system classes for OpenManager operations are properly exempted
+        // Verify required system classes for FM operations are properly exempted
         val requiredClasses = listOf(
             "Landroid/app/ActivityManager;",
             "Landroid/app/ActivityThread;",

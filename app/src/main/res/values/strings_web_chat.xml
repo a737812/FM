@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -16,7 +16,7 @@
     <string name="om_web_hotspot_summary">No Wi-Fi nearby? Create a network for the other device to join, without internet.</string>
     <string name="om_web_hotspot_explanation">Android creates a Wi-Fi network without internet, with its own name and password. On some phones Wi-Fi disconnects while it is on. It is turned off when the browser access stops.</string>
     <string name="om_web_hotspot_permission_nearby">Android asks for the permission for nearby devices to do it.</string>
-    <string name="om_web_hotspot_permission_location">This version of Android asks for the location permission to do it. OpenManager does not read or store your location.</string>
+    <string name="om_web_hotspot_permission_location">This version of Android asks for the location permission to do it. FM does not read or store your location.</string>
     <string name="om_web_hotspot_denied">Without the permission Android does not let the app create a hotspot. You can still turn on the one in the phone settings.</string>
     <string name="om_web_hotspot_location_off">This version of Android only creates the hotspot with the location turned on. Turn it on and try again.</string>
     <string name="om_web_hotspot_open_settings">Open settings</string>

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -56,13 +56,13 @@ class AppTools(private val context: Context, private val paths: McpPaths) {
     /** With root or Shizuku; what went wrong is for who asked. */
     private fun run(command: String): String {
         val result = PrivilegedCommand.run(command)
-        if (result.via == PrivilegedCommand.Via.NONE) throw McpToolException("It needs root or Shizuku, and OpenManager has none of them now")
+        if (result.via == PrivilegedCommand.Via.NONE) throw McpToolException("It needs root or Shizuku, and FM has none of them now")
         if (!result.isSuccess) throw McpToolException(result.output.ifBlank { "Android refused it" })
         return result.output
     }
 
     private fun notOurs(name: String): String {
-        if (name == context.packageName) throw McpToolException("Not with OpenManager itself: this would end")
+        if (name == context.packageName) throw McpToolException("Not with FM itself: this would end")
         // Also that it is a name and not something else for the shell.
         info(name)
         if (!NAME.matches(name)) throw McpToolException("That is not a package name")
@@ -135,7 +135,7 @@ class AppTools(private val context: Context, private val paths: McpPaths) {
                 "open" -> {
                     val intent = pm.getLaunchIntentForPackage(name) ?: throw McpToolException("$name has no screen to open")
                     context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    McpResult.text("Asked. Android may not show it if OpenManager is not on the screen.")
+                    McpResult.text("Asked. Android may not show it if FM is not on the screen.")
                 }
                 else -> {
                     if (!call.client.canUseRoot) throw McpToolException("This program is not allowed to use root or Shizuku")
@@ -182,7 +182,7 @@ class AppTools(private val context: Context, private val paths: McpPaths) {
         ) { call ->
             val path = paths.get(call.client, call.string("path"), McpPaths.Use.READ)
             val installer = ApkInstallHelper.preferredInstaller()
-            if (installer == ApkInstallHelper.Installer.SYSTEM) throw McpToolException("It needs root or Shizuku; without them the person can install it from OpenManager")
+            if (installer == ApkInstallHelper.Installer.SYSTEM) throw McpToolException("It needs root or Shizuku; without them the person can install it from FM")
             val direct = if (path.isLinuxPath) path.toFile().takeIf { it.canRead() } else null
             val file = direct ?: File(context.cacheDir, "mcp_install_${System.nanoTime()}_${path.fileName}").also { copy ->
                 path.newInputStream().use { input -> copy.outputStream().use { input.copyTo(it) } }

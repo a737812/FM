@@ -42,7 +42,7 @@ object ShizukuFileServiceLauncher {
     private var lastTimeoutMillis = -RETRY_AFTER_TIMEOUT_MILLIS
 
     private const val TIMEOUT_MESSAGE =
-        "Shizuku did not start the file service of OpenManager in ${START_TIMEOUT_MILLIS / 1000} s"
+        "Shizuku did not start the file service of FM in ${START_TIMEOUT_MILLIS / 1000} s"
 
     private val lock = Any()
 

@@ -2,7 +2,7 @@
 name = "om-sentinel"
 version = "0.1.0"
 edition = "2021"
-description = "OpenManager root sentinel: runs a program under seccomp + ptrace and refuses the syscalls that would wipe or rewrite the OS, partitions or boot chain (Dead Man / DFRoot)."
+description = "FM root sentinel: runs a program under seccomp + ptrace and refuses the syscalls that would wipe or rewrite the OS, partitions or boot chain (Dead Man / DFRoot)."
 publish = false
 
 [[bin]]

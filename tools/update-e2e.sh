@@ -2,7 +2,7 @@
 # Real self-update check: install an older published release, let the app find the latest one on
 # GitHub, download it from the update dialog, accept Android's installer and verify the result.
 set -u
-PKG=com.y.om
+PKG=io.fm
 # open_app: the launcher intent, as tapping the app icon does (monkey adds a random touch or key
 # after it, which now and then closed the installer the app had just opened).
 open_app() {
@@ -48,9 +48,9 @@ while [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" != "1" ]; do slee
 latest_tag() {
     local auth=()
     [ -n "${GH_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $GH_TOKEN")
-    curl -fsSL "${auth[@]}" https://api.github.com/repos/uamo11/OpenManager/releases/latest 2>/dev/null \
+    curl -fsSL "${auth[@]}" https://api.github.com/repos/a737812/FM/releases/latest 2>/dev/null \
         | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])' 2>/dev/null && return 0
-    curl -fsSI https://github.com/uamo11/OpenManager/releases/latest 2>/dev/null \
+    curl -fsSI https://github.com/a737812/FM/releases/latest 2>/dev/null \
         | tr -d '\r' | sed -n 's|^[Ll]ocation: .*/releases/tag/||p' | head -n1
 }
 LATEST=""
@@ -66,7 +66,7 @@ if [ -f apk-to-test/old.apk ]; then
     cp apk-to-test/old.apk "$OUT/old.apk"
 else
     OLD=v2.0.4
-    curl -fsSL -o "$OUT/old.apk" "https://github.com/uamo11/OpenManager/releases/download/$OLD/OpenManager-$OLD-release.apk"
+    curl -fsSL -o "$OUT/old.apk" "https://github.com/a737812/FM/releases/download/$OLD/FM-$OLD-release.apk"
 fi
 log "Old: $OLD  Latest on GitHub: $LATEST"
 # Releases carry only ARM libraries: the emulator must run them through its ARM translation.

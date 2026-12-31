@@ -68,7 +68,7 @@
     <string name="om_tool_ready_format">%1$s %2$s đã sẵn sàng</string>
     <string name="om_tool_failed">Không thể cài đặt</string>
     <string name="om_tool_background">Chạy nền</string>
-    <string name="om_plugin_code_outdated">Plugin này không khớp với phiên bản OpenManager này: hãy cập nhật hoặc cài lại trong cửa hàng.</string>
+    <string name="om_plugin_code_outdated">Plugin này không khớp với phiên bản FM này: hãy cập nhật hoặc cài lại trong cửa hàng.</string>
     <string name="om_plugin_code_android_7">Cần Android 7 trở lên.</string>
     <string name="om_tool_unsupported">Cần điện thoại 64-bit (arm64) chạy Android 7 trở lên.</string>
     <string name="om_tool_first_time_format">%1$s sẽ được tải từ trang chính thức (khoảng %2$d MB). Hoạt động không cần root hay Termux.</string>
@@ -135,10 +135,10 @@
     <string name="om_term_diag_sigsegv_fix">Tệp nhị phân truy cập vùng nhớ không hợp lệ</string>
     <string name="om_term_enter_to_close">Nhấn Enter để đóng</string>
     <string name="om_tool_opening_format">Đang mở %1$s…</string>
-    <string name="om_ext_verified">Đã được OpenManager xác minh</string>
+    <string name="om_ext_verified">Đã được FM xác minh</string>
     <string name="om_ext_credit_format">Dùng %1$s của %2$s</string>
-    <string name="om_ext_remove_confirm">Gỡ khỏi OpenManager?</string>
-    <string name="om_ext_remove_service_confirm">Gỡ khỏi OpenManager? Plugin sẽ dừng ngay, và các trợ lý bạn đã thêm sẽ mất khóa và quyền.</string>
+    <string name="om_ext_remove_confirm">Gỡ khỏi FM?</string>
+    <string name="om_ext_remove_service_confirm">Gỡ khỏi FM? Plugin sẽ dừng ngay, và các trợ lý bạn đã thêm sẽ mất khóa và quyền.</string>
     <string name="om_proxy_title">Kiểm tra proxy</string>
     <string name="om_proxy_website">Trang web cần kiểm tra</string>
     <string name="om_proxy_list">Proxy, mỗi dòng một cái</string>
@@ -192,7 +192,7 @@
     <string name="settings_plugin_python_summary">Chạy tệp .py từ menu của tệp</string>
     <string name="settings_plugin_translator_summary">Dịch văn bản đã chọn trong trình soạn thảo</string>
     <string name="settings_plugins_all_summary">Thêm plugin, giao diện và kho</string>
-    <string name="om_ext_included">Có sẵn trong OpenManager</string>
+    <string name="om_ext_included">Có sẵn trong FM</string>
     <string name="om_ext_translate_other_app">Ứng dụng khác</string>
     <string name="om_plugin_enabled">Đã bật</string>
     <string name="om_plugin_python_run">Chạy Python</string>
@@ -219,7 +219,7 @@
     <string name="om_tool_how">Cách dùng</string>
     <string name="om_tool_how_text">Nhấn giữ một tệp rồi chọn một trong các mục này trong menu:</string>
     <string name="om_voices_title">Giọng nói ngoại tuyến</string>
-    <string name="om_voices_engine">Giọng nói OpenManager</string>
+    <string name="om_voices_engine">Giọng nói FM</string>
     <string name="om_voices_intro">Giọng nói tự nhiên hoạt động không cần internet và không gửi gì đi đâu. Sau khi tải về, giọng có trong “Đọc to” của ứng dụng này và, nếu bạn chọn trong cài đặt điện thoại, trong các ứng dụng khác.</string>
     <string name="om_voices_system">Dùng trên toàn điện thoại</string>
     <string name="om_voices_installed">Giọng của bạn</string>

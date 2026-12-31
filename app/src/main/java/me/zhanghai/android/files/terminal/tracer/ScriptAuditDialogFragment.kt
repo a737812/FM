@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -377,7 +377,7 @@ class ScriptAuditDialogFragment : BottomSheetDialogFragment() {
         val format = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
         val stats = BinaryTracerEngine.getStats()
         val text = buildString {
-            appendLine("=== OpenManager audit: $scriptName ===")
+            appendLine("=== FM audit: $scriptName ===")
             if (scriptPath.isNotEmpty()) appendLine("Path: $scriptPath")
             appendLine("Date: ${format.format(Date())}")
             appendLine("Dead Man: ${DeadManProtectionManager.isDeadManProtectionActive(context)}")
@@ -392,7 +392,7 @@ class ScriptAuditDialogFragment : BottomSheetDialogFragment() {
             }
         }
         (context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)
-            ?.setPrimaryClip(ClipData.newPlainText("OpenManager audit", text))
+            ?.setPrimaryClip(ClipData.newPlainText("FM audit", text))
         Toast.makeText(context, R.string.script_audit_copied, Toast.LENGTH_SHORT).show()
     }
 

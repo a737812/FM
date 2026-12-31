@@ -1,14 +1,14 @@
 # F-Droid / IzzyOnDroid / Obtainium: status and blockers (3.5.8)
 
 ## Done in the repository
-- Fastlane metadata is OpenManager's (it was still Material Files'): title, short and full
+- Fastlane metadata is FM's (it was still Material Files'): title, short and full
   description in en-US, es-ES and zh-CN; `changelogs/<versionCode>.txt` for every OM release
   (41–217, under 500 characters each); phone screenshots, feature graphic, TV banner and icon.
 - `dependenciesInfo { includeInApk = false; includeInBundle = false }` in `app/build.gradle`.
 - An unused prebuilt ELF without source (`app/src/main/assets/shguard`) removed.
 - No GMS, Firebase, analytics, crash reporters or ads in the dependency tree.
 - Obtainium badge in README.md, README_en.md and README_zh-CN.md.
-- Drafts: `docs/fdroid/IZZYONDROID_REQUEST.md` and `docs/fdroid/com.y.om.yml` (fdroiddata).
+- Drafts: `docs/fdroid/IZZYONDROID_REQUEST.md` and `docs/fdroid/io.fm.yml` (fdroiddata).
 
 ## Obtainium
 No blocker: it reads the GitHub releases. The release asset name contains "release", so users can
@@ -24,7 +24,7 @@ blocker there, but its scanner reports them and the request should mention them:
    `tools/build-dav1d.sh`. Prebuilt static libraries.
 4. Opening the request at gitlab.com/IzzyOnDroid/repo needs a GitLab account: the owner has to do it.
 5. The debug APK is attached to every release: IzzyOnDroid must be told to take only
-   `OpenManager-vX.Y.Z-release.apk`.
+   `FM-vX.Y.Z-release.apk`.
 
 ## F-Droid (main repository): external blockers
 1. **Prebuilt binaries:** the three items above must be built from source in the recipe

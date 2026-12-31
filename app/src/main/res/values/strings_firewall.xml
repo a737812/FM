@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 <resources>
@@ -33,7 +33,7 @@
     <string name="om_fw_wifi_blocked">Wi-Fi blocked</string>
     <string name="om_fw_mobile_allowed">Mobile data allowed</string>
     <string name="om_fw_mobile_blocked">Mobile data blocked</string>
-    <string name="om_fw_protected_self">OpenManager is never blocked by its own firewall</string>
+    <string name="om_fw_protected_self">FM is never blocked by its own firewall</string>
     <string name="om_fw_protected_system">It is a service of Android. To change it, turn off “%1$s” in the menu</string>
     <string name="om_fw_block_wifi_all">Block Wi-Fi for all</string>
     <string name="om_fw_block_mobile_all">Block mobile data for all</string>
@@ -50,7 +50,7 @@
     <string name="om_fw_kill_done">Connections closed: %1$d</string>
     <string name="om_fw_kill_none">There were no open connections</string>
     <string name="om_fw_kill_failed">The connections could not be closed. It needs root and a kernel that allows it</string>
-    <string name="om_fw_vpn_label">OpenManager firewall</string>
+    <string name="om_fw_vpn_label">FM firewall</string>
     <string name="om_fw_vpn_notification">Apps without network now: %1$d</string>
     <string name="om_fw_empty">No apps here</string>
     <string name="om_net_title">Network statistics</string>

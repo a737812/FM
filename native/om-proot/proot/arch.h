@@ -78,7 +78,7 @@ typedef unsigned char byte_t;
     #define OFFSETOF_STAT_GID_32 28
 
     #define LOADER_ADDRESS 0x600000000000
-    /* OpenManager: 64-bit programs only, see ../README.md. */
+    /* FM: 64-bit programs only, see ../README.md. */
     #ifndef OM_NO_LOADER_32BIT
     #define HAS_LOADER_32BIT true
     #endif
@@ -153,7 +153,7 @@ typedef unsigned char byte_t;
     #define INTERP_PIC_ADDRESS 0x5900000000
     #define HAS_POKEDATA_WORKAROUND true
 
-    /* OpenManager: 64-bit programs only, see ../README.md. */
+    /* FM: 64-bit programs only, see ../README.md. */
     #ifndef OM_NO_LOADER_32BIT
     #define HAS_LOADER_32BIT true
     #endif

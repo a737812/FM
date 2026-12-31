@@ -526,13 +526,13 @@ class TextEditorActivity : AppActivity() {
 
     companion object {
         /** Boolean: a text made from something else (the Java of a class), which is not saved back. */
-        const val EXTRA_ONLY_TO_READ = "com.y.om.extra.EDITOR_ONLY_TO_READ"
+        const val EXTRA_ONLY_TO_READ = "io.fm.extra.EDITOR_ONLY_TO_READ"
         /** Boolean: the file is a scratch file for a new document ("Save" asks where). */
-        const val EXTRA_DRAFT = "com.y.om.extra.EDITOR_DRAFT"
+        const val EXTRA_DRAFT = "io.fm.extra.EDITOR_DRAFT"
         /** String: folder suggested by "Save as" for a new document (the open panel). */
-        const val EXTRA_TARGET_DIR = "com.y.om.extra.EDITOR_TARGET_DIR"
+        const val EXTRA_TARGET_DIR = "io.fm.extra.EDITOR_TARGET_DIR"
         /** Goes on to the translation mode once the text is loaded. */
-        const val EXTRA_TRANSLATION_MODE = "com.y.om.extra.EDITOR_TRANSLATION_MODE"
+        const val EXTRA_TRANSLATION_MODE = "io.fm.extra.EDITOR_TRANSLATION_MODE"
 
         private const val STATE_TAGS = "open_documents"
         private const val STATE_CURRENT = "current_document"

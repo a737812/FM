@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -10,7 +10,7 @@ import android.provider.Settings
 import me.zhanghai.android.files.R
 
 /**
- * The lines OpenManager itself writes in the terminal: connecting, reconnecting, tunnels, how a
+ * The lines FM itself writes in the terminal: connecting, reconnecting, tunnels, how a
  * session ended. All of them look the same, a colored mark and its text, and the one that waits
  * for something moves.
  *

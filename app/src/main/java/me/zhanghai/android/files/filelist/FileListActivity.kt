@@ -1,5 +1,5 @@
 /*
- * OpenManager - Dual-Pane File Explorer (MT Manager Style)
+ * FM - Dual-Pane File Explorer (MT Manager Style)
  * Supports side-by-side Panel A & Panel B navigation with instant synchronization,
  * unified top toolbar, MT-style bottom action bar, MT-style navigation drawer, and 3-dots overflow popup.
  */
@@ -253,8 +253,8 @@ open class FileListActivity : AppActivity() {
         (::fragmentA.isInitialized && fragment === fragmentA)
 
     /**
-     * A folder that another app opened inside its own task goes to OpenManager's (issue #36). False
-     * when this activity stays: opened by OpenManager, already in its task, or a picker.
+     * A folder that another app opened inside its own task goes to FM's (issue #36). False
+     * when this activity stays: opened by FM, already in its task, or a picker.
      */
     private fun moveToOwnTask(): Boolean {
         val mustLeave = ExternalOpenTask.mustLeaveCallerTask(
@@ -1269,16 +1269,16 @@ open class FileListActivity : AppActivity() {
                             .commit()
                     "show_update_dialog" -> {
                         val mockAsset = me.zhanghai.android.files.update.ReleaseAsset(
-                            name = "OpenManager-v1.9.61-release.apk",
+                            name = "FM-v1.9.61-release.apk",
                             size = 30541982L,
-                            downloadUrl = "https://github.com/uamo11/OpenManager/releases"
+                            downloadUrl = "https://github.com/a737812/FM/releases"
                         )
                         val mockRelease = me.zhanghai.android.files.update.ReleaseInfo(
                             tagName = "v1.9.61",
                             version = "1.9.61",
-                            name = "OpenManager v1.9.61",
+                            name = "FM v1.9.61",
                             body = "# Novedades v1.9.61:\n- Barra superior MT-style visible y correctamente separada de la barra de estado.\n- Diálogo de actualización rediseñado con botón completo e imposible de comprimir.",
-                            htmlUrl = "https://github.com/uamo11/OpenManager/releases",
+                            htmlUrl = "https://github.com/a737812/FM/releases",
                             assets = listOf(mockAsset),
                             targetAsset = mockAsset,
                             isDebugChannel = false
@@ -1383,7 +1383,7 @@ open class FileListActivity : AppActivity() {
                     "editor" -> {
                         val sampleFile = java.io.File(filesDir, "sample_test.kt")
                         if (!sampleFile.exists()) {
-                            sampleFile.writeText("// OpenManager Fast Code Editor\npackage demo\n\nfun main() {\n    println(\"OpenManager 100% Verified!\")\n}\n")
+                            sampleFile.writeText("// FM Fast Code Editor\npackage demo\n\nfun main() {\n    println(\"FM 100% Verified!\")\n}\n")
                         }
                         val samplePath = java8.nio.file.Paths.get(sampleFile.absolutePath)
                         val editIntent = Intent(this, me.zhanghai.android.files.viewer.text.TextEditorActivity::class.java).apply {
@@ -1397,7 +1397,7 @@ open class FileListActivity : AppActivity() {
                     "about" -> startActivity(Intent(this, me.zhanghai.android.files.about.AboutActivity::class.java))
                     "script_dialog" -> {
                         val sampleScript = java.io.File(filesDir, "install_module.sh")
-                        sampleScript.writeText("#!/system/bin/sh\n# Script de prueba OpenManager\necho \"Ejecutando script con permisos 777...\"\nid\n")
+                        sampleScript.writeText("#!/system/bin/sh\n# Script de prueba FM\necho \"Ejecutando script con permisos 777...\"\nid\n")
                         sampleScript.setExecutable(true, false)
                         val scriptPath = java8.nio.file.Paths.get(sampleScript.absolutePath)
                         me.zhanghai.android.files.fileproperties.permission.MtPermissionsHelper.applyPermissions(
@@ -1462,7 +1462,7 @@ open class FileListActivity : AppActivity() {
                         if (this::fragmentA.isInitialized) {
                             val sampleFile = java.io.File(filesDir, "sample_test.kt")
                             if (!sampleFile.exists()) {
-                                sampleFile.writeText("// OpenManager Fast Code Editor\npackage demo\n\nfun main() {\n    println(\"OpenManager 100% Verified!\")\n}\n")
+                                sampleFile.writeText("// FM Fast Code Editor\npackage demo\n\nfun main() {\n    println(\"FM 100% Verified!\")\n}\n")
                             }
                             val samplePath = java8.nio.file.Paths.get(sampleFile.absolutePath)
                             val fileItem = samplePath.createFallbackFileItem(sampleFile)
@@ -1564,7 +1564,7 @@ open class FileListActivity : AppActivity() {
                     "editor_search" -> {
                         val sampleFile = java.io.File(filesDir, "sample_test.kt")
                         if (!sampleFile.exists()) {
-                            sampleFile.writeText("// OpenManager Fast Code Editor\npackage demo\n\nfun main() {\n    println(\"OpenManager 100% Verified!\")\n}\n")
+                            sampleFile.writeText("// FM Fast Code Editor\npackage demo\n\nfun main() {\n    println(\"FM 100% Verified!\")\n}\n")
                         }
                         val samplePath = java8.nio.file.Paths.get(sampleFile.absolutePath)
                         val editIntent = Intent(this, me.zhanghai.android.files.viewer.text.TextEditorActivity::class.java).apply {
@@ -1576,7 +1576,7 @@ open class FileListActivity : AppActivity() {
                     "editor_preferences" -> {
                         val sampleFile = java.io.File(filesDir, "sample_test.kt")
                         if (!sampleFile.exists()) {
-                            sampleFile.writeText("// OpenManager Fast Code Editor\npackage demo\n\nfun main() {\n    println(\"OpenManager 100% Verified!\")\n}\n")
+                            sampleFile.writeText("// FM Fast Code Editor\npackage demo\n\nfun main() {\n    println(\"FM 100% Verified!\")\n}\n")
                         }
                         val samplePath = java8.nio.file.Paths.get(sampleFile.absolutePath)
                         val editIntent = Intent(this, me.zhanghai.android.files.viewer.text.TextEditorActivity::class.java).apply {
@@ -1588,7 +1588,7 @@ open class FileListActivity : AppActivity() {
                     "editor_syntax" -> {
                         val sampleFile = java.io.File(filesDir, "sample_test.kt")
                         if (!sampleFile.exists()) {
-                            sampleFile.writeText("// OpenManager Fast Code Editor\npackage demo\n\nfun main() {\n    println(\"OpenManager 100% Verified!\")\n}\n")
+                            sampleFile.writeText("// FM Fast Code Editor\npackage demo\n\nfun main() {\n    println(\"FM 100% Verified!\")\n}\n")
                         }
                         val samplePath = java8.nio.file.Paths.get(sampleFile.absolutePath)
                         val editIntent = Intent(this, me.zhanghai.android.files.viewer.text.TextEditorActivity::class.java).apply {
@@ -1992,7 +1992,7 @@ open class FileListActivity : AppActivity() {
             startActivity(Intent(this, AboutActivity::class.java))
         }
 
-        // Closes every screen and takes OpenManager out of the recent apps (user request).
+        // Closes every screen and takes FM out of the recent apps (user request).
         findViewById<View>(R.id.drawerItemExit).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
             finishAndRemoveTask()

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -31,7 +31,7 @@
     <string name="om_vault_entries_category">Entradas secretas</string>
     <string name="om_vault_entry_add">Mantener + 2,5 segundos</string>
     <string name="om_vault_entry_home">Mantener Inicio 3 segundos</string>
-    <string name="om_vault_entry_title">Mantener «OpenManager» en el menú lateral</string>
+    <string name="om_vault_entry_title">Mantener «FM» en el menú lateral</string>
     <string name="om_vault_entry_code">Código secreto en la búsqueda</string>
     <string name="om_vault_entry_code_summary">Buscar el código abre la Bóveda; nunca se guarda en el historial</string>
     <string name="om_vault_code_set">Código secreto</string>

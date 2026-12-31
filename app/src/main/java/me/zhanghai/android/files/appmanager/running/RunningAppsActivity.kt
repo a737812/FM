@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -718,7 +718,7 @@ class RunningAppsActivity : AppActivity() {
     }
 
     /**
-     * Without root or Shizuku only OpenManager's own processes can be seen: the header then says
+     * Without root or Shizuku only FM's own processes can be seen: the header then says
      * how much real memory the app and the scripts it runs take, and the tabs (which would split
      * a handful of rows) are hidden.
      */
@@ -805,8 +805,8 @@ class RunningAppsActivity : AppActivity() {
             displayedProcesses.add(p)
         }
 
-        // One row per app (with its process count) instead of "OpenManager" twice for
-        // com.y.om and com.y.om:root:0. Scripts and the "all" tab keep raw processes.
+        // One row per app (with its process count) instead of "FM" twice for
+        // io.fm and io.fm:root:0. Scripts and the "all" tab keep raw processes.
         if (elevated && groupByApp && (currentTab == 0 || currentTab == 1)) {
             val grouped = RunningAppsLoader.groupProcessesByApp(displayedProcesses)
             displayedProcesses.clear()
@@ -901,7 +901,7 @@ class RunningAppsActivity : AppActivity() {
             dialogBinding.btnDialogAppDetails.visibility = View.VISIBLE
             dialogBinding.btnDialogAppSettings.visibility = View.VISIBLE
             dialogBinding.btnDialogLaunchApp.visibility = View.VISIBLE
-            // Background control is for other apps (ending or restricting OpenManager makes no sense).
+            // Background control is for other apps (ending or restricting FM makes no sense).
             if (item.isApp && item.packageName != packageName) {
                 bindBackgroundRows(dialogBinding, item.packageName)
             }

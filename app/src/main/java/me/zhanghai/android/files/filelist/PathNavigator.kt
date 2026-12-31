@@ -16,8 +16,8 @@ object PathNavigator {
         "zip", "apk", "jar", "tar", "gz", "tgz", "bz2", "tbz2", "xz", "txz", "zst", "lz4", "7z", "om", "rar", "iso"
     )
 
-    /** The folder with the data of this app: "com.y.om" is not an .om archive. */
-    private const val APP_DATA_FOLDER = "com.y.om"
+    /** The folder with the data of this app: "io.fm" is not an .om archive. */
+    private const val APP_DATA_FOLDER = "io.fm"
 
     fun isArchiveFileName(name: String): Boolean {
         if (name == APP_DATA_FOLDER) return false

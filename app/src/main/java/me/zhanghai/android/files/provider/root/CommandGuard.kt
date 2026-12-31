@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -7,7 +7,7 @@ package me.zhanghai.android.files.provider.root
 
 /**
  * Decides what to do with a destructive shell command (rm, rmdir, unlink, find -delete, dd to a
- * block device, mkfs...) intercepted in an OpenManager terminal.
+ * block device, mkfs...) intercepted in an FM terminal.
  *
  * Paths are resolved against the shell's working directory and compared segment by segment, so
  * `/sdcard/Backup/system/photo.jpg` is user data while `cd / && rm -rf *` (which the shell expands

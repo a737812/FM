@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -202,7 +202,7 @@ class FileTools(private val context: Context, private val paths: McpPaths) {
     val tools = listOf(
         McpTool(
             "storage_list", McpGroup.FILES, McpAccess.READ, "Storages",
-            "The places with files: internal storage, SD cards, folders of other apps and the servers saved in OpenManager (SFTP, FTP, SMB, WebDAV), with the address the other tools take.",
+            "The places with files: internal storage, SD cards, folders of other apps and the servers saved in FM (SFTP, FTP, SMB, WebDAV), with the address the other tools take.",
             McpSchema()
         ) { call ->
             val hasServers = (call.client.access[McpGroup.NETWORK] ?: McpAccess.NONE) >= McpAccess.READ
@@ -456,7 +456,7 @@ class FileTools(private val context: Context, private val paths: McpPaths) {
         return when (result.code) {
             NativeExtractor.CODE_NO_SPACE -> throw McpToolException("There is not enough space")
             NativeExtractor.CODE_CORRUPT -> throw McpToolException("The archive is damaged")
-            NativeExtractor.CODE_PASSWORD_REQUIRED, NativeExtractor.CODE_WRONG_PASSWORD -> throw McpToolException("It has a password: the person can open it in OpenManager")
+            NativeExtractor.CODE_PASSWORD_REQUIRED, NativeExtractor.CODE_WRONG_PASSWORD -> throw McpToolException("It has a password: the person can open it in FM")
             else -> null
         }
     }

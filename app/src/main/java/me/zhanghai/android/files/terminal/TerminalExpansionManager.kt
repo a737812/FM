@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -60,7 +60,7 @@ import me.zhanghai.android.files.update.UpdateChecker
 import me.zhanghai.android.files.util.createInstallPackageIntent
 
 object TerminalExpansionManager {
-    const val OM_TERMEX_PACKAGE = "com.y.om.termex"
+    const val OM_TERMEX_PACKAGE = "io.fm.termex"
     const val TERMEX_PACKAGE = "bin.mt.termex"
     private val SUPPORTED_PACKAGES = listOf(OM_TERMEX_PACKAGE, TERMEX_PACKAGE)
     private const val ATTR_HAS_CODE = 0x0101000c
@@ -68,7 +68,7 @@ object TerminalExpansionManager {
 
     // Official self-hosted release asset (optional) and Termux upstream bootstrap archive
     private const val PREBUILT_TERMEX_URL_TEMPLATE =
-        "https://github.com/uamo11/OpenManager/releases/latest/download/OpenManager-TermEx-%s.apk"
+        "https://github.com/a737812/FM/releases/latest/download/FM-TermEx-%s.apk"
     private const val TERMUX_BOOTSTRAP_URL_TEMPLATE =
         "https://github.com/termux/termux-packages/releases/latest/download/bootstrap-%s.zip"
 
@@ -210,7 +210,7 @@ object TerminalExpansionManager {
         val apktoolFile = File(binDir, "apktool")
         val apktoolContent = """
             #!/system/bin/sh
-            # OpenManager Standalone Apktool CLI for Android (ART Native)
+            # FM Standalone Apktool CLI for Android (ART Native)
             BIN_DIR="${'$'}(cd "${'$'}(dirname "${'$'}0")" && pwd)"
             APK_PATH="${'$'}(cat "${'$'}BIN_DIR/.apk_path" 2>/dev/null)"
             if [ -z "${'$'}APK_PATH" ] || [ ! -f "${'$'}APK_PATH" ]; then
@@ -220,7 +220,7 @@ object TerminalExpansionManager {
                 APK_PATH="${'$'}(pm path me.zhanghai.android.files 2>/dev/null | head -n 1 | cut -d: -f2)"
             fi
             if [ -z "${'$'}APK_PATH" ] || [ ! -f "${'$'}APK_PATH" ]; then
-                echo "Error: OpenManager APK not found on device." >&2
+                echo "Error: FM APK not found on device." >&2
                 exit 1
             fi
             export CLASSPATH="${'$'}APK_PATH"
@@ -389,14 +389,14 @@ object TerminalExpansionManager {
             }
             val guardFile = File(context.filesDir, GUARD_RC_NAME)
             val guardContent = """
-                # OpenManager command guard: risky commands ask the app *before* running.
+                # FM command guard: risky commands ask the app *before* running.
                 # The app answers through ${'$'}OM_GUARD_DIR (see CommandGuardServer); nothing is printed unless
                 # something is blocked. Without root Android already protects the system, so only recursive
                 # deletions (which can wipe the user's own files) are looked at, and nothing else waits.
                 # In the terminal, with the same mark as the app's own lines (TerminalStatus.kt).
                 _om_say() {
-                    if [ -t 2 ]; then printf '\033[1;31m✘\033[0m [OpenManager] %s\n' "${'$'}*" >&2
-                    else echo "[OpenManager] ${'$'}*" >&2; fi
+                    if [ -t 2 ]; then printf '\033[1;31m✘\033[0m [FM] %s\n' "${'$'}*" >&2
+                    else echo "[FM] ${'$'}*" >&2; fi
                 }
 
                 # Asked once per shell (not exported: a root shell started from a user one must re-check).
@@ -844,7 +844,7 @@ object TerminalExpansionManager {
     }
 
     /**
-     * Launches system PackageInstaller via OpenManager's custom FileProvider.
+     * Launches system PackageInstaller via FM's custom FileProvider.
      */
     fun installApkFile(activity: Activity, apkFile: File): Boolean {
         return try {
@@ -1037,7 +1037,7 @@ object TerminalExpansionManager {
         manifest.versionName = "3.10"
         manifest.minSdkVersion = 23
         manifest.targetSdkVersion = 34
-        manifest.setApplicationLabel("OpenManager Linux Extension")
+        manifest.setApplicationLabel("FM Linux Extension")
         manifest.setExtractNativeLibs(true)
         manifest.getOrCreateApplicationElement()
             .getOrCreateAndroidAttribute("hasCode", ATTR_HAS_CODE).apply {
@@ -1267,7 +1267,7 @@ object TerminalExpansionManager {
             }
 
             try {
-                // 1. Try prebuilt OpenManager TermEx release APK if published
+                // 1. Try prebuilt FM TermEx release APK if published
                 val prebuiltUrl = String.format(Locale.US, PREBUILT_TERMEX_URL_TEMPLATE, termuxArch)
                 if (downloadToFile(prebuiltUrl, outputApk, activity.getString(R.string.om_prog_downloading))) {
                     downloadSuccess = true

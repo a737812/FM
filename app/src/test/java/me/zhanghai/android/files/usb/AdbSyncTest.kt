@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -51,7 +51,7 @@ class AdbSyncTest {
 
     private fun connected(pipe: ScriptedPipe): AdbClient {
         pipe.queue(AdbProtocol.Message(AdbProtocol.CNXN, AdbProtocol.VERSION, 4096, "device::".toByteArray()))
-        return AdbClient(pipe, keys, "OpenManager").apply { connect { } }
+        return AdbClient(pipe, keys, "FM").apply { connect { } }
     }
 
     private fun le(vararg ints: Int): ByteArray =

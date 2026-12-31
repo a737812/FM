@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -81,7 +81,7 @@ object OmMediaCache {
             instanceFollowRedirects = false
             connectTimeout = TIMEOUT_MS
             readTimeout = TIMEOUT_MS
-            setRequestProperty("User-Agent", "OpenManager-Store")
+            setRequestProperty("User-Agent", "FM-Store")
         }
         try {
             val code = conn.responseCode

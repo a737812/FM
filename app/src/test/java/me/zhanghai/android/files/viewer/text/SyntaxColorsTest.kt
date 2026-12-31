@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -46,7 +46,7 @@ class SyntaxColorsTest {
             </manifest>
         """.trimIndent(),
         "data.json" to """
-            {"name": "OpenManager", "version": 212, "tags": ["a", "b"], "ok": true}
+            {"name": "FM", "version": 212, "tags": ["a", "b"], "ok": true}
         """.trimIndent(),
         "run.sh" to """
             #!/bin/sh

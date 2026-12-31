@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -29,7 +29,7 @@ import me.zhanghai.android.files.viewer.video.VideoPlayerActivity
 class SmartOpenActivity : AppActivity() {
 
     /**
-     * OpenManager itself also lands here (open with, files inside archives): its extras (image
+     * FM itself also lands here (open with, files inside archives): its extras (image
      * list, path), its usual back behaviour and its task are kept.
      */
     private val fromOwnApp: Boolean

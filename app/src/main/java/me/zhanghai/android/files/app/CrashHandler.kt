@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -117,7 +117,7 @@ object CrashHandler : Thread.UncaughtExceptionHandler {
             }
             appendLine("****************************************************************")
             appendLine("Time:            $readableTime")
-            appendLine("App:             OpenManager v${BuildConfig.VERSION_NAME} (VersionCode ${BuildConfig.VERSION_CODE})")
+            appendLine("App:             FM v${BuildConfig.VERSION_NAME} (VersionCode ${BuildConfig.VERSION_CODE})")
             appendLine("Package:         ${app.packageName}")
             appendLine("Process:         ${getProcessNameSafe()} (PID: ${Process.myPid()})")
             appendLine("Thread:          ${thread.name} (TID: ${thread.id}, Priority: ${thread.priority})")
@@ -166,7 +166,7 @@ object CrashHandler : Thread.UncaughtExceptionHandler {
                 savedFile = file
                 Log.i(TAG, "Log successfully written to: ${file.absolutePath}")
 
-                // Also maintain a copy in the base OpenManager directory for immediate visibility
+                // Also maintain a copy in the base FM directory for immediate visibility
                 val baseDir = File("/storage/emulated/0/OM2")
                 if (baseDir.exists() && baseDir.canWrite() && targetDir != baseDir) {
                     val directFile = File(baseDir, fileName)

@@ -4,7 +4,7 @@
 # once through the system's picker and then every kind of job works. On Android 11, where "all files
 # access" is enough, the same jobs work without asking anything.
 set -u
-PKG=com.y.om
+PKG=io.fm
 MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 OUT=sdcard-e2e
 mkdir -p "$OUT"
@@ -226,7 +226,7 @@ job delete "$SD/App/Game/gone.txt"
 until_ok 20 missing "$G/gone.txt" && ! dialog_up && pass "after closing the app it deletes without asking" || { shot 13_restart; fail "after a restart the delete did not work"; }
 
 adb logcat -d > "$OUT/logcat.txt"
-if grep -A3 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -q "Process: $PKG"; then fail "OpenManager crashed"; else pass "no crashes"; fi
+if grep -A3 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -q "Process: $PKG"; then fail "FM crashed"; else pass "no crashes"; fi
 adb shell ls -laR "$RAW" > "$OUT/card_files.txt" 2>&1
 adb shell sm set-virtual-disk false
 if [ "$FAILED" = 0 ]; then log "RESULT: ALL PASSED"; else log "RESULT: FAILURES"; exit 1; fi

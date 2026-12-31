@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -64,7 +64,7 @@ class CodeEditorLogicTest {
 
     @Test
     fun testSearchPatternMatching() {
-        val text = "OpenManager openmanager OPENMANAGER MTManager"
+        val text = "FM openmanager OPENMANAGER MTManager"
 
         // Plain search case insensitive
         val matchesCaseInsensitive = mutableListOf<Int>()
@@ -95,7 +95,7 @@ class CodeEditorLogicTest {
         while (matcher.find()) {
             regexMatches.add(matcher.group())
         }
-        assertEquals(4, regexMatches.size) // OpenManager, openmanager, OPENMANAGER, MTManager
+        assertEquals(4, regexMatches.size) // FM, openmanager, OPENMANAGER, MTManager
     }
 
     @Test

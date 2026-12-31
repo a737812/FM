@@ -749,10 +749,10 @@
     <string name="about_licenses_title">Лицензии</string>
     <string name="about_privacy_policy_title">Политика конфиденциальности</string>
     <string name="about_author_title">Автор</string>
-    <string name="about_author_name_title" translatable="false">Uamo11</string>
+    <string name="about_author_name_title" translatable="false">a737812</string>
     <string name="about_author_github_title">Подписаться на GitHub</string>
     <string name="om_editor_font">Шрифт</string>
-    <string name="om_editor_font_mono">OpenManager Mono</string>
+    <string name="om_editor_font_mono">FM Mono</string>
     <string name="om_editor_font_mt">Стиль MT (Roboto)</string>
     <string name="om_editor_font_system_mono">Системный моноширинный</string>
     <string name="om_editor_font_sans">Без засечек</string>
@@ -802,13 +802,13 @@
     <string name="om_sqlite_saved">База данных сохранена с прежним владельцем и правами</string>
     <string name="about_base_project_note">Основано на Material Files от Hai Zhang (GPL-3.0)</string>
     <string name="about_donate_title">Пожертвования</string>
-    <string name="about_donate_summary">OpenManager бесплатен и без рекламы. Если он вам полезен, вы можете поддержать его разработку.</string>
+    <string name="about_donate_summary">FM бесплатен и без рекламы. Если он вам полезен, вы можете поддержать его разработку.</string>
     <string name="about_donate_crypto_title">Поддержать в Crypto</string>
     <string name="about_donate_crypto_subtitle">Нажмите на монету, чтобы скопировать адрес</string>
     <string name="about_donate_crypto_copied_format">Адрес %1$s скопирован</string>
     <string name="om_text_editor_backup_on_save">Резервная копия при сохранении</string>
     <string name="om_text_editor_backup_on_save_summary">Сохранять прежнюю версию рядом с файлом как имя.bak</string>
-    <string name="om_android_data_no_root_message_format">Android 11 и новее закрывают %1$s для приложений без root. Shizuku (бесплатно, без root: запускается через отладку по Wi-Fi) даёт OpenManager полный доступ, как в MT Manager. На некоторых телефонах системный доступ к папке ещё работает; в новых версиях Android он предлагает только Download.</string>
+    <string name="om_android_data_no_root_message_format">Android 11 и новее закрывают %1$s для приложений без root. Shizuku (бесплатно, без root: запускается через отладку по Wi-Fi) даёт FM полный доступ, как в MT Manager. На некоторых телефонах системный доступ к папке ещё работает; в новых версиях Android он предлагает только Download.</string>
     <string name="om_android_data_try_folder_grant">Доступ к папке</string>
     <string name="om_android_data_picker_refused_format">Системный выбор папки вернул «%1$s» вместо %2$s: эта версия Android больше не даёт открыть её приложениям без root. Используйте Shizuku (root не нужен) или откройте %2$s в системном приложении «Файлы», чтобы скопировать нужное в Download.</string>
     <string name="om_android_data_open_system_files">Системные «Файлы»</string>
@@ -907,7 +907,7 @@
     <string name="om_sdb_empty">Здесь ничего нет</string>
     <string name="om_sdb_read_only">Только чтение: Android показывает приложениям лишь часть настроек. С root или Shizuku видны все, и их можно менять.</string>
     <string name="om_sdb_partial">Эти настройки можно менять, но Android показывает приложениям лишь их часть. С root или Shizuku видны все.</string>
-    <string name="om_sdb_warning">С этими значениями работает сам Android. Ошибка может нарушить часть системы. OpenManager запоминает прежнее значение каждого параметра: вернуть его можно на вкладке «Изменённые».</string>
+    <string name="om_sdb_warning">С этими значениями работает сам Android. Ошибка может нарушить часть системы. FM запоминает прежнее значение каждого параметра: вернуть его можно на вкладке «Изменённые».</string>
     <string name="om_sdb_understood">Понятно</string>
     <string name="om_sdb_delete_message">Удалить этот параметр? Android возьмёт значение по умолчанию или создаст его заново.</string>
     <plurals name="om_archive_volumes_hint_format">
@@ -928,7 +928,7 @@
     <string name="om_watch_shared">Этого пользователя Android делят %1$d приложений: здесь видно, что делают все они.</string>
     <string name="om_watch_not_seen">Ядро этого телефона не показывает: %1$s.</string>
     <string name="om_watch_unsupported">Ядро этого телефона не позволяет это.\n%1$s</string>
-    <string name="om_watch_needs_root">Нужен root: разрешите его для OpenManager и снова нажмите «Начать».</string>
+    <string name="om_watch_needs_root">Нужен root: разрешите его для FM и снова нажмите «Начать».</string>
     <string name="om_watch_lost">Слишком много сразу: пропущено %1$d.</string>
     <string name="om_watch_save">Сохранить список</string>
     <string name="om_watch_saved">Сохранено в %1$s</string>
@@ -961,7 +961,7 @@
     <string name="om_mem_about">Только просмотр: в приложении ничего не меняется, и увиденное не покидает этот телефон.</string>
     <string name="om_mem_summary">Областей: %1$d · всего %2$s · доступно для записи %3$s</string>
     <string name="om_mem_working">Чтение памяти…</string>
-    <string name="om_mem_needs_root">Нужен root: разрешите его для OpenManager и нажмите «Повторить».</string>
+    <string name="om_mem_needs_root">Нужен root: разрешите его для FM и нажмите «Повторить».</string>
     <string name="om_mem_not_running">Приложение не запущено. Откройте его, вернитесь сюда и нажмите «Повторить».</string>
     <string name="om_mem_failed">Не удалось выполнить.\n%1$s</string>
     <string name="om_mem_tab_maps">Карта</string>

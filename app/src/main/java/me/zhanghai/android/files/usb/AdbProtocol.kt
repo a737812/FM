@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -75,7 +75,7 @@ object AdbProtocol {
         return intArrayOf(command, arg0, arg1, length)
     }
 
-    fun connect(): Message = Message(CNXN, VERSION, MAX_PAYLOAD, "host::OpenManager\u0000".toByteArray())
+    fun connect(): Message = Message(CNXN, VERSION, MAX_PAYLOAD, "host::FM\u0000".toByteArray())
 
     fun open(localId: Int, destination: String): Message =
         Message(OPEN, localId, 0, (destination + "\u0000").toByteArray())

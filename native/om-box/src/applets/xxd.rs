@@ -140,11 +140,11 @@ mod tests {
 
     #[test]
     fn dump_and_revert() {
-        let line = format_line(0, &b"Hello, OpenManager!"[..16], 16, 2, false, false);
+        let line = format_line(0, &b"Hello, FM!"[..16], 16, 2, false, false);
         assert_eq!(line, "00000000: 4865 6c6c 6f2c 204f 7065 6e4d 616e 6167  Hello, OpenManag\n");
         let short = format_line(16, b"er!", 16, 2, false, false);
         assert_eq!(short, "00000010: 6572 21                                  er!\n");
-        assert_eq!(revert(format!("{line}{short}").as_bytes(), false), b"Hello, OpenManager!");
+        assert_eq!(revert(format!("{line}{short}").as_bytes(), false), b"Hello, FM!");
         assert_eq!(revert(b"48656c6c6f\n", true), b"Hello");
     }
 }

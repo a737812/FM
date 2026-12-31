@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# OpenManager Syscall & ImGui Test Runner for Android Emulator & Physical Devices
+# FM Syscall & ImGui Test Runner for Android Emulator & Physical Devices
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "=========================================================="
-echo "   Running OpenManager Native C/C++ & ImGui Test Script   "
+echo "   Running FM Native C/C++ & ImGui Test Script   "
 echo "=========================================================="
 
 # 1. Detect target device/emulator ABI

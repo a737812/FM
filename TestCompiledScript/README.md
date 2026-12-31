@@ -1,4 +1,4 @@
-# TestCompiledScript – OpenManager Native C / C++ & Dear ImGui Test Suite
+# TestCompiledScript – FM Native C / C++ & Dear ImGui Test Suite
 
 Módulo de pruebas nativas compiladas en C y C++ para Android utilizando Android NDK y la librería gráfica **Dear ImGui**.
 

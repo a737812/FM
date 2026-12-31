@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenManager</title>
+<title>FM</title>
 <style>
 :root{--bg:#121417;--panel:#1b1e23;--row:#20242a;--hover:#2a2f37;--text:#e8eaed;--dim:#9aa0a6;--accent:#4f8cff;--danger:#ff6b6b;--ok:#3ccf91}
 *{box-sizing:border-box}
@@ -64,7 +64,7 @@ td.act button{padding:4px 8px;font-size:12px}
 </head>
 <body>
 <header>
-  <span class="brand">📁 OpenManager</span><span class="dev" id="dev"></span>
+  <span class="brand">📁 FM</span><span class="dev" id="dev"></span>
   <nav class="crumbs" id="crumbs"></nav>
   <button id="chatBtn"></button>
 </header>
@@ -109,13 +109,13 @@ filter:"Filtrar en esta carpeta",empty:"Carpeta vacía",drop:"Suelta los archivo
 confirmRm:"¿Borrar {n} elemento(s)? No se puede deshacer.",exists:"Ya existe un archivo con ese nombre. ¿Reemplazarlo?",free:"{f} libres de {t}",rename:"Renombrar",
 code:"El código ya no es válido. Vuelve a introducirlo.",failed:"Error: ",locked:"Acceso bloqueado por demasiados códigos incorrectos. Reinícialo en el móvil.",
 chat:"Chat con el móvil",send:"Enviar",write:"Mensaje",sendFile:"Enviar un archivo",tooLong:"El mensaje es demasiado largo.",offline:"Sin conexión con el móvil. Reintentando…",
-chatNote:"Los archivos se guardan en Download/OpenManager del móvil. Los mensajes desaparecen al detener el acceso."}
+chatNote:"Los archivos se guardan en Download/FM del móvil. Los mensajes desaparecen al detener el acceso."}
 :{refresh:"Refresh",newFolder:"New folder",upload:"Upload files",download:"Download",delete:"Delete",name:"Name",size:"Size",modified:"Modified",
 filter:"Filter this folder",empty:"Empty folder",drop:"Drop files to upload them here",folderName:"Folder name",newName:"New name",
 confirmRm:"Delete {n} item(s)? This cannot be undone.",exists:"A file with this name exists. Replace it?",free:"{f} free of {t}",rename:"Rename",
 code:"The code is no longer valid. Enter it again.",failed:"Error: ",locked:"Access locked after too many wrong codes. Restart it on the phone.",
 chat:"Chat with the phone",send:"Send",write:"Message",sendFile:"Send a file",tooLong:"The message is too long.",offline:"No connection to the phone. Trying again…",
-chatNote:"Files are saved in the phone's Download/OpenManager. Messages are gone when the access stops."};
+chatNote:"Files are saved in the phone's Download/FM. Messages are gone when the access stops."};
 var params=new URLSearchParams(location.search);
 var key=params.get("k")||sessionStorage.getItem("omk")||"";
 if(params.get("k")){sessionStorage.setItem("omk",key);history.replaceState(null,"",location.pathname+location.hash);}

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -30,7 +30,7 @@ class KeystoreGeneratorHelperTest {
                 generateBks = false,
                 generateAospKeys = false,
                 commonName = "Test Developer",
-                organizationName = "OpenManager Team",
+                organizationName = "FM Team",
                 country = "ES"
             )
 
@@ -55,7 +55,7 @@ class KeystoreGeneratorHelperTest {
             assertNotNull(cert)
             assertEquals("RSA", privateKey.algorithm)
             assertTrue(cert.subjectX500Principal.name.contains("Test Developer"))
-            assertTrue(cert.subjectX500Principal.name.contains("OpenManager Team"))
+            assertTrue(cert.subjectX500Principal.name.contains("FM Team"))
         } finally {
             tempDir.deleteRecursively()
         }

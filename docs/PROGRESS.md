@@ -1,7 +1,7 @@
-# OpenManager Development Progress
+# FM Development Progress
 
 ## Resumen del Proyecto
-OpenManager es un administrador de archivos avanzado y suite de ingeniería inversa para Android con paridad funcional completa respecto a MT Manager.
+FM es un administrador de archivos avanzado y suite de ingeniería inversa para Android con paridad funcional completa respecto a MT Manager.
 
 ---
 
@@ -13,7 +13,7 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
 - [x] Auditoría de fallos y diseño de paridad.
 
 ### Fase 1 – Implementación y Estabilidad (100% Completo)
-1. **Crash Handler Global (`app/CrashHandler.kt`)**: ✅ Implementado y registrado en `AppInitializers.kt`. Captura información del sistema, memoria, hilos y traza en `/sdcard/OpenManager/crash_logs/`.
+1. **Crash Handler Global (`app/CrashHandler.kt`)**: ✅ Implementado y registrado en `AppInitializers.kt`. Captura información del sistema, memoria, hilos y traza en `/sdcard/FM/crash_logs/`.
 2. **Editor de Recursos ARSC (`resources.arsc`)**: ✅ `ArscEngine.kt` y `ArscEditorActivity.kt` implementados con navegación por pestañas (Cadenas, Recursos, Paquetes), edición interactiva, recálculo atómico de desplazamientos y tamaños de chunks y guardado persistente.
 3. **Motor AXML (`file/AxmlEngine.kt`)**: ✅ Decodificación y re-ensamblado directo de cabeceras binarias y pool de cadenas para `AndroidManifest.xml`.
 4. **Suite de Pruebas Unitarias**: ✅ Tests automatizados `HexBufferTest.kt` y `ArscEngineTest.kt` creados con JUnit 4.
@@ -49,11 +49,11 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
 
 21. **Sistema de Errores y Logs Estilo MP-Manager / MT Manager (`CrashHandler.kt`, `CrashReportActivity.kt`, `activity_crash_report.xml`, `FileJob.kt`, `SettingsPreferenceFragment.kt`, `settings.xml`)**: ✅
 - Captura global de excepciones no controladas y fallos de operaciones.
-- Creación automática de archivos de log detallados (`crash_yyyyMMdd_HHmmss.log` y `error_yyyyMMdd_HHmmss.log`) en la carpeta `/storage/emulated/0/OpenManager/logs/` y copia directa en `/storage/emulated/0/OpenManager/`.
-- Encabezado técnico profesional exhaustivo estilo MP-Manager: fecha/hora, versión de OpenManager (1.9.4 / 44), PID, información del dispositivo (fabricante, modelo, arquitectura ABI, versión de Android/SDK API, huella del sistema), consumo de memoria RAM total/disponible, memoria heap Dalvik, información del hilo y traza de error (stacktrace) completa.
+- Creación automática de archivos de log detallados (`crash_yyyyMMdd_HHmmss.log` y `error_yyyyMMdd_HHmmss.log`) en la carpeta `/storage/emulated/0/FM/logs/` y copia directa en `/storage/emulated/0/FM/`.
+- Encabezado técnico profesional exhaustivo estilo MP-Manager: fecha/hora, versión de FM (1.9.4 / 44), PID, información del dispositivo (fabricante, modelo, arquitectura ABI, versión de Android/SDK API, huella del sistema), consumo de memoria RAM total/disponible, memoria heap Dalvik, información del hilo y traza de error (stacktrace) completa.
 - Pantalla dedicada de reporte de error (`CrashReportActivity`) ejecutada en proceso independiente `:crash`, con aviso visual de ubicación del log, visualizador de traza monoespaciada con scroll horizontal/vertical y selección de texto, botón para copiar informe al portapapeles, botón para compartir, botón para abrir archivo de log en editor/visor de texto, botón de reinicio limpio de la aplicación y botón de cierre.
-- Integración en fallos de tareas en segundo plano (`FileJob`), operaciones de archivos, descompilador, inyector, generador de keystores y editor de texto para registrar automáticamente logs de error en `/storage/emulated/0/OpenManager/logs/`.
-- Acceso directo en Ajustes -> Otros -> 'Registros de error (Logs)' para explorar de inmediato la carpeta `/storage/emulated/0/OpenManager/logs` en el gestor de archivos.
+- Integración en fallos de tareas en segundo plano (`FileJob`), operaciones de archivos, descompilador, inyector, generador de keystores y editor de texto para registrar automáticamente logs de error en `/storage/emulated/0/FM/logs/`.
+- Acceso directo en Ajustes -> Otros -> 'Registros de error (Logs)' para explorar de inmediato la carpeta `/storage/emulated/0/FM/logs` en el gestor de archivos.
 
 22. **Categorización de Ajustes Estilo MP-Manager y Flag de Estado del Superusuario (`SuperuserDetector.kt`, `SuperuserStatusPreference.kt`, `preference_superuser_flag.xml`, `preference_category_mp.xml`, `settings.xml`)**: ✅
 - Categorización visual estilo MP-Manager / MT Manager con títulos de sección destacados (`15.5sp`, negrita, barra indicadora de acento `bg_category_pill.xml`) y subtítulos descriptivos para cada una de las 10 categorías de configuración.
@@ -98,13 +98,13 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
   - Validado con pruebas unitarias en `NavigationLogicTest.kt`.
 
 25. **Apktool en Segundo Plano, Cancelación Interactiva y Notificaciones (`ApktoolManager.kt`, `ApktoolService.kt`, `ApktoolPaths.kt`, `ApktoolHubDialogFragment.kt`) (v1.9.8)**: ✅
-- Jerarquía de rutas estructurada estilo MT Manager: `OpenManager/ApkTool/<paquete>/decomp_java/`, `decomp_smali/`, etc.
+- Jerarquía de rutas estructurada estilo MT Manager: `FM/ApkTool/<paquete>/decomp_java/`, `decomp_smali/`, etc.
 - Servicio en primer plano (`ApktoolService`) con notificación persistente, barra de progreso indeterminada/determinada, botón de acción "Cancelar" interactivo directo desde la notificación y botón de "Ocultar" en el diálogo.
 - Soporte de cancelación cooperativa de tareas y descompilación asíncrona segura.
 
 26. **Perfeccionamiento del Detector de Superusuario, Respeto de Ajustes y Detección de Gestores Modificados (`SuperuserDetector.kt`, `SuperuserStatusPreference.kt`, `LibSuFileServiceLauncher.kt`, `RootFileService.kt`, `donottranslate_prefs.xml`, `SettingsPreferenceFragment.kt`) (v1.9.9)**: ✅
 - **Activación por defecto de solicitud de root**: Corregido `pref_default_value_request_root_permission` a `true` en `donottranslate_prefs.xml` para que la app solicite permisos de superusuario por defecto de forma transparente.
-- **Respeto estricto del ajuste "Pedir permiso de root"**: Si el interruptor está desactivado en Ajustes > Inicio, OpenManager nunca invoca comandos `su` ni reporta acceso root activo; el flag muestra el gestor pasivamente como "(Desactivado)" con chip visual "DESACTIVADO" y `RootFileService` previene llamadas de elevación.
+- **Respeto estricto del ajuste "Pedir permiso de root"**: Si el interruptor está desactivado en Ajustes > Inicio, FM nunca invoca comandos `su` ni reporta acceso root activo; el flag muestra el gestor pasivamente como "(Desactivado)" con chip visual "DESACTIVADO" y `RootFileService` previene llamadas de elevación.
 - **Detección exhaustiva de paquetes de root específicos**:
   - `df.root` / `com.df.root` / `org.df.root` (DFRoot Jailbreak / Exploit)
   - `com.resukisu.resukisu` (KernelSU Next / ResuKisu)
@@ -186,11 +186,11 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
 - **Suite de Pruebas Unitarias Actualizada (`SuperuserDetectorTest.kt`)**:
   - Validación de recursos de iconos nuevos, asignación de `ic_shield_locked` a `SuperuserType.NONE` y consistencia de drawables de gradiente.
 
-30. **Renombrado de Paquete a com.y.om, Indicador de Carga Eficiente (0 CPU/RAM), Pestaña de Propiedades de Script Estilo APK, Detección de KernelSU /data/adb/ksu/bin y Corrección de Crash en Raíz (v1.9.13)**: ✅
-- **Renombrado de Paquete de la Aplicación a `com.y.om`**:
-  - Actualizado `applicationId 'com.y.om'`, `versionCode 53` y `versionName '1.9.13'` en `app/build.gradle`.
+30. **Renombrado de Paquete a io.fm, Indicador de Carga Eficiente (0 CPU/RAM), Pestaña de Propiedades de Script Estilo APK, Detección de KernelSU /data/adb/ksu/bin y Corrección de Crash en Raíz (v1.9.13)**: ✅
+- **Renombrado de Paquete de la Aplicación a `io.fm`**:
+  - Actualizado `applicationId 'io.fm'`, `versionCode 53` y `versionName '1.9.13'` en `app/build.gradle`.
   - Autoridades de proveedores dinámicas generadas a partir de `applicationId`: `${applicationId}.app_provider`, `${applicationId}.file_provider`, `${applicationId}.shizuku`.
-  - Actualizado `shortcuts.xml` (`targetPackage="com.y.om"`) y scripts de smoke test en emulador (`tools/emulator-smoke-test.sh`).
+  - Actualizado `shortcuts.xml` (`targetPackage="io.fm"`) y scripts de smoke test en emulador (`tools/emulator-smoke-test.sh`).
 - **Indicador de Carga Superior de Alto Rendimiento para Búsqueda y Navegación de Directorios (`LinearProgressIndicator`)**:
   - Incorporado `LinearProgressIndicator` (`directoryProgressBar`, color azul Material `#2196F3`, grosor 3dp) en la parte superior de la lista en `file_list_fragment_content_include.xml`.
   - Activación reactiva durante estados de carga (`stateful is Loading`) o búsqueda activa (`viewModel.searchState.isSearching`).
@@ -211,7 +211,7 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
   - **Formato de Fin de Línea Interactivo**: Detección de Unix LF vs Windows CRLF; advertencia destacada en caso de CRLF por incompatibilidad con Android/Linux, y **acción de 1-toque para convertir instantáneamente los saltos de línea a Unix LF**.
   - **Permisos POSIX y Concesión de Ejecución**: Formato legible `-rwxr-xr-x (755)` / `rw-r--r-- (644)` con acción interactiva para alternar o conceder permiso de ejecución (`chmod +x`).
   - **Estadísticas de Código**: Conteo instantáneo de líneas, palabras, caracteres y juego de caracteres UTF-8 mediante escaneo en segundo plano sin fugas de memoria.
-  - **Acciones Rápidas Integradas**: Acceso directo para "Ejecutar script" (lanzando diálogo de ejecución y terminal) y "Editar código" (abriendo en el editor de texto/código de OpenManager).
+  - **Acciones Rápidas Integradas**: Acceso directo para "Ejecutar script" (lanzando diálogo de ejecución y terminal) y "Editar código" (abriendo en el editor de texto/código de FM).
 - **Suite de Pruebas Unitarias Ampliada (`SuperuserDetectorTest.kt`)**:
   - Incorporada prueba automatizada `testKernelSuWithKsuBinPath()` validando detección de KernelSU con `/data/adb/ksu/bin`.
 
@@ -267,7 +267,7 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
 - **Corrección de Falso Positivo "Working" al Revocar Root**:
   - Resuelto el fallo donde `SuperuserStatusPreference.kt` reportaba "Working" con tarjeta verde aunque el usuario hubiera revocado el permiso de root en KernelSU/Magisk. La condición anterior evaluaba `(status.type != NONE)` como suficiente para asumir root concedido.
   - Corregida la condición: ahora `hasRoot` requiere estrictamente `status.isRootEnabledInSettings && (status.isRootGranted || status.hasDfRoot)`.
-  - Si los privilegios no están concedidos a OpenManager, la tarjeta muestra con precisión absoluta: degradado gris, icono de escudo protegido, "No Root", icono de X roja en la esquina inferior y oculta el encabezado del gestor.
+  - Si los privilegios no están concedidos a FM, la tarjeta muestra con precisión absoluta: degradado gris, icono de escudo protegido, "No Root", icono de X roja en la esquina inferior y oculta el encabezado del gestor.
   - `SuperuserDetector.kt`: `testRootExecutionSafe()` evalúa en tiempo real `su -c id` asegurando que no se usen cachés obsoletos en memoria y cerrando instancias caducadas con `Shell.getCachedShell()?.close()`.
 - **Desempaquetado Limpio de Excepciones en Apktool (`ApktoolExecutionService.kt`)**:
   - Incorporado desempaquetado de causa raíz (`generateSequence(t) { it.cause }.lastOrNull()`) para mostrar mensajes claros y descriptivos en lugar del nombre genérico de clase `ExceptionInInitializerError`.
@@ -384,7 +384,7 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
   - Se eliminó el atajo `|| status.hasDfRoot` en `SuperuserStatusPreference.kt`: `hasRoot` ahora exige estricta y obligatoriamente `status.isRootEnabledInSettings && status.isRootGranted`.
   - La tarjeta de Ajustes solo se torna verde y muestra "Working" si la ejecución de `su -c id` retorna exit code 0 y confirma fehacientemente privilegios `uid=0(root)`.
 - **Comportamiento Visual y Diagnóstico Honesto sin Root**:
-  - Si una app de gestor está instalada pero el dispositivo no tiene root o OpenManager no fue autorizado:
+  - Si una app de gestor está instalada pero el dispositivo no tiene root o FM no fue autorizado:
     - Tarjeta en gris tenue (`bg_superuser_card_gray`), icono de escudo cerrado (`ic_shield_locked`), texto `"No Root"` e icono rojo de error (`ic_circle_error_red`) en la esquina.
     - Encabezado oculto (`GONE`) de acuerdo con la especificación de diseño ("en el nombre del manager no dirá nd").
     - Diálogo interactivo al pulsar: aclara con total precisión que la app de gestión está instalada en el sistema pero el dispositivo opera en modo estándar seguro sin elevación de privilegios, ofreciendo un botón para abrir el gestor.
@@ -527,11 +527,11 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
 ### Hito 49: Unificación de Detección de DFROOT, DirtyFlag y KernelSU con el Motor Central SuperuserDetector (v1.9.34)
 - **Eliminación de Detecciones Duplicadas e Integración Centralizada**:
   - Se eliminó la detección ad-hoc separada en `DeadManProtectionManager.kt` que mantenía listas y comprobaciones paralelas.
-  - Se consolidaron todas las firmas y heurísticas de **DFRoot y DirtyFlag** dentro del motor central y autorizado [SuperuserDetector.kt](file:///c:/Users/Usuario/Documents/ANDROID/OpenManager/app/src/main/java/me/zhanghai/android/files/provider/root/SuperuserDetector.kt):
+  - Se consolidaron todas las firmas y heurísticas de **DFRoot y DirtyFlag** dentro del motor central y autorizado [SuperuserDetector.kt](file:///c:/Users/Usuario/Documents/ANDROID/FM/app/src/main/java/me/zhanghai/android/files/provider/root/SuperuserDetector.kt):
     - Paquetes de DFRoot y DirtyFlag (`df.root`, `com.df.root`, `org.df.root`, `com.diabl0w.dfroot`, `io.github.diabl0w.dfroot`, `org.dfroot`, `com.dfroot`, `me.dfroot`, `com.df.jailbreak`, `com.dirtyflag`, `org.dirtyflag`, `me.dirtyflag`, `com.diablo.dirtyflag`).
     - Binarios y scripts temporales en `/data/local/tmp` (`dfroot`, `dfroot.sh`, `dirtyflag`, `dirty_flag`).
     - Propiedades del sistema (`ro.boot.dirtyflag`, `ro.dfroot`).
-  - Detección de **KernelSU y KernelSU Next** unificada en [SuperuserDetector.kt](file:///c:/Users/Usuario/Documents/ANDROID/OpenManager/app/src/main/java/me/zhanghai/android/files/provider/root/SuperuserDetector.kt):
+  - Detección de **KernelSU y KernelSU Next** unificada en [SuperuserDetector.kt](file:///c:/Users/Usuario/Documents/ANDROID/FM/app/src/main/java/me/zhanghai/android/files/provider/root/SuperuserDetector.kt):
     - Controladores `/dev/kernelsu` y `/dev/ksunext`.
     - Rutas en `/data/adb/ksu`, `/data/adb/ksun`, `/data/adb/ksu/bin`, `/system/bin/ksud`.
     - Paquetes oficiales y forks (`me.weishu.kernelsu`, `org.kernelsu`, `com.resukisu.resukisu`, `org.kernelsu.next`, `com.rifsxd.ksunext`, `org.tiann.kernelsu.next`).
@@ -540,7 +540,7 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
   - `DeadManProtectionManager.shouldAutoActivate(context)` delega directamente a `SuperuserDetector.detectDfRoot(...)` y `SuperuserDetector.isKernelSuDetected(...)`.
   - Aprovechamiento del estado en caché `SuperuserDetector.cachedStatus` para verificaciones instantáneas de cero sobrecarga en operaciones de archivos y terminal.
 - **Cobertura de Pruebas Unitarias**:
-  - Nuevas pruebas en [SuperuserDetectorTest.kt](file:///c:/Users/Usuario/Documents/ANDROID/OpenManager/app/src/test/java/me/zhanghai/android/files/provider/root/SuperuserDetectorTest.kt) y [DeadManProtectionManagerTest.kt](file:///c:/Users/Usuario/Documents/ANDROID/OpenManager/app/src/test/java/me/zhanghai/android/files/provider/root/DeadManProtectionManagerTest.kt) validando la detección unificada y delegada.
+  - Nuevas pruebas en [SuperuserDetectorTest.kt](file:///c:/Users/Usuario/Documents/ANDROID/FM/app/src/test/java/me/zhanghai/android/files/provider/root/SuperuserDetectorTest.kt) y [DeadManProtectionManagerTest.kt](file:///c:/Users/Usuario/Documents/ANDROID/FM/app/src/test/java/me/zhanghai/android/files/provider/root/DeadManProtectionManagerTest.kt) validando la detección unificada y delegada.
 
 ### Hito 50: Elevación con Root o Shizuku y Mejora Integral de Estabilidad en Apps en Ejecución (v1.9.35)
 - **Solicitud Automática e Interactiva de Permisos Root y Shizuku**:
@@ -602,7 +602,7 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
   - Confinamiento de certificados de usuario exclusivamente a compilaciones de depuración (`debug-overrides`).
 - **#4 [BAJA] Acotamiento de Exenciones de Hidden APIs en Runtime JNI**:
   - Eliminación de las exenciones globales wildcard (`""` o `"L"`) en `hiddenapi.c`.
-  - Definición de lista blanca estricta (`EXEMPTION_PREFIXES`) limitada a las firmas de clases de sistema necesarias para OpenManager, con captura y limpieza de excepciones JNI.
+  - Definición de lista blanca estricta (`EXEMPTION_PREFIXES`) limitada a las firmas de clases de sistema necesarias para FM, con captura y limpieza de excepciones JNI.
 - **#5 [ALTA] Mitigación de CVE-2026-15028 en `libarchive:1.1.7` (CVSS 8.6)**:
   - Implementación del sanitizador continuo con estado `ArchiveSecuritySanitizer.StreamSanitizer` en `ReadArchive.kt` para inspeccionar flujos de entrada en tiempo real y neutralizar secuencias malformadas de atributos extendidos `SUN.holesdata` en cabeceras PAX de archivos TAR.
 - **#6 [ALTA] Mitigación de CVE-2026-14164 en `libarchive:1.1.7` (CVSS 7.8)**:
@@ -715,7 +715,7 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
 - **Configuración Predeterminada Desactivada (`donottranslate_prefs.xml`, `Settings.kt`)**:
   - Ajuste de `pref_default_value_enable_recycle_bin` a `false` ("Que vendrá off") de manera predeterminada.
 - **Flujo de Acceso desde el Cajón Lateral (`FileListActivity.kt`)**:
-  - Si la papelera está habilitada: navega a `/storage/emulated/0/OpenManager/.recycle`, garantizando la existencia de la carpeta y del archivo oculto `.nomedia`.
+  - Si la papelera está habilitada: navega a `/storage/emulated/0/FM/.recycle`, garantizando la existencia de la carpeta y del archivo oculto `.nomedia`.
   - Si la papelera está desactivada: despliega un diálogo informativo que permite activarla y abrirla de inmediato, o entrar a Ajustes.
 - **Eliminación Definitiva dentro de la Papelera y Casilla Condicional (`ConfirmDeleteFilesDialogFragment.kt`, `FileListFragment.kt`)**:
   - Si se eliminan archivos dentro de la papelera (`isInsideRecycleBin`), se activa el diálogo de eliminación definitiva permanente (`FileJobService.delete`).
@@ -741,7 +741,7 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
 - **Comprobación Manual con Diálogos Modales (`SettingsPreferenceFragment.kt`, `UpdateChecker.kt`)**:
   - Al pulsar "Buscar actualizaciones" en Ajustes:
     - Despliega indicador modal de carga: `"Comprobando versiones disponibles en GitHub…"`.
-    - Si está al día: Diálogo `"OpenManager está al día"` informando la versión actual y el canal.
+    - Si está al día: Diálogo `"FM está al día"` informando la versión actual y el canal.
     - Si hay actualización: Diálogo con el canal detectado, versión actual vs nueva, tamaño de APK, notas de la versión scrolleables y botones para "Descargar e instalar", "Ver en GitHub" y "Más tarde".
     - Si hay fallo de red: Diálogo de error con botón "Reintentar".
 - **Detección Automática de Canal del Celular (Debug vs Release / Estable) (`UpdateChecker.kt`)**:
@@ -750,14 +750,14 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
   - Para compilaciones Release / Estable: selecciona automáticamente el activo `*-release.apk`.
 - **Gestor de Descarga en Tiempo Real e Instalación Directa (`UpdateChecker.kt`, `ApkInstallHelper.kt`, `dialog_update_download.xml`)**:
   - Descarga con barra de progreso continua `LinearProgressIndicator`, métricas en tiempo real (`MB / Total MB`, `%`, velocidad en `MB/s`) y soporte de redirecciones HTTP múltiples.
-  - Almacenamiento en `/storage/emulated/0/OpenManager/updates/` (o fallback a caché de app).
+  - Almacenamiento en `/storage/emulated/0/FM/updates/` (o fallback a caché de app).
   - Instalación inteligente: soporte para Root silencioso (`pm install`), Shizuku Shell o `PackageInstaller` del sistema mediante `FileProvider`.
 - **Pruebas Unitarias Automatizadas (`UpdateCheckerLogicTest.kt`)**:
   - Pruebas de comparación de versiones, selección de canal Debug vs Release, fallback ante APK único, parseo de JSON de GitHub Releases, formateo de tamaños y valor predeterminado `false` del interruptor.
 
 ### Hito 59: Corrección y Blindaje de Archivos Script (.sh) y Binarios dentro de Archivos Comprimidos (Paridad MT Manager)
 - **Apertura Directa en Editor de Texto (`FileListFragment.kt`, `ScriptRunnerHelper.kt`)**:
-  - Al explorar dentro de cualquier archivo comprimido (ZIP, APK, TAR, etc.) y pulsar sobre un script (`.sh`, `.bash`, `.zsh`, etc.), OpenManager ahora lo abre de inmediato en el Editor de Texto (`TextEditorActivity`), exactamente como lo hace MT Manager.
+  - Al explorar dentro de cualquier archivo comprimido (ZIP, APK, TAR, etc.) y pulsar sobre un script (`.sh`, `.bash`, `.zsh`, etc.), FM ahora lo abre de inmediato en el Editor de Texto (`TextEditorActivity`), exactamente como lo hace MT Manager.
   - Se eliminó el intento erróneo de enrutar rutas virtuales de archivos comprimidos hacia `ScriptRunnerHelper.showScriptActionDialog`, el cual causaba caídas al intentar operaciones POSIX y llamadas nativas de libarchive en el hilo principal.
 - **Blindaje Defensivo en `ScriptRunnerHelper.kt`**:
   - `isExecutableOrScript(file)` y `isExecutableOrScript(path)` retornan estrictamente `false` si la ruta es un `ArchivePath`.
@@ -831,25 +831,25 @@ OpenManager es un administrador de archivos avanzado y suite de ingeniería inve
 - **Ampliación de Pruebas Unitarias**:
   - Actualización de `RecycleBinLogicTest.kt` validando que la opción predeterminada sea OFF, el ocultamiento del drawer y el comportamiento del diálogo de borrado.
 
-- **Acreditación Exclusiva de Autoría a Uamo11**:
-  - Actualización completa de la autoría de OpenManager para certificar a **Uamo11** como su único autor y desarrollador.
+- **Acreditación Exclusiva de Autoría a a737812**:
+  - Actualización completa de la autoría de FM para certificar a **a737812** como su único autor y desarrollador.
   - Creación del nuevo recurso vectorial de alta calidad `web_icon_white_24dp.xml` (globo terráqueo Material Design) para representar su sitio web personal.
-  - Configuración de enlaces directos a su página web ([uam.lol](https://uam.lol)) y a su perfil de GitHub ([github.com/uamo11](https://github.com/uamo11)).
-  - Modificación de los 34 archivos de idioma (`app/src/main/res/values-*/strings.xml`) asegurando que `about_author_name_title` sea invariablemente `Uamo11`.
+  - Configuración de enlaces directos a su página web ([a737812.github.io/FM](https://a737812.github.io/FM)) y a su perfil de GitHub ([github.com/a737812](https://github.com/a737812)).
+  - Modificación de los 34 archivos de idioma (`app/src/main/res/values-*/strings.xml`) asegurando que `about_author_name_title` sea invariablemente `a737812`.
 - **Sección Dedicada de Agradecimientos y Proyecto Base (Hai Zhang / Shangai)**:
   - Creación de una tarjeta independiente `"Agradecimientos y Proyecto Base"` (`cardAcknowledgements`) que rinde homenaje a **Hai Zhang (Shangai)** por ser el autor del proyecto base original Material Files.
   - Enlaces directos a su perfil de desarrollador (`github.com/zhanghai`) y al repositorio base (`github.com/zhanghai/MaterialFiles`).
-- **Rediseño Modular en Material Cards de «Acerca de OpenManager» (`about_fragment.xml`, `AboutFragment.kt`)**:
+- **Rediseño Modular en Material Cards de «Acerca de FM» (`about_fragment.xml`, `AboutFragment.kt`)**:
   - Estructuración limpia en 3 tarjetas MaterialCardView:
-    1. `cardAppInfo`: Datos de la app, versión actual, repositorio oficial (`github.com/uamo11/OpenManager`), licencias de código abierto (GPLv3) y política de privacidad.
-    2. `cardAuthor`: Ficha del autor (Uamo11), sitio web (`uam.lol`) y GitHub (`uamo11`).
+    1. `cardAppInfo`: Datos de la app, versión actual, repositorio oficial (`github.com/a737812/FM`), licencias de código abierto (GPLv3) y política de privacidad.
+    2. `cardAuthor`: Ficha del autor (a737812), sitio web (`a737812.github.io/FM`) y GitHub (`a737812`).
     3. `cardAcknowledgements`: Agradecimiento a Hai Zhang (Shangai) y enlace a Material Files.
   - Implementación de navegación inteligente: al hacer clic en `"Agradecimientos"` en la sección de Ajustes (`SettingsPreferenceFragment`), se envía `EXTRA_SCROLL_TO_ACKNOWLEDGEMENTS`, activando un desplazamiento automático (`smoothScrollTo`) directamente hasta la tarjeta de agradecimientos.
 
 - **Detección Dinámica de Root en Caliente (`SuperuserDetector.kt`, `FileListActivity.kt`, `SettingsPreferenceFragment.kt`, `SuperuserStatusPreference.kt`, `LibSuFileServiceLauncher.kt`)**:
-  - **Eliminación del bug de salida obligatoria de la app**: Previamente, al conceder permisos root en Magisk, KernelSU, APatch o DFRoot, libsu y `SuperuserDetector` mantenían un estado en caché rígido (`isAppGrantedRoot() == false`) que requería forzar el cierre y reiniciar OpenManager.
+  - **Eliminación del bug de salida obligatoria de la app**: Previamente, al conceder permisos root en Magisk, KernelSU, APatch o DFRoot, libsu y `SuperuserDetector` mantenían un estado en caché rígido (`isAppGrantedRoot() == false`) que requería forzar el cierre y reiniciar FM.
   - **Invalidación dinámica de caché**: Creado `SuperuserDetector.invalidateCache()` que limpia `cachedStatus`, resetea el enfriamiento de fallos de libsu (`LibSuFileServiceLauncher.resetCooldown()`) y cierra shells obsoletos denegados para permitir la obtención inmediata de un shell root activo.
-  - **Re-detección en `onResume()`**: `FileListActivity.onResume()` y `SettingsPreferenceFragment.onResume()` re-evalúan automáticamente los privilegios de superusuario en segundo plano. Si root fue concedido mientras el usuario estaba en otra app o en el diálogo de root, OpenManager actualiza el estado, refresca las estadísticas de disco del drawer y recarga el directorio raíz (`/`) de forma transparente.
+  - **Re-detección en `onResume()`**: `FileListActivity.onResume()` y `SettingsPreferenceFragment.onResume()` re-evalúan automáticamente los privilegios de superusuario en segundo plano. Si root fue concedido mientras el usuario estaba en otra app o en el diálogo de root, FM actualiza el estado, refresca las estadísticas de disco del drawer y recarga el directorio raíz (`/`) de forma transparente.
   - **Re-detección forzada al tocar la tarjeta**: Al pulsar sobre la tarjeta de estado en `Ajustes > Superusuario`, se ejecuta inmediatamente `SuperuserDetector.detect(context, forceRefresh = true)`, garantizando que el diálogo de detalles muestre siempre la información más reciente sin reiniciar.
 - **Corrección Integral de Calidad y Renderizado de Iconos (`preference_superuser_flag.xml`, `SuperuserStatusPreference.kt`, `drawable/`, `drawable-nodpi/`)**:
   - **Supresión del tintado gris parásito**: Eliminado el atributo `app:tint="#B0BEC5"` de `ivRootIcon` en `preference_superuser_flag.xml` y configurada la limpieza completa de tintes (`imageTintList = null` y `clearColorFilter()`) al activar root/shizuku, permitiendo que KernelSU, Magisk, APatch, DFRoot y Shizuku muestren sus colores y detalles originales sin verse opacos ni grisáceos.

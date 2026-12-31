@@ -875,7 +875,7 @@ void translate_syscall_exit(Tracee *tracee)
 		break;
 
 	case PR_getrandom: {
-		/* OpenManager: see filter_missing_getrandom().  It may return
+		/* FM: see filter_missing_getrandom().  It may return
 		 * less than what was asked for, callers go on from there.  */
 		char bytes[4096];
 		size_t size;

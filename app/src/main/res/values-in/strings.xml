@@ -652,10 +652,10 @@
     <string name="about_licenses_title">Lisensi</string>
     <string name="about_privacy_policy_title">Kebijakan privasi</string>
     <string name="about_author_title">Pengembang</string>
-    <string name="about_author_name_title" translatable="false">Uamo11</string>
+    <string name="about_author_name_title" translatable="false">a737812</string>
     <string name="about_author_github_title">Ikuti di GitHub</string>
     <string name="om_editor_font">Font</string>
-    <string name="om_editor_font_mono">OpenManager Mono</string>
+    <string name="om_editor_font_mono">FM Mono</string>
     <string name="om_editor_font_mt">Gaya MT (Roboto)</string>
     <string name="om_editor_font_system_mono">Monospace sistem</string>
     <string name="om_editor_font_sans">Sans serif</string>
@@ -705,13 +705,13 @@
     <string name="om_sqlite_saved">Database disimpan dengan pemilik dan izinnya</string>
     <string name="about_base_project_note">Berbasis Material Files karya Hai Zhang (GPL-3.0)</string>
     <string name="about_donate_title">Donasi</string>
-    <string name="about_donate_summary">OpenManager gratis dan tanpa iklan. Jika bermanfaat bagimu, kamu bisa mendukung pengembangannya.</string>
+    <string name="about_donate_summary">FM gratis dan tanpa iklan. Jika bermanfaat bagimu, kamu bisa mendukung pengembangannya.</string>
     <string name="about_donate_crypto_title">Donasi dengan Crypto</string>
     <string name="about_donate_crypto_subtitle">Ketuk koin untuk menyalin alamatnya</string>
     <string name="about_donate_crypto_copied_format">Alamat %1$s disalin</string>
     <string name="om_text_editor_backup_on_save">Cadangkan saat menyimpan</string>
     <string name="om_text_editor_backup_on_save_summary">Simpan versi sebelumnya sebagai nama.bak di samping file</string>
-    <string name="om_android_data_no_root_message_format">Android 11 dan yang lebih baru memblokir %1$s untuk aplikasi tanpa root. Shizuku (gratis, tanpa root: dimulai lewat Debugging nirkabel) memberi OpenManager akses penuh, seperti di MT Manager. Di beberapa ponsel izin folder sistem masih berfungsi; di versi Android yang lebih baru hanya menawarkan Download.</string>
+    <string name="om_android_data_no_root_message_format">Android 11 dan yang lebih baru memblokir %1$s untuk aplikasi tanpa root. Shizuku (gratis, tanpa root: dimulai lewat Debugging nirkabel) memberi FM akses penuh, seperti di MT Manager. Di beberapa ponsel izin folder sistem masih berfungsi; di versi Android yang lebih baru hanya menawarkan Download.</string>
     <string name="om_android_data_try_folder_grant">Coba izin folder</string>
     <string name="om_android_data_picker_refused_format">Pemilih sistem memberikan folder “%1$s”, bukan %2$s: versi Android ini tidak lagi mengizinkan aplikasi tanpa root membukanya. Gunakan Shizuku (tanpa root), atau buka %2$s di aplikasi Files sistem untuk menyalin yang Anda perlukan ke Download.</string>
     <string name="om_android_data_open_system_files">Aplikasi Files sistem</string>
@@ -810,7 +810,7 @@
     <string name="om_sdb_empty">Tidak ada apa pun di sini</string>
     <string name="om_sdb_read_only">Hanya baca: Android hanya menampilkan sebagian setelannya kepada aplikasi. Dengan root atau Shizuku, semuanya terlihat dan bisa diubah.</string>
     <string name="om_sdb_partial">Anda bisa mengubah setelan ini, tetapi Android hanya menampilkan sebagiannya kepada aplikasi. Dengan root atau Shizuku, semuanya terlihat.</string>
-    <string name="om_sdb_warning">Ini adalah nilai yang dipakai Android sendiri. Nilai yang salah dapat merusak sebagian sistem. OpenManager mengingat nilai awal setiap setelan sehingga bisa dipulihkan di “Diubah”.</string>
+    <string name="om_sdb_warning">Ini adalah nilai yang dipakai Android sendiri. Nilai yang salah dapat merusak sebagian sistem. FM mengingat nilai awal setiap setelan sehingga bisa dipulihkan di “Diubah”.</string>
     <string name="om_sdb_understood">Saya mengerti</string>
     <string name="om_sdb_delete_message">Hapus setelan ini? Android akan memakai nilai bawaannya atau membuatnya lagi.</string>
     <plurals name="om_archive_volumes_hint_format">
@@ -828,7 +828,7 @@
     <string name="om_watch_shared">%1$d aplikasi berbagi pengguna Android ini: aktivitas semuanya muncul di sini.</string>
     <string name="om_watch_not_seen">Kernel ponsel ini tidak menampilkan: %1$s.</string>
     <string name="om_watch_unsupported">Kernel ponsel ini tidak mengizinkannya.\n%1$s</string>
-    <string name="om_watch_needs_root">Perlu root: izinkan untuk OpenManager lalu tekan Mulai lagi.</string>
+    <string name="om_watch_needs_root">Perlu root: izinkan untuk FM lalu tekan Mulai lagi.</string>
     <string name="om_watch_lost">Terlalu banyak sekaligus: %1$d tidak tercatat.</string>
     <string name="om_watch_save">Simpan daftar</string>
     <string name="om_watch_saved">Disimpan di %1$s</string>
@@ -861,7 +861,7 @@
     <string name="om_mem_about">Hanya melihat: tidak mengubah apa pun di aplikasi, dan yang Anda lihat tetap di ponsel ini.</string>
     <string name="om_mem_summary">%1$d wilayah · total %2$s · %3$s dapat ditulisi</string>
     <string name="om_mem_working">Membaca memori…</string>
-    <string name="om_mem_needs_root">Perlu root: izinkan untuk OpenManager lalu tekan Ulangi.</string>
+    <string name="om_mem_needs_root">Perlu root: izinkan untuk FM lalu tekan Ulangi.</string>
     <string name="om_mem_not_running">Aplikasi tidak sedang berjalan. Buka aplikasinya, kembali ke sini, lalu tekan Ulangi.</string>
     <string name="om_mem_failed">Tidak dapat dilakukan.\n%1$s</string>
     <string name="om_mem_tab_maps">Peta</string>

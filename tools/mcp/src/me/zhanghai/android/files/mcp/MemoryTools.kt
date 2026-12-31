@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -88,14 +88,14 @@ class MemoryTools(private val context: Context, private val paths: McpPaths) {
     private fun engine(call: McpCall, command: String, seconds: Long, vararg options: Pair<String, String>): JSONObject {
         val pid = MemoryRules.number(call, "pid", 0, 1L..MemoryRules.MAX_PID)
         val library = context.applicationInfo.nativeLibraryDir?.let { File(it, MemoryEngine.LIBRARY_NAME) }?.takeIf { it.isFile }
-            ?: throw McpToolException("This version of OpenManager does not have the engine that reads the memory")
+            ?: throw McpToolException("This version of FM does not have the engine that reads the memory")
         if (!AppWatch.hasRoot()) throw McpToolException("It needs root")
         return MemoryEngine(library, Process.myUid(), context.packageName).run(call, command, pid, seconds, *options)
     }
 
     private fun dump(call: McpCall): JSONObject {
         if ((call.client.access[McpGroup.FILES] ?: McpAccess.NONE) < McpAccess.CHANGE) {
-            throw McpToolException("This program is not allowed to change files. The person can change it in OpenManager.")
+            throw McpToolException("This program is not allowed to change files. The person can change it in FM.")
         }
         val base = MemoryRules.address(call, "base")
         val seconds = MemoryRules.number(call, "timeout", 120, 1L..600).toLong()
@@ -285,7 +285,7 @@ internal object MemoryRules {
         o=
         case "${'$'}u " in *[!0-9]$ownUid[!0-9]*) o=1 ;; esac
         case "${'$'}n" in *${quote(ownPackage)}*) o=1 ;; esac
-        [ -z "${'$'}o" ] || { echo '{"error":"The memory of OpenManager is not available"}'; exit 1; }
+        [ -z "${'$'}o" ] || { echo '{"error":"The memory of FM is not available"}'; exit 1; }
         exec ${(listOf(library) + arguments).joinToString(" ") { quote(it) }}
     """.trimIndent()
 

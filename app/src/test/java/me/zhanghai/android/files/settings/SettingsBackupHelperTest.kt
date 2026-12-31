@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -148,6 +148,6 @@ class SettingsBackupHelperTest {
     @Test
     fun defaultBackupFileNameMatchesExpectedPattern() {
         val name = SettingsBackupHelper.defaultBackupFileName(1797292800000L)
-        assertTrue("Unexpected name: $name", Regex("""^OpenManager-backup-\d{8}\.json$""").matches(name))
+        assertTrue("Unexpected name: $name", Regex("""^FM-backup-\d{8}\.json$""").matches(name))
     }
 }

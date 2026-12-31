@@ -4646,7 +4646,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     val selectedFiles: FileItemSet
         get() = if (isAdded) viewModel.selectedFiles else fileItemSetOf()
 
-    /** Another app asked to pick a file or folder (system file picker → OpenManager). */
+    /** Another app asked to pick a file or folder (system file picker → FM). */
     val isPicking: Boolean
         get() = isAdded && viewModel.pickOptions != null
 

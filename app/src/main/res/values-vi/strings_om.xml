@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 <resources>
@@ -153,7 +153,7 @@
     <string name="settings_black_night_mode_summary">Nền đen tuyền (#000000) trên toàn ứng dụng để tiết kiệm pin OLED và giảm chói</string>
     <string name="root_permission_required">Cần quyền root</string>
     <string name="root_permission_required_message">Cần quyền root (siêu người dùng) hoặc quyền nâng cao để truy cập thư mục này.\n\nChạm để thử lại sau khi cấp quyền trong trình quản lý root.</string>
-    <string name="about_author_subtitle">Tác giả và nhà phát triển duy nhất của OpenManager</string>
+    <string name="about_author_subtitle">Tác giả và nhà phát triển duy nhất của FM</string>
     <string name="about_author_website_title">Trang web</string>
     <string name="settings_category_superuser_title">Quyền &amp; trạng thái root</string>
     <string name="settings_category_dead_man_title">Dead Man</string>
@@ -218,7 +218,7 @@
     <string name="settings_request_root_permission_title">Yêu cầu quyền root</string>
     <string name="settings_request_root_permission_summary">Yêu cầu quyền root khi khởi động. Sau khi đổi, cần khởi động lại để có hiệu lực.</string>
     <string name="settings_request_shell_permission_title">Quyền thực thi Shizuku</string>
-    <string name="settings_request_shell_permission_summary">Cho phép OpenManager kết nối Shizuku để chạy lệnh shell, quản lý tiến trình, cài ứng dụng và truy cập thư mục hệ thống mà không cần root.</string>
+    <string name="settings_request_shell_permission_summary">Cho phép FM kết nối Shizuku để chạy lệnh shell, quản lý tiến trình, cài ứng dụng và truy cập thư mục hệ thống mà không cần root.</string>
     <string name="settings_customize_su_command_title">Tùy chỉnh lệnh su</string>
     <string name="settings_customize_su_command_summary">Lệnh dùng để yêu cầu quyền root, để trống để tự nhận diện.</string>
     <string name="settings_install_shizuku_title">Cài Shizuku</string>
@@ -374,7 +374,7 @@
     <string name="settings_enable_input_box_favorites_summary">Bật mục yêu thích trong các ô nhập có lịch sử.</string>
     <string name="settings_sort_file_menu_title">Sắp xếp menu tệp</string>
     <string name="settings_sort_file_menu_summary">Nhấn giữ rồi kéo để sắp xếp.</string>
-    <string name="settings_custom_openmanager_dir_title">Thư mục OpenManager tùy chỉnh</string>
+    <string name="settings_custom_openmanager_dir_title">Thư mục FM tùy chỉnh</string>
     <string name="settings_custom_openmanager_dir_summary">Sau khi đổi đường dẫn, tệp trong thư mục cũ không tự chuyển sang; bạn cần di chuyển thủ công.</string>
     <string name="settings_move_to_recycle_bin_on_delete_title">Chuyển vào thùng rác khi xóa</string>
     <string name="settings_move_to_recycle_bin_on_delete_summary">Khi tắt, tệp bị xóa ngay mà không hỏi chuyển vào thùng rác, và thùng rác không hiện ở thanh bên.</string>
@@ -465,14 +465,14 @@
         <item>Không giới hạn</item>
     </string-array>
     <string name="settings_cloud_backup_title">Xuất bản sao lưu cài đặt</string>
-    <string name="settings_cloud_backup_summary">Lưu cài đặt OpenManager vào bộ nhớ máy hoặc ứng dụng đám mây.</string>
+    <string name="settings_cloud_backup_summary">Lưu cài đặt FM vào bộ nhớ máy hoặc ứng dụng đám mây.</string>
     <string name="settings_cloud_restore_title">Nhập bản sao lưu cài đặt</string>
-    <string name="settings_cloud_restore_summary">Khôi phục cài đặt OpenManager từ tệp sao lưu JSON.</string>
+    <string name="settings_cloud_restore_summary">Khôi phục cài đặt FM từ tệp sao lưu JSON.</string>
     <string name="settings_backup_saved_format">Đã lưu bản sao lưu (%1$d cài đặt)</string>
     <string name="settings_backup_save_error_format">Không thể lưu bản sao lưu: %1$s</string>
     <string name="settings_backup_restore_confirm_format">Khôi phục %1$d cài đặt từ bản sao lưu này? Các tùy chọn hiện tại sẽ được cập nhật.</string>
     <string name="settings_backup_restored_format">Đã khôi phục %1$d cài đặt</string>
-    <string name="settings_backup_invalid_file">Tệp sao lưu OpenManager không hợp lệ hoặc không được hỗ trợ</string>
+    <string name="settings_backup_invalid_file">Tệp sao lưu FM không hợp lệ hoặc không được hỗ trợ</string>
     <string name="settings_auto_check_updates_title">Tự kiểm tra cập nhật</string>
     <string name="settings_auto_check_updates_summary">Kiểm tra cập nhật khi mở ứng dụng và báo bằng cửa sổ.</string>
     <string name="settings_check_update_title">Kiểm tra cập nhật</string>
@@ -482,7 +482,7 @@
     <string name="about_check_update_summary">Kiểm tra bản phát hành mới nhất trên GitHub</string>
     <string name="update_checking_title">Kiểm tra cập nhật</string>
     <string name="update_checking_message">Đang kiểm tra bản mới nhất trên GitHub…</string>
-    <string name="update_up_to_date_title">OpenManager đã là bản mới nhất</string>
+    <string name="update_up_to_date_title">FM đã là bản mới nhất</string>
     <string name="update_up_to_date_message">Bạn đang dùng bản mới nhất (%1$s).\n\nKênh hiện tại: %2$s</string>
     <string name="update_available_title">Có bản cập nhật</string>
     <string name="update_channel_debug">Debug</string>
@@ -510,14 +510,14 @@
     <string name="notification_channel_update_download_name">Cập nhật ứng dụng</string>
     <string name="notification_update_download_title">Đang tải bản cập nhật</string>
     <string name="notification_update_ready_title">Đã tải bản cập nhật</string>
-    <string name="notification_update_ready_text">Chạm để cài OpenManager %1$s</string>
+    <string name="notification_update_ready_text">Chạm để cài FM %1$s</string>
     <string name="update_download_resuming">Mất kết nối, đang tiếp tục…</string>
     <string name="update_corrupt_apk_error">APK đã tải bị thiếu hoặc hỏng</string>
     <string name="update_check_error_title">Kiểm tra thất bại</string>
     <string name="update_check_error_message">Không lấy được thông tin cập nhật từ GitHub: %1$s\nHãy kiểm tra kết nối mạng rồi thử lại.</string>
     <string name="update_installing_title">Đang cài bản cập nhật…</string>
     <string name="settings_acknowledgement_title">Lời cảm ơn</string>
-    <string name="settings_acknowledgement_summary">Những người và dự án mã nguồn mở đã giúp phát triển OpenManager.</string>
+    <string name="settings_acknowledgement_summary">Những người và dự án mã nguồn mở đã giúp phát triển FM.</string>
     <string name="settings_user_agreement_title">Thỏa thuận người dùng và chính sách quyền riêng tư</string>
     <string name="settings_user_agreement_summary">Đã đọc và đồng ý. 100% miễn phí &amp; mã nguồn mở (GPLv3).</string>
     <string name="jump_to_path">Đi tới đường dẫn</string>
@@ -724,7 +724,7 @@
     <string name="hex_editor_input_type_hex">Giá trị hex</string>
     <string name="hex_editor_input_type_text">Văn bản / chuỗi</string>
     <string name="hex_editor_input_hex_hint">vd. 4F 70 65 6E hoặc 90 90</string>
-    <string name="hex_editor_input_text_hint">vd. OpenManager</string>
+    <string name="hex_editor_input_text_hint">vd. FM</string>
     <string name="hex_editor_unsaved_changes">Tệp đã thay đổi. Lưu trước khi thoát?</string>
     <string name="hex_editor_saved_success">Đã lưu tệp</string>
     <string name="hex_editor_save_failed">Lỗi khi lưu tệp: %1$s</string>
@@ -810,7 +810,7 @@
     <string name="shizuku_not_running_title">Dịch vụ Shizuku chưa chạy</string>
     <string name="shizuku_not_running_message">Đã cài Shizuku nhưng dịch vụ chưa chạy. Mở Shizuku và khởi động qua Gỡ lỗi không dây hoặc ADB để có quyền nâng cao.</string>
     <string name="root_shizuku_not_detected_title">Cần quyền nâng cao</string>
-    <string name="root_shizuku_not_detected_message">Để truy cập thư mục được bảo vệ (như Android/data, /data hoặc /system), OpenManager cần quyền siêu người dùng (Root) hoặc Shizuku.</string>
+    <string name="root_shizuku_not_detected_message">Để truy cập thư mục được bảo vệ (như Android/data, /data hoặc /system), FM cần quyền siêu người dùng (Root) hoặc Shizuku.</string>
     <string name="keystore_generator_title">Trình tạo KeyStore</string>
     <string name="keystore_generator_subtitle">Tạo khóa ký riêng (.jks, .bks, pk8+pem) không cần dòng lệnh</string>
     <string name="keystore_create_option">Khóa ký (KeyStore / JKS)</string>
@@ -836,7 +836,7 @@
     <string name="keystore_error_title">Tạo KeyStore thất bại</string>
     <string name="keystore_btn_create">Tạo</string>
     <string name="crash_report_title">Báo cáo lỗi</string>
-    <string name="crash_report_subtitle">OpenManager gặp lỗi không mong muốn</string>
+    <string name="crash_report_subtitle">FM gặp lỗi không mong muốn</string>
     <string name="crash_report_saved_format">Đã lưu báo cáo lỗi vào:\n%s</string>
     <string name="crash_report_copy">Sao chép</string>
     <string name="crash_report_share">Chia sẻ</string>
@@ -1201,9 +1201,9 @@
     <string name="om_proc_force_stop">Buộc dừng ứng dụng</string>
     <string name="om_proc_view_app_details">Xem chi tiết ứng dụng (quản lý ứng dụng)</string>
     <string name="om_proc_copy_info">Sao chép thông tin tiến trình</string>
-    <string name="om_apk_inject_default_title">Đã sửa bằng OpenManager</string>
+    <string name="om_apk_inject_default_title">Đã sửa bằng FM</string>
     <string name="om_info_title">Thông tin</string>
-    <string name="om_apk_inject_default_msg">Chào mừng bạn đến với bản đã sửa bằng OpenManager!</string>
+    <string name="om_apk_inject_default_msg">Chào mừng bạn đến với bản đã sửa bằng FM!</string>
     <string name="om_apk_qe_basic_info">THÔNG TIN CƠ BẢN</string>
     <string name="om_apk_qe_version_info">PHIÊN BẢN ỨNG DỤNG</string>
     <string name="om_apk_qe_sdk_compat">TƯƠNG THÍCH SDK</string>
@@ -1488,7 +1488,7 @@
     <string name="om_enc_error_title">Lỗi mã hóa</string>
     <string name="om_dec_progress_title">Đang giải mã tệp</string>
     <string name="om_dec_progress_msg_format">Đang giải mã %1$s...</string>
-    <string name="om_dec_unsupported_format">Định dạng không hỗ trợ hoặc tệp không do OpenManager mã hóa</string>
+    <string name="om_dec_unsupported_format">Định dạng không hỗ trợ hoặc tệp không do FM mã hóa</string>
     <string name="om_dec_corrupt_salt">Tệp hỏng: không đọc được salt</string>
     <string name="om_dec_corrupt_iv">Tệp hỏng: không đọc được vector khởi tạo</string>
     <string name="om_dec_wrong_password">Sai mật khẩu</string>
@@ -1524,14 +1524,14 @@
     <string name="om_su_line_shizuku_api_ver_format">• Phiên bản Shizuku API: %1$d</string>
     <string name="om_su_line_exec_perm_granted">• Quyền thực thi: đã cấp và đang hoạt động</string>
     <string name="om_su_line_root_not_granted">• Quyền root trực tiếp: chưa cấp</string>
-    <string name="om_su_line_shizuku_desc">• OpenManager có thể chạy lệnh đặc quyền, quản lý tiến trình, trích xuất/cài APK và truy cập đường dẫn được bảo vệ mà không cần root nhờ Shizuku.</string>
+    <string name="om_su_line_shizuku_desc">• FM có thể chạy lệnh đặc quyền, quản lý tiến trình, trích xuất/cài APK và truy cập đường dẫn được bảo vệ mà không cần root nhờ Shizuku.</string>
     <string name="om_su_line_status_no_root">• Trạng thái: không có Root</string>
     <string name="om_su_line_shizuku_running">• Máy chủ Shizuku: đang chạy trên hệ thống</string>
     <string name="om_su_line_exec_perm_not_auth">• Quyền thực thi: chưa được cấp</string>
     <string name="om_su_line_shizuku_prompt">Yêu cầu quyền thực thi Shizuku ngay để quản lý tiến trình và truy cập đường dẫn hệ thống?</string>
     <string name="om_su_line_installed_mgr_format">• Trình quản lý đã cài trên hệ thống: %1$s</string>
-    <string name="om_su_line_note_disabled">• Lưu ý: yêu cầu Root đang tắt trong Cài đặt OpenManager.</string>
-    <string name="om_su_line_note_no_perm">• Lưu ý: có ứng dụng quản lý, nhưng thiết bị không có root hoặc OpenManager chưa được cấp quyền.</string>
+    <string name="om_su_line_note_disabled">• Lưu ý: yêu cầu Root đang tắt trong Cài đặt FM.</string>
+    <string name="om_su_line_note_no_perm">• Lưu ý: có ứng dụng quản lý, nhưng thiết bị không có root hoặc FM chưa được cấp quyền.</string>
     <string name="om_su_line_dfroot_inactive">• Công cụ đã cài: DFRoot (không có quyền root đang hoạt động)</string>
     <string name="om_su_line_no_mgr_detected">• Không phát hiện trình quản lý siêu người dùng nào đang hoạt động.</string>
     <string name="om_su_line_shizuku_not_running">• Shizuku: không thấy dịch vụ đang chạy</string>
@@ -1914,7 +1914,7 @@
     <string name="om_mt_folder_date_format">Thư mục • %1$s</string>
     <string name="om_mt_folder">Thư mục</string>
     <string name="om_open_apks_msg_format">Gói APKS hoặc bundle: %1$s\nTùy chọn: chuyển thành APK chuẩn hoặc cài đặt.</string>
-    <string name="om_open_plugin_msg_format">OpenManager / MT-Plugin: %1$s\nTích hợp công cụ hệ thống và tiện ích mở rộng.</string>
+    <string name="om_open_plugin_msg_format">FM / MT-Plugin: %1$s\nTích hợp công cụ hệ thống và tiện ích mở rộng.</string>
     <string name="om_open_with_set_default">Đặt làm mặc định cho tệp .%1$s</string>
     <string name="om_open_with_clear_default">Thôi mở tệp .%1$s bằng công cụ này</string>
     <string name="om_open_with_default_set">Chạm vào tệp .%1$s giờ sẽ mở %2$s. Để hoàn tác, nhấn giữ lại trong Mở bằng….</string>
@@ -2020,7 +2020,7 @@
     <string name="om_split_install_title">Đang cài gói split</string>
     <string name="om_split_install_preparing_format">Đang chuẩn bị split %1$d/%2$d (%3$s)…</string>
     <string name="om_split_install_no_apks_found">Không có APK split nào cài được trong gói này</string>
-    <string name="om_split_install_unknown_sources_needed">Hãy cấp cho OpenManager quyền \'Cài ứng dụng không rõ nguồn\' rồi thử lại</string>
+    <string name="om_split_install_unknown_sources_needed">Hãy cấp cho FM quyền \'Cài ứng dụng không rõ nguồn\' rồi thử lại</string>
     <string name="om_split_install_success_format">Đã cài: %1$s</string>
     <string name="om_split_install_failed_format">Không cài được %1$s: %2$s</string>
     <string name="om_split_subtitle_count_format">Gói split • %1$s • %2$d split</string>
@@ -2080,7 +2080,7 @@
     <string name="om_remote_field_passphrase_helper">Chỉ cho khóa đã mã hóa. Để trống = hỏi khi kết nối.</string>
     <string name="om_remote_section_session">Phiên và lối tắt</string>
     <string name="om_remote_field_startup">Lệnh sau khi đăng nhập</string>
-    <string name="om_remote_field_startup_helper">Mỗi dòng một lệnh, vd. tmux new -A -s main hoặc cd ~/OpenManager</string>
+    <string name="om_remote_field_startup_helper">Mỗi dòng một lệnh, vd. tmux new -A -s main hoặc cd ~/FM</string>
     <string name="om_remote_field_shortcuts">Thanh lối tắt</string>
     <string name="om_remote_field_shortcuts_helper">Mỗi dòng một mục: “nhãn = lệnh” hoặc chỉ lệnh. Chúng hiện thành nút phía trên bàn phím.</string>
     <string name="om_remote_field_keepalive">Keepalive (giây)</string>
@@ -2169,7 +2169,7 @@
     <string name="om_audit2_hint_dead_man">Việc xóa sạch hệ điều hành, chuỗi khởi động hoặc toàn bộ bộ nhớ luôn bị chặn.</string>
     <string name="om_audit2_hint_dfroot">Không thể sửa phân vùng và tệp hệ thống.</string>
     <string name="om_audit2_hint_none">Cả hai lớp bảo vệ đều tắt: chỉ áp dụng lựa chọn bên dưới.</string>
-    <string name="om_audit2_dead_man_explain">Trước khi lệnh chạy, OpenManager phân giải mọi đường dẫn mà lệnh chạm tới (kể cả đường dẫn tương đối, \"..\" và ký tự đại diện). Mọi thứ có thể xóa /, phân vùng hệ thống, chuỗi khởi động (/dev/block, /data/adb, /data/system…) hoặc toàn bộ bộ nhớ trong đều bị từ chối, kể cả khi bạn đã cho phép xóa. Ghi thô vào thiết bị khối và định dạng cũng bị từ chối. Đổi trong Cài đặt › Root.</string>
+    <string name="om_audit2_dead_man_explain">Trước khi lệnh chạy, FM phân giải mọi đường dẫn mà lệnh chạm tới (kể cả đường dẫn tương đối, \"..\" và ký tự đại diện). Mọi thứ có thể xóa /, phân vùng hệ thống, chuỗi khởi động (/dev/block, /data/adb, /data/system…) hoặc toàn bộ bộ nhớ trong đều bị từ chối, kể cả khi bạn đã cho phép xóa. Ghi thô vào thiết bị khối và định dạng cũng bị từ chối. Đổi trong Cài đặt › Root.</string>
     <string name="om_audit2_dfroot_explain">Với DirtyFlag/DFRoot, thiết bị sẽ không khởi động được nếu tệp hệ thống hoặc tệp khởi động thay đổi. Khi bật, các lệnh xóa hoặc ghi bất kỳ thứ gì vào phân vùng hệ thống hay chuỗi khởi động sẽ bị từ chối, và trình quản lý tệp sẽ không sửa, đổi tên hay đổi quyền ở đó.</string>
     <string name="om_audit2_guard_switch">Theo dõi lệnh phá hoại của script này</string>
     <string name="om_audit2_policy_label">Khi script xóa tệp:</string>
@@ -2251,7 +2251,7 @@
     <string name="om_conn_copy_fingerprint">Sao chép dấu vân tay</string>
     <string name="om_conn_fingerprint_copied">Đã sao chép dấu vân tay</string>
     <string name="om_proc_kill_confirm_title">Kết thúc tiến trình này?</string>
-    <string name="om_proc_kill_self_warning">%1$s chính là OpenManager: ứng dụng sẽ đóng.</string>
+    <string name="om_proc_kill_self_warning">%1$s chính là FM: ứng dụng sẽ đóng.</string>
     <string name="om_proc_kill_system_warning">%1$s là tiến trình hệ thống. Kết thúc nó có thể khởi động lại giao diện hệ thống hoặc thiết bị.</string>
     <string name="om_proc_group_by_app">Nhóm tiến trình theo ứng dụng</string>
     <string name="om_proc_recent_no_pid">Vừa hoạt động · không có PID khi không root</string>
@@ -2342,7 +2342,7 @@
     <string name="om_key_copy_install">Sao chép lệnh cài</string>
     <string name="om_key_copied">Đã sao chép</string>
     <string name="om_key_use_key_menu">Đăng nhập bằng khóa (không mật khẩu)</string>
-    <string name="om_key_install_explain">OpenManager sẽ tạo khóa Ed25519 cho hồ sơ này (hoặc dùng khóa hiện có), thêm vào ~/.ssh/authorized_keys trên %1$s bằng cách gõ lệnh trong phiên này, và dùng khóa từ lần kết nối sau. Hãy chạy ở dấu nhắc shell, không phải trong trình soạn thảo.</string>
+    <string name="om_key_install_explain">FM sẽ tạo khóa Ed25519 cho hồ sơ này (hoặc dùng khóa hiện có), thêm vào ~/.ssh/authorized_keys trên %1$s bằng cách gõ lệnh trong phiên này, và dùng khóa từ lần kết nối sau. Hãy chạy ở dấu nhắc shell, không phải trong trình soạn thảo.</string>
     <string name="om_key_install_action">Cài khóa</string>
     <string name="om_key_installed_toast">Đã gửi khóa lên máy chủ. Lần kết nối sau sẽ dùng khóa (mật khẩu đã lưu vẫn là phương án dự phòng).</string>
     <string name="om_open_view_pdf">Xem PDF</string>
@@ -2351,7 +2351,7 @@
     <string name="om_open_play_audio">Phát âm thanh</string>
     <string name="om_open_text">Mở văn bản</string>
     <string name="om_open_view_document">Xem tài liệu</string>
-    <string name="om_open_in_openmanager">Mở trong OpenManager</string>
+    <string name="om_open_in_openmanager">Mở trong FM</string>
     <string name="om_remote_files_menu">Tệp VPS</string>
     <string name="om_remote_files_opening">Đang mở tệp của %1$s…</string>
     <string name="om_remote_files_error_title">Không mở được tệp VPS</string>
@@ -2364,7 +2364,7 @@
     <string name="om_guard_reason_unprivileged">Không có root, Android sẽ bảo vệ hệ thống</string>
     <string name="om_guard_reason_no_policy">Tập lệnh này không có quy tắc xóa</string>
     <string name="om_guard_reason_ordinary_change">Thay đổi tệp mà không xóa hay thay thế tệp nào</string>
-    <string name="om_guard_reason_sentinel_escape">Sẽ vượt qua lớp bảo vệ của OpenManager (io_uring, ptrace hoặc bộ nhớ của tiến trình khác)</string>
+    <string name="om_guard_reason_sentinel_escape">Sẽ vượt qua lớp bảo vệ của FM (io_uring, ptrace hoặc bộ nhớ của tiến trình khác)</string>
     <string name="om_guard_mass_title_many">Xóa hơn %1$d tệp?</string>
     <string name="om_guard_mass_title_storage">Xóa cả một thư mục bộ nhớ?</string>
     <string name="om_guard_mass_note">Thao tác này xóa một phần lớn tệp của bạn cùng lúc và không thể hoàn tác.</string>
@@ -2578,7 +2578,7 @@
     <string name="om_stats_folders_files">Thư mục: %1$d  Tệp: %2$d</string>
     <string name="om_stats_disk">Bộ nhớ: %1$s/%2$s</string>
     <string name="om_props_folders_files_size">Thư mục: %1$d · Tệp: %2$d (%3$s)</string>
-    <string name="om_all_files_access_message">OpenManager cần quyền truy cập tất cả tệp để quản lý, sao chép, di chuyển, tạo và chỉnh sửa tệp trên thiết bị của bạn.</string>
+    <string name="om_all_files_access_message">FM cần quyền truy cập tất cả tệp để quản lý, sao chép, di chuyển, tạo và chỉnh sửa tệp trên thiết bị của bạn.</string>
     <string name="om_grant_permission">Cấp quyền</string>
     <string name="om_sd_card_named">Thẻ SD (%1$s)</string>
     <string name="om_chip_add_storage">+ Bộ nhớ</string>
@@ -2708,7 +2708,7 @@
     <string name="om_apk_info_data_dir">Thư mục dữ liệu</string>
     <string name="om_apk_info_first_install">Cài đặt lần đầu</string>
     <string name="om_apk_info_last_update">Cập nhật gần nhất</string>
-    <string name="om_user_agreement_message">OpenManager\n\nPhần mềm miễn phí và mã nguồn mở (GPLv3).\n\nOpenManager không thu thập, gửi hay chia sẻ dữ liệu cá nhân, phân tích hoặc dữ liệu đo từ xa. Mọi thao tác với tệp đều diễn ra trên thiết bị của bạn.</string>
+    <string name="om_user_agreement_message">FM\n\nPhần mềm miễn phí và mã nguồn mở (GPLv3).\n\nFM không thu thập, gửi hay chia sẻ dữ liệu cá nhân, phân tích hoặc dữ liệu đo từ xa. Mọi thao tác với tệp đều diễn ra trên thiết bị của bạn.</string>
     <string name="om_bookmark_add_to_home">Thêm vào màn hình chính</string>
     <string name="om_shortcut_unsupported">Trình khởi chạy của bạn không hỗ trợ lối tắt trên màn hình chính</string>
     <string name="om_pdf_keep_screen_on">Giữ màn hình luôn bật</string>
@@ -2732,7 +2732,7 @@
     <string name="om_heat_cause_charging_plain">Đang sạc</string>
     <string name="om_heat_cause_gpu">GPU %1$d%%</string>
     <string name="om_heat_nothing">Hiện không có gì làm máy nóng lên</string>
-    <string name="om_self_usage_format">OpenManager: RAM thực %1$s · ứng dụng %2$s · script (%3$d) %4$s</string>
+    <string name="om_self_usage_format">FM: RAM thực %1$s · ứng dụng %2$s · script (%3$d) %4$s</string>
     <string name="om_menu_sort_view">Sắp xếp và chế độ xem</string>
     <string name="om_sort_view_entry">Chế độ xem: danh sách, lưới hoặc thư viện…</string>
     <string name="om_view_title">Chế độ xem</string>
@@ -2790,7 +2790,7 @@
     <string name="om_video_pip">Hình trong hình</string>
     <string name="om_video_pip_auto_on">Hình trong hình khi rời đi: bật</string>
     <string name="om_video_pip_auto_off">Hình trong hình khi rời đi: tắt</string>
-    <string name="om_video_pip_disabled">Hình trong hình đã bị tắt cho OpenManager trong cài đặt hệ thống</string>
+    <string name="om_video_pip_disabled">Hình trong hình đã bị tắt cho FM trong cài đặt hệ thống</string>
     <string name="om_video_pip_rewind">Lùi 10 giây</string>
     <string name="om_video_pip_play">Phát</string>
     <string name="om_video_pip_pause">Tạm dừng</string>
@@ -2912,7 +2912,7 @@
     <string name="om_backup_batch_restored">Đã khôi phục: %1$d/%2$d</string>
     <string name="om_backup_batch_restore_confirm">Khôi phục bản sao lưu mới nhất của %1$d ứng dụng này? Ứng dụng còn thiếu sẽ được cài; dữ liệu hiện tại của các ứng dụng khác sẽ bị thay thế.\n\n%2$s</string>
     <string name="om_backup_delete_confirm">Xóa bản sao lưu: %1$d?\n\n%2$s</string>
-    <string name="om_backup_restore_self">OpenManager không thể tự khôi phục chính nó: việc khôi phục sẽ dừng ứng dụng trước.</string>
+    <string name="om_backup_restore_self">FM không thể tự khôi phục chính nó: việc khôi phục sẽ dừng ứng dụng trước.</string>
     <string name="om_job_hide">Ẩn</string>
     <string name="om_job_done_format">Đã xong: %1$s</string>
     <string name="om_job_failed_format">Thất bại: %1$s</string>
@@ -3056,7 +3056,7 @@
     <string name="om_usb_installing">Đang cài %1$d / %2$d: %3$s</string>
     <string name="om_usb_uploading">Đang sao chép %1$d / %2$d: %3$s</string>
     <string name="settings_apk_installer_app_title">Cài APK bằng</string>
-    <string name="settings_apk_installer_app_default">OpenManager (Shizuku, root hoặc hệ thống)</string>
+    <string name="settings_apk_installer_app_default">FM (Shizuku, root hoặc hệ thống)</string>
     <string name="om_apk_installer_app_missing_format">%1$s không còn được cài đặt: dùng trình cài đặt của hệ thống</string>
     <string name="om_dhizuku_status_format">Dhizuku: %1$s</string>
     <string name="om_dhizuku_ready">sẵn sàng</string>
@@ -3064,7 +3064,7 @@
     <string name="om_dhizuku_not_installed">chưa cài đặt</string>
     <string name="om_dhizuku_not_active">chưa kích hoạt (hãy mở Dhizuku và kích hoạt)</string>
     <string name="om_dhizuku_not_responding">không phản hồi</string>
-    <string name="om_dhizuku_not_authorized">OpenManager chưa được cấp quyền</string>
+    <string name="om_dhizuku_not_authorized">FM chưa được cấp quyền</string>
     <string name="om_dhizuku_installing_title">Đang cài bằng Dhizuku…</string>
     <string name="om_dhizuku_failed_title">Dhizuku không cài được</string>
     <string name="om_dhizuku_fallback_format">%1$s. Dùng trình cài đặt thông thường</string>
@@ -3152,29 +3152,29 @@
     <string name="om_shizuku_diag_installed">Đã cài Shizuku</string>
     <string name="om_shizuku_diag_not_installed">Chưa cài Shizuku</string>
     <string name="om_shizuku_diag_sui">Đã tìm thấy dịch vụ Shizuku (Sui)</string>
-    <string name="om_shizuku_diag_setting_on">“Quyền thực thi Shizuku” đang bật trong OpenManager</string>
-    <string name="om_shizuku_diag_setting_off">“Quyền thực thi Shizuku” đang tắt trong cài đặt OpenManager</string>
+    <string name="om_shizuku_diag_setting_on">“Quyền thực thi Shizuku” đang bật trong FM</string>
+    <string name="om_shizuku_diag_setting_off">“Quyền thực thi Shizuku” đang tắt trong cài đặt FM</string>
     <string name="om_shizuku_diag_running">Dịch vụ Shizuku đang chạy</string>
     <string name="om_shizuku_diag_not_running">Dịch vụ Shizuku chưa chạy</string>
-    <string name="om_shizuku_diag_old_format">Shizuku quá cũ (API %1$d); OpenManager cần bản 11 trở lên</string>
+    <string name="om_shizuku_diag_old_format">Shizuku quá cũ (API %1$d); FM cần bản 11 trở lên</string>
     <string name="om_shizuku_diag_version_format">Shizuku API %1$d</string>
-    <string name="om_shizuku_diag_permission_ok">OpenManager đã có quyền Shizuku</string>
-    <string name="om_shizuku_diag_permission_missing">OpenManager chưa có quyền Shizuku</string>
+    <string name="om_shizuku_diag_permission_ok">FM đã có quyền Shizuku</string>
+    <string name="om_shizuku_diag_permission_missing">FM chưa có quyền Shizuku</string>
     <string name="om_shizuku_diag_mode_format">Chế độ: %1$s</string>
     <string name="om_shizuku_diag_command_ok_format">Lệnh thử đã chạy qua Shizuku (uid %1$s)</string>
     <string name="om_shizuku_diag_command_failed_format">Lệnh thử qua Shizuku bị lỗi: %1$s</string>
     <string name="om_shizuku_diag_android_data_ok">Có thể đọc Android/data qua Shizuku</string>
     <string name="om_shizuku_diag_android_data_no">Không đọc được Android/data qua Shizuku trên điện thoại này</string>
-    <string name="om_shizuku_diag_files_ok_format">OpenManager đọc được tệp qua Shizuku (%1$d thư mục trong Android/data)</string>
-    <string name="om_shizuku_diag_files_failed_format">OpenManager không đọc được tệp qua Shizuku: %1$s</string>
+    <string name="om_shizuku_diag_files_ok_format">FM đọc được tệp qua Shizuku (%1$d thư mục trong Android/data)</string>
+    <string name="om_shizuku_diag_files_failed_format">FM không đọc được tệp qua Shizuku: %1$s</string>
     <string name="om_shizuku_diag_adb_limits">Ở chế độ adb, dữ liệu riêng của ứng dụng khác (/data/data) cần root</string>
     <string name="om_shizuku_diag_how_to_fix">Cách khắc phục:</string>
     <string name="om_shizuku_diag_all_ok">Mọi thứ đều hoạt động. Nếu một thao tác vẫn lỗi, hãy sao chép báo cáo này và gửi kèm các bước đã làm.</string>
     <string name="om_shizuku_diag_fix_install">Cài Shizuku từ trang chính thức (GitHub hoặc Google Play), khởi động rồi quay lại kiểm tra.</string>
-    <string name="om_shizuku_diag_fix_setting">Bật bằng nút bên dưới; OpenManager sẽ kết nối với Shizuku.</string>
+    <string name="om_shizuku_diag_fix_setting">Bật bằng nút bên dưới; FM sẽ kết nối với Shizuku.</string>
     <string name="om_shizuku_diag_fix_update">Cập nhật Shizuku từ trang chính thức và khởi động lại.</string>
     <string name="om_shizuku_diag_fix_grant">Nhấn nút bên dưới và chọn Cho phép trong hộp thoại của Shizuku.</string>
-    <string name="om_shizuku_diag_fix_denied">Quyền đã bị từ chối trước đó. Mở Shizuku &gt; Ứng dụng được cấp quyền và bật OpenManager.</string>
+    <string name="om_shizuku_diag_fix_denied">Quyền đã bị từ chối trước đó. Mở Shizuku &gt; Ứng dụng được cấp quyền và bật FM.</string>
     <string name="om_shizuku_diag_fix_command">Shizuku phản hồi nhưng không chạy được lệnh. Dừng rồi khởi động lại dịch vụ trong Shizuku (hoặc khởi động lại điện thoại rồi bật lại), sau đó kiểm tra lại.</string>
     <string name="om_shizuku_diag_fix_start_wireless">Khởi động bằng Gỡ lỗi không dây (cần Wi‑Fi, không cần máy tính hay điện thoại thứ hai):\n1. Tùy chọn nhà phát triển &gt; bật Gỡ lỗi không dây.\n2. Trong Shizuku nhấn Ghép nối. Trong Gỡ lỗi không dây nhấn “Ghép nối thiết bị bằng mã ghép nối” và nhập mã vào thông báo của Shizuku.\n3. Quay lại Shizuku và nhấn Bắt đầu.</string>
     <string name="om_shizuku_diag_fix_start_pc">Trên Android 10 trở xuống, Shizuku được khởi động từ máy tính: trong Shizuku mở “Khởi động qua máy tính” &gt; Xem lệnh và chạy bằng adb (đã bật gỡ lỗi USB). Nếu có root, chỉ cần nhấn Bắt đầu trong Shizuku.</string>

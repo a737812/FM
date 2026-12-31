@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 <resources>
@@ -33,7 +33,7 @@
     <string name="om_fw_wifi_blocked">Wi-Fi заблокирован</string>
     <string name="om_fw_mobile_allowed">Мобильная сеть разрешена</string>
     <string name="om_fw_mobile_blocked">Мобильная сеть заблокирована</string>
-    <string name="om_fw_protected_self">OpenManager никогда не блокируется собственным брандмауэром</string>
+    <string name="om_fw_protected_self">FM никогда не блокируется собственным брандмауэром</string>
     <string name="om_fw_protected_system">Это служба Android. Чтобы изменить, отключите «%1$s» в меню</string>
     <string name="om_fw_block_wifi_all">Заблокировать Wi-Fi всем</string>
     <string name="om_fw_block_mobile_all">Заблокировать мобильную сеть всем</string>
@@ -50,7 +50,7 @@
     <string name="om_fw_kill_done">Закрыто соединений: %1$d</string>
     <string name="om_fw_kill_none">Открытых соединений не было</string>
     <string name="om_fw_kill_failed">Не удалось закрыть соединения. Нужны root и ядро, которое это допускает</string>
-    <string name="om_fw_vpn_label">Брандмауэр OpenManager</string>
+    <string name="om_fw_vpn_label">Брандмауэр FM</string>
     <string name="om_fw_vpn_notification">Приложений без сети сейчас: %1$d</string>
     <string name="om_fw_empty">Здесь нет приложений</string>
     <string name="om_net_title">Статистика сети</string>

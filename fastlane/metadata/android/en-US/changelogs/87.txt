@@ -2,4 +2,4 @@
 • Add official Shizuku, DFROOT and Magisk badges, plus high-definition SVG feature icons
 • Switch navbar to sticky, resolve title collision and add 2-column hero with app icon
 • Add multi-language support (ES/EN/ZH), interactive category tabs, copy button and performance optimizations
-• Build official website for OpenManager and configure GitHub Pages deployment
+• Build official website for FM and configure GitHub Pages deployment

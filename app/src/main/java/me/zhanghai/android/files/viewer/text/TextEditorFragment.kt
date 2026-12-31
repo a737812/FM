@@ -308,7 +308,7 @@ class TextEditorFragment : Fragment(), ConfirmReloadDialogFragment.Listener,
                 try {
                     openSearchPanel()
                     setReplaceRowExpanded(true)
-                    binding.searchEdit.setText("OpenManager")
+                    binding.searchEdit.setText("FM")
                     binding.replaceEdit.setText("OpenManagerPro")
                 } finally {
                     suppressSearchPersistence = false

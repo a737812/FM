@@ -553,6 +553,6 @@
     <string name="about_licenses_title">Lisenssit</string>
     <string name="about_privacy_policy_title">Tietosuojaseloste</string>
     <string name="about_author_title">Tekijä</string>
-    <string name="about_author_name_title" translatable="false">Uamo11</string>
+    <string name="about_author_name_title" translatable="false">a737812</string>
     <string name="about_author_github_title">Seuraa GitHubissa</string>
 </resources>

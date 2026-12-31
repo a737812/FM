@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -11,7 +11,7 @@ import org.junit.Test
 class FirewallVpnPolicyTest {
     private val self = 10123
     private val apps = listOf(
-        FirewallVpnPolicy.App("com.y.om", self),
+        FirewallVpnPolicy.App("io.fm", self),
         FirewallVpnPolicy.App("android", 1000),
         FirewallVpnPolicy.App("com.brave.browser", 10180),
         FirewallVpnPolicy.App("com.game", 10147),
@@ -20,7 +20,7 @@ class FirewallVpnPolicyTest {
     )
 
     private fun blocked(state: FirewallState, kind: NetworkKind?) =
-        FirewallVpnPolicy.blockedPackages(state, apps, kind, "com.y.om", self)
+        FirewallVpnPolicy.blockedPackages(state, apps, kind, "io.fm", self)
 
     @Test
     fun onlyTheBlockedAppsGoIn() {

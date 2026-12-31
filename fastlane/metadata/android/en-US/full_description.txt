@@ -1,4 +1,4 @@
-<b>OpenManager</b> is a free and open source dual-panel file manager for Android with a reverse engineering toolkit built in. It works without root, and goes further with root (Magisk, KernelSU, APatch) or Shizuku.
+<b>FM</b> is a free and open source dual-panel file manager for Android with a reverse engineering toolkit built in. It works without root, and goes further with root (Magisk, KernelSU, APatch) or Shizuku.
 
 <b>Files</b>
 • Two panels side by side: copy, move and compare between them
@@ -21,4 +21,4 @@
 <b>Privacy</b>
 No ads, no trackers, no Google services. The app only goes online for the servers you add.
 
-Source code (GPL-3.0): https://github.com/uamo11/OpenManager
+Source code (GPL-3.0): https://github.com/a737812/FM

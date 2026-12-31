@@ -3,7 +3,7 @@
 # files: themes (dark, AMOLED, light), Material 3 accent colors, the main zones of the app,
 # settings and languages. Output: web-shots/*.png (converted to WebP by the workflow).
 set -u
-PKG=com.y.om
+PKG=io.fm
 MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 SETTINGS=$PKG/me.zhanghai.android.files.settings.SettingsActivity
 SMART=$PKG/me.zhanghai.android.files.filelist.SmartOpenActivity
@@ -79,10 +79,10 @@ settings_appearance() {
 
 APK=$(find apk-to-test -name "*.apk" | head -n 1)
 adb install -r -d -t "$APK" >/dev/null
-# OpenManager follows the system theme by default (2.0.62); these checks and captures expect the
+# FM follows the system theme by default (2.0.62); these checks and captures expect the
 # dark theme it used to start with.
-adb shell am start -W -n com.y.om/me.zhanghai.android.files.settings.SettingsActivity --es DEMO_THEME dark >/dev/null 2>&1; sleep 3
-adb shell am force-stop com.y.om
+adb shell am start -W -n io.fm/me.zhanghai.android.files.settings.SettingsActivity --es DEMO_THEME dark >/dev/null 2>&1; sleep 3
+adb shell am force-stop io.fm
 for p in READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE POST_NOTIFICATIONS; do
     adb shell pm grant $PKG android.permission.$p 2>/dev/null || true
 done
@@ -127,7 +127,7 @@ for t in "Lo-fi Night" "Morning Run" "Deep Focus"; do
     adb push "$OUT/fixtures/$t.mp3" "/sdcard/Music/$t.mp3" >/dev/null
 done
 adb shell mkdir -p /sdcard/Documents/Projects /sdcard/Download
-adb push "$APK" /sdcard/Download/OpenManager.apk >/dev/null
+adb push "$APK" /sdcard/Download/FM.apk >/dev/null
 printf '#!/system/bin/sh\n# Daily backup of my photos\nSRC=/sdcard/DCIM/Camera\nDST=/sdcard/Backups/$(date +%%F)\nmkdir -p "$DST"\nfor f in "$SRC"/*.jpg; do\n  cp "$f" "$DST/" && echo "copied $(basename "$f")"\ndone\necho "Backup done: $(ls "$DST" | wc -l) files"\n' > "$OUT/fixtures/backup.sh"
 printf '# Notes\n\n- Rename holiday photos\n- Sign the release APK\n- Check the VPS logs\n' > "$OUT/fixtures/notes.md"
 adb push "$OUT/fixtures/backup.sh" /sdcard/Documents/backup.sh >/dev/null
@@ -142,7 +142,7 @@ streams = {}
 for i in range(pages):
     objs.append("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents %d 0 R /Resources << /Font << /F1 3 0 R >> >> >>" % (5 + 2 * i))
     objs.append(None)
-    body = "BT /F1 30 Tf 60 760 Td (OpenManager - User Guide) Tj ET BT /F1 18 Tf 60 720 Td (Chapter %d) Tj ET " % (i + 1)
+    body = "BT /F1 30 Tf 60 760 Td (FM - User Guide) Tj ET BT /F1 18 Tf 60 720 Td (Chapter %d) Tj ET " % (i + 1)
     body += " ".join("BT /F1 12 Tf 60 %d Td (Dual panels, bookmarks, terminal, VPS files and the APK tools explained step by step.) Tj ET" % (680 - 20 * l) for l in range(28))
     streams[5 + 2 * i] = body.encode()
 out = bytearray(b"%PDF-1.4\n"); offsets = []
@@ -223,7 +223,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 1
 demo drawer; shot 12_drawer 2
 demo close_drawer; sleep 1
 open_dir "Download"; sleep 3
-pos=$(find_text "OpenManager.apk") && adb shell input tap $pos
+pos=$(find_text "FM.apk") && adb shell input tap $pos
 shot 13_apk_dialog 5
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell am start -W -n "$SMART" -a android.intent.action.VIEW -t text/plain -d file:///sdcard/Documents/backup.sh >/dev/null

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -39,7 +39,7 @@ class NetworkTools(private val context: Context) {
     private fun ask(command: String): String {
         if (Thread.interrupted()) throw InterruptedException()
         val result = PrivilegedCommand.run(command)
-        if (result.via == PrivilegedCommand.Via.NONE) throw McpToolException("It needs root or Shizuku, and OpenManager has none of them now")
+        if (result.via == PrivilegedCommand.Via.NONE) throw McpToolException("It needs root or Shizuku, and FM has none of them now")
         return result.output
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -9,7 +9,7 @@ import android.content.Context
 import java.io.File
 
 /**
- * Safety belt for scripts and compiled binaries run as root from OpenManager while Dead Man or
+ * Safety belt for scripts and compiled binaries run as root from FM while Dead Man or
  * DFRoot is on. The shell guard only sees shell commands; a binary (or `cat x > /dev/block/...`)
  * goes straight to the kernel. Here the program runs in its own mount namespace where:
  *
@@ -35,7 +35,7 @@ object RootSeatbelt {
 
     val SCRIPT: String = """
         |#!/system/bin/sh
-        |# OpenManager root seatbelt (see RootSeatbelt.kt). Usage: sh om_seatbelt.sh <program> [args...]
+        |# FM root seatbelt (see RootSeatbelt.kt). Usage: sh om_seatbelt.sh <program> [args...]
         |# OM_SEATBELT_REQUIRED=1: refuse to run (exit $EXIT_UNAVAILABLE) when isolation is not possible.
         |
         |# OM_SENTINEL_BIN / OM_SENTINEL_FLAGS: run the program under om-sentinel (seccomp + ptrace), which
@@ -48,10 +48,10 @@ object RootSeatbelt {
         |}
         |
         |_om_fail() {
-        |    echo "[OpenManager] ${'$'}1" >&2
+        |    echo "[FM] ${'$'}1" >&2
         |    shift
         |    if [ "${'$'}{OM_SEATBELT_REQUIRED:-0}" = "1" ]; then exit $EXIT_UNAVAILABLE; fi
-        |    echo "[OpenManager] Running without isolation (the command guard still applies)." >&2
+        |    echo "[FM] Running without isolation (the command guard still applies)." >&2
         |    _om_run "${'$'}@"
         |}
         |
@@ -68,13 +68,13 @@ object RootSeatbelt {
         |        case "${'$'}_point" in
         |            /|/dev|/dev/block)
         |                case " ${'$'}_rest " in *" shared:"*)
-        |                    echo "[OpenManager] Isolation not private here: nothing was changed." >&2
+        |                    echo "[FM] Isolation not private here: nothing was changed." >&2
         |                    exit $EXIT_UNAVAILABLE ;;
         |                esac ;;
         |        esac
         |    done < /proc/self/mountinfo
         |    if ! mount -t tmpfs -o ro,nosuid,nodev,noexec,mode=0755,size=4k om_seatbelt /dev/block 2>/dev/null; then
-        |        echo "[OpenManager] Could not cover the partitions: nothing was run." >&2
+        |        echo "[FM] Could not cover the partitions: nothing was run." >&2
         |        exit $EXIT_UNAVAILABLE
         |    fi
         |    for _om_p in ${READ_ONLY_MOUNTS.joinToString(" ")}; do

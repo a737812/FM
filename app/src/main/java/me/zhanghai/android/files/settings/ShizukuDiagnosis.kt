@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -198,7 +198,7 @@ object ShizukuDiagnosis {
             .setMessage(text)
             .setNeutralButton(R.string.om_shizuku_diag_copy) { _, _ ->
                 val clipboard = activity.getSystemService(ClipboardManager::class.java)
-                val header = "OpenManager ${BuildConfig.VERSION_NAME} · Shizuku\n"
+                val header = "FM ${BuildConfig.VERSION_NAME} · Shizuku\n"
                 clipboard?.setPrimaryClip(ClipData.newPlainText("Shizuku", header + text))
                 Toast.makeText(activity, R.string.om_shizuku_diag_copied, Toast.LENGTH_SHORT).show()
             }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -289,7 +289,7 @@ class Android16ApkCloneAndTermexUpdateTest {
         val tempDir = File(System.getProperty("java.io.tmpdir"), "om_termex_test_${System.currentTimeMillis()}")
         tempDir.mkdirs()
         val bootstrapZip = File(tempDir, "bootstrap-aarch64.zip")
-        val outApk = File(tempDir, "OpenManager-TermEx.apk")
+        val outApk = File(tempDir, "FM-TermEx.apk")
 
         val bashPayload = "\u007FELF\u0000libreadline.so.8\u0000libandroid-support.so\u0000".toByteArray(StandardCharsets.ISO_8859_1)
         val grepPayload = "\u007FELF\u0000libc.so\u0000".toByteArray(StandardCharsets.ISO_8859_1)
@@ -388,26 +388,26 @@ class Android16ApkCloneAndTermexUpdateTest {
 
     @Test
     fun updateCleanupDeletesOnlyInstalledOrOlderOpenManagerApksWithoutTouchingNewerOrActiveFiles() {
-        val updatesDir = "/storage/emulated/0/OpenManager/updates"
+        val updatesDir = "/storage/emulated/0/FM/updates"
 
         // Installed same version (>= 15s old) -> safe to delete
         assertTrue(
             UpdateChecker.shouldDeleteUpdateCandidate(
-                fileName = "OpenManager-v1.9.74-release.apk",
-                filePath = "$updatesDir/OpenManager-v1.9.74-release.apk",
+                fileName = "FM-v1.9.74-release.apk",
+                filePath = "$updatesDir/FM-v1.9.74-release.apk",
                 currentVersion = "1.9.74",
-                pendingPath = "$updatesDir/OpenManager-v1.9.74-release.apk",
+                pendingPath = "$updatesDir/FM-v1.9.74-release.apk",
                 pendingVersion = "1.9.74",
                 fileAgeMs = 30_000L,
                 isDownloading = false
             )
         )
 
-        // Older leftover OpenManager APK -> safe to delete
+        // Older leftover FM APK -> safe to delete
         assertTrue(
             UpdateChecker.shouldDeleteUpdateCandidate(
-                fileName = "OpenManager-v1.9.72-debug.apk",
-                filePath = "$updatesDir/OpenManager-v1.9.72-debug.apk",
+                fileName = "FM-v1.9.72-debug.apk",
+                filePath = "$updatesDir/FM-v1.9.72-debug.apk",
                 currentVersion = "1.9.74",
                 pendingPath = null,
                 pendingVersion = null,
@@ -419,10 +419,10 @@ class Android16ApkCloneAndTermexUpdateTest {
         // Newer pending update APK not yet installed -> MUST NOT delete
         assertFalse(
             UpdateChecker.shouldDeleteUpdateCandidate(
-                fileName = "OpenManager-v1.9.75-release.apk",
-                filePath = "$updatesDir/OpenManager-v1.9.75-release.apk",
+                fileName = "FM-v1.9.75-release.apk",
+                filePath = "$updatesDir/FM-v1.9.75-release.apk",
                 currentVersion = "1.9.74",
-                pendingPath = "$updatesDir/OpenManager-v1.9.75-release.apk",
+                pendingPath = "$updatesDir/FM-v1.9.75-release.apk",
                 pendingVersion = "1.9.75",
                 fileAgeMs = 120_000L,
                 isDownloading = false
@@ -432,10 +432,10 @@ class Android16ApkCloneAndTermexUpdateTest {
         // Active download in progress -> MUST NOT delete
         assertFalse(
             UpdateChecker.shouldDeleteUpdateCandidate(
-                fileName = "OpenManager-v1.9.74-release.apk",
-                filePath = "$updatesDir/OpenManager-v1.9.74-release.apk",
+                fileName = "FM-v1.9.74-release.apk",
+                filePath = "$updatesDir/FM-v1.9.74-release.apk",
                 currentVersion = "1.9.74",
-                pendingPath = "$updatesDir/OpenManager-v1.9.74-release.apk",
+                pendingPath = "$updatesDir/FM-v1.9.74-release.apk",
                 pendingVersion = "1.9.74",
                 fileAgeMs = 120_000L,
                 isDownloading = true
@@ -445,10 +445,10 @@ class Android16ApkCloneAndTermexUpdateTest {
         // Freshly written APK (< 15s) possibly still staged by PackageInstaller -> MUST NOT delete
         assertFalse(
             UpdateChecker.shouldDeleteUpdateCandidate(
-                fileName = "OpenManager-v1.9.74-release.apk",
-                filePath = "$updatesDir/OpenManager-v1.9.74-release.apk",
+                fileName = "FM-v1.9.74-release.apk",
+                filePath = "$updatesDir/FM-v1.9.74-release.apk",
                 currentVersion = "1.9.74",
-                pendingPath = "$updatesDir/OpenManager-v1.9.74-release.apk",
+                pendingPath = "$updatesDir/FM-v1.9.74-release.apk",
                 pendingVersion = "1.9.74",
                 fileAgeMs = 4_000L,
                 isDownloading = false
@@ -471,8 +471,8 @@ class Android16ApkCloneAndTermexUpdateTest {
         // Stale >1h .apk.tmp -> delete; recent .apk.tmp -> keep
         assertTrue(
             UpdateChecker.shouldDeleteUpdateCandidate(
-                fileName = "OpenManager-v1.9.74-release.apk.tmp",
-                filePath = "$updatesDir/OpenManager-v1.9.74-release.apk.tmp",
+                fileName = "FM-v1.9.74-release.apk.tmp",
+                filePath = "$updatesDir/FM-v1.9.74-release.apk.tmp",
                 currentVersion = "1.9.74",
                 pendingPath = null,
                 pendingVersion = null,
@@ -482,8 +482,8 @@ class Android16ApkCloneAndTermexUpdateTest {
         )
         assertFalse(
             UpdateChecker.shouldDeleteUpdateCandidate(
-                fileName = "OpenManager-v1.9.75-release.apk.tmp",
-                filePath = "$updatesDir/OpenManager-v1.9.75-release.apk.tmp",
+                fileName = "FM-v1.9.75-release.apk.tmp",
+                filePath = "$updatesDir/FM-v1.9.75-release.apk.tmp",
                 currentVersion = "1.9.74",
                 pendingPath = null,
                 pendingVersion = null,

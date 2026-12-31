@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -52,7 +52,7 @@ class DexSmaliToJavaTest {
             value = { Lcom/openmanager/test/Greeter${'$'}Inner; }
         .end annotation
 
-        .field public static final NAME:Ljava/lang/String; = "OpenManager"
+        .field public static final NAME:Ljava/lang/String; = "FM"
 
         $init
 
@@ -119,7 +119,7 @@ class DexSmaliToJavaTest {
         val java = DexSmaliToJava.decompileSmaliToJava(FakeContext(cache), greeter, "Greeter.smali").getOrThrow()
         assertTrue(java, java.contains("package com.openmanager.test;"))
         assertTrue(java, java.contains("class Greeter"))
-        assertTrue(java, java.contains("NAME = \"OpenManager\""))
+        assertTrue(java, java.contains("NAME = \"FM\""))
         assertTrue(java, java.contains("add(int"))
         assertTrue(java, Regex("return \\w+ \\+ \\w+;").containsMatchIn(java))
         assertEquals("The work folder is left behind", 0, cache.list().orEmpty().size)

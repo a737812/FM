@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 
@@ -31,7 +31,7 @@
     <string name="om_vault_entries_category">Lối vào bí mật</string>
     <string name="om_vault_entry_add">Giữ + trong 2,5 giây</string>
     <string name="om_vault_entry_home">Giữ Trang chủ trong 3 giây</string>
-    <string name="om_vault_entry_title">Giữ “OpenManager” trong menu bên</string>
+    <string name="om_vault_entry_title">Giữ “FM” trong menu bên</string>
     <string name="om_vault_entry_code">Mã bí mật trong tìm kiếm</string>
     <string name="om_vault_entry_code_summary">Tìm mã sẽ mở kho; mã không bao giờ được lưu vào lịch sử</string>
     <string name="om_vault_code_set">Mã bí mật</string>

@@ -16,14 +16,14 @@ android {
     compileSdkMinor = 2
     ndkVersion '30.0.16248370'
     defaultConfig {
-        applicationId 'com.y.om'
+        applicationId 'io.fm'
         minSdk 23
         // Not supporting the ACCESS_LOCAL_NETWORK runtime permission yet.
         //noinspection OldTargetApi
         targetSdk 36
         // -PomVersionCode / -PomVersionName let CI build an "older" app to test self-updates.
-        versionCode project.hasProperty('omVersionCode') ? project.property('omVersionCode').toInteger() : 277
-        versionName project.hasProperty('omVersionName') ? project.property('omVersionName').toString() : '3.8.38'
+        versionCode project.hasProperty('omVersionCode') ? project.property('omVersionCode').toInteger() : 1
+        versionName project.hasProperty('omVersionName') ? project.property('omVersionName').toString() : '1.0.0'
         resValue 'string', 'app_version', versionName + ' (' + versionCode + ')'
         buildConfigField 'String', 'FILE_PROVIDIER_AUTHORITY', 'APPLICATION_ID + ".file_provider"'
         resValue 'string', 'app_provider_authority', applicationId + '.app_provider'
@@ -42,7 +42,7 @@ android {
     }
     androidResources {
         generateLocaleConfig true
-        // Only the languages OpenManager itself is translated into. Libraries ship ~85 locales of
+        // Only the languages FM itself is translated into. Libraries ship ~85 locales of
         // their own strings; the extra ~50 only grew resources.arsc (the app is English there).
         localeFilters += ['en', 'ar', 'bg', 'ca', 'cs', 'da', 'de', 'el', 'es', 'eu', 'fa', 'fi',
                           'fr', 'gl', 'hu', 'in', 'is', 'it', 'iw', 'ja', 'ko', 'lt', 'nb', 'nl',

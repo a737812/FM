@@ -68,7 +68,7 @@ public class Libdav1dVideoRenderer extends DecoderVideoRenderer {
 
   private final int threads;
 
-  // OpenManager: when the decoder falls behind, AV1 frames nothing depends on are not decoded at
+  // FM: when the decoder falls behind, AV1 frames nothing depends on are not decoded at
   // all (like MediaCodecVideoRenderer does for hardware decoders). Decoding them only to drop
   // them late was most of the work: a 4K clip showed 6 fps out of 27 decoded.
   private static final long LATE_THRESHOLD_TO_SKIP_INPUT_US = 15_000;
@@ -80,7 +80,7 @@ public class Libdav1dVideoRenderer extends DecoderVideoRenderer {
   /** Debug comparisons on the emulator can turn the skipping off. */
   public static volatile boolean skipLateNonReferenceFrames = true;
 
-  /** OpenManager: how many frames nothing depends on are left undecoded. */
+  /** FM: how many frames nothing depends on are left undecoded. */
   private final NonReferenceSkipController skipController = new NonReferenceSkipController();
 
   /** Debug comparisons: false skips only while late (the v2.0.30 behaviour). */
@@ -89,20 +89,20 @@ public class Libdav1dVideoRenderer extends DecoderVideoRenderer {
   /** The share of frames nothing depends on currently left undecoded, for the statistics. */
   public static volatile double skipShare;
 
-  /** OpenManager: no film grain synthesis (dav1d {@code apply_grain = 0}). */
+  /** FM: no film grain synthesis (dav1d {@code apply_grain = 0}). */
   public static final int SPEED_NO_GRAIN = 1;
 
-  /** OpenManager: deblocking only, without CDEF and loop restoration. */
+  /** FM: deblocking only, without CDEF and loop restoration. */
   public static final int SPEED_DEBLOCK_ONLY = 2;
 
-  /** OpenManager: forces the speed flags (debug comparisons); -1 picks them from the stream. */
+  /** FM: forces the speed flags (debug comparisons); -1 picks them from the stream. */
   public static volatile int forcedSpeedFlags = -1;
 
-  /** OpenManager: the speed flags of the last decoder created, for the player's statistics. */
+  /** FM: the speed flags of the last decoder created, for the player's statistics. */
   public static volatile int speedFlags;
 
   /**
-   * OpenManager: this renderer only runs on phones without an AV1 hardware decoder. Above 1080p30
+   * FM: this renderer only runs on phones without an AV1 hardware decoder. Above 1080p30
    * the film grain synthesis is skipped, and above 1080p60 (4K, 1440p60) CDEF and loop restoration
    * too: together they are a large part of the decoding time, and on a phone screen (often 720p or
    * 1080p) a 4K picture without them looks the same. Below that, everything is decoded.

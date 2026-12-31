@@ -870,7 +870,7 @@
             app:iconSpaceReserved="true">
             <intent
                 android:action="android.intent.action.VIEW"
-                android:data="https://t.me/yOpenManager" />
+                android:data="https://a737812.github.io/FM" />
         </Preference>
 
         <Preference
@@ -882,7 +882,7 @@
         <me.zhanghai.android.files.vault.HoldPreference
             android:key="@string/pref_key_about_settings"
             android:title="@string/about_title"
-            android:summary="OpenManager v1.0.0"
+            android:summary="FM v1.0.0"
             app:iconSpaceReserved="true" />
 
         <Preference
@@ -899,5 +899,43 @@
         android:selectable="false"
         app:isPreferenceVisible="false"
         app:iconSpaceReserved="false" />
+
+    <!-- FM: FM-specific links (website, source, feedback). -->
+    <PreferenceCategory
+        android:key="key_category_fm"
+        android:title="@string/fm_category_title"
+        app:layout="@layout/preference_category_mp"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="key_fm_website"
+            android:title="@string/fm_website_title"
+            android:summary="@string/fm_website_summary"
+            app:iconSpaceReserved="true">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://a737812.github.io/FM/" />
+        </Preference>
+
+        <Preference
+            android:key="key_fm_source"
+            android:title="@string/fm_source_title"
+            android:summary="@string/fm_source_summary"
+            app:iconSpaceReserved="true">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/a737812/FM" />
+        </Preference>
+
+        <Preference
+            android:key="key_fm_issue"
+            android:title="@string/fm_issue_title"
+            android:summary="@string/fm_issue_summary"
+            app:iconSpaceReserved="true">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/a737812/FM/issues" />
+        </Preference>
+    </PreferenceCategory>
 
 </PreferenceScreen>

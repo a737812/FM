@@ -1,6 +1,6 @@
 # om-extract: benchmarks y pruebas de estrés
 
-Comparación del extractor nativo (om-extract, Rust) con el anterior de OpenManager (libarchive
+Comparación del extractor nativo (om-extract, Rust) con el anterior de FM (libarchive
 vía JNI, recorriendo el archivo entrada por entrada en Kotlin) y con herramientas de referencia.
 
 ## Escenarios

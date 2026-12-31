@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -25,9 +25,9 @@ import java.io.FileNotFoundException
 import java.util.Locale
 
 /**
- * OpenManager in the system file picker ("Open from…", "Save to…"): other apps can browse the
+ * FM in the system file picker ("Open from…", "Save to…"): other apps can browse the
  * phone's storage through it to open, save, rename or delete files. Document ids are absolute
- * paths. It only lists anything once OpenManager has storage access.
+ * paths. It only lists anything once FM has storage access.
  */
 class StorageDocumentsProvider : DocumentsProvider() {
 
@@ -70,8 +70,8 @@ class StorageDocumentsProvider : DocumentsProvider() {
                     if (id == "primary") context.getString(R.string.om_documents_internal_storage) else dir.name
                 )
                 // FLAG_EMPTY hides this root only when an app asks to pick a file (GET_CONTENT,
-                // OPEN_DOCUMENT): there the system picker lists OpenManager as an app instead, so
-                // tapping it opens OpenManager itself (user request). Saving a file and picking a
+                // OPEN_DOCUMENT): there the system picker lists FM as an app instead, so
+                // tapping it opens FM itself (user request). Saving a file and picking a
                 // folder still browse it from the picker, which needs a root.
                 add(
                     Root.COLUMN_FLAGS,

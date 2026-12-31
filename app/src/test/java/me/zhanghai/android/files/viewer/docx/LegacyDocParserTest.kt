@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -181,7 +181,7 @@ class LegacyDocParserTest {
             append(" — ")
             append("\u0013 PAGEREF _Toc132381161 \\h \u001412\u0015")
             append("\u0015\r")
-            append("Привет, OpenManager! Текст на русском языке читается чисто.\r")
+            append("Привет, FM! Текст на русском языке читается чисто.\r")
             append("Колонка 1\u0007Колонка 2\u0007\u0007")
             append("Значение А\u0007Значение Б\u0007\u0007")
         }
@@ -195,7 +195,7 @@ class LegacyDocParserTest {
             assertTrue(result.metadata.isLegacyDoc)
             assertEquals(".Hodos-5.doc", result.metadata.fileName)
             assertTrue(result.plainText.contains("Глава первая"))
-            assertTrue(result.plainText.contains("Привет, OpenManager! Текст на русском языке читается чисто."))
+            assertTrue(result.plainText.contains("Привет, FM! Текст на русском языке читается чисто."))
             assertTrue(result.plainText.contains("English fallback piece works too."))
             assertFalse("TOC instruction leaked: ${result.plainText}", result.plainText.contains("HYPERLINK"))
             assertFalse("PAGEREF instruction leaked: ${result.plainText}", result.plainText.contains("PAGEREF"))

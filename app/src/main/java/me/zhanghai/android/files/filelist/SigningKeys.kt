@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -82,7 +82,7 @@ object SigningKeys {
             else -> return false
         }
         return try {
-            val message = "OpenManager signing key check".toByteArray()
+            val message = "FM signing key check".toByteArray()
             val signature = Signature.getInstance(alg).run {
                 initSign(privateKey)
                 update(message)

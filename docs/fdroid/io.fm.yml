@@ -1,19 +1,19 @@
-# Base recipe for fdroiddata (metadata/com.y.om.yml). Draft: see docs/fdroid/BLOCKERS.md before
+# Base recipe for fdroiddata (metadata/io.fm.yml). Draft: see docs/fdroid/BLOCKERS.md before
 # submitting; the prebuild steps marked TODO are the ones F-Droid will ask about.
 Categories:
   - System
   - Development
 License: GPL-3.0-or-later
-AuthorName: uamo11
-SourceCode: https://github.com/uamo11/OpenManager
-IssueTracker: https://github.com/uamo11/OpenManager/issues
-Changelog: https://github.com/uamo11/OpenManager/releases
-WebSite: https://uamo11.github.io/OpenManager/
+AuthorName: a737812
+SourceCode: https://github.com/a737812/FM
+IssueTracker: https://github.com/a737812/FM/issues
+Changelog: https://github.com/a737812/FM/releases
+WebSite: https://a737812.github.io/FM/
 
-AutoName: OpenManager
+AutoName: FM
 
 RepoType: git
-Repo: https://github.com/uamo11/OpenManager.git
+Repo: https://github.com/a737812/FM.git
 
 Builds:
   - versionName: 3.5.8

@@ -8,8 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SITE = "https://uamo11.github.io/OpenManager/";
-const REPO = "https://github.com/uamo11/OpenManager";
+const SITE = "https://a737812.github.io/FM/";
+const REPO = "https://github.com/a737812/FM";
 const LOCALES = {
   es: "es_ES", en: "en_US", zh: "zh_CN", ru: "ru_RU", pt: "pt_BR", id: "id_ID", vi: "vi_VN", fr: "fr_FR",
   de: "de_DE", it: "it_IT", ja: "ja_JP", ko: "ko_KR", tr: "tr_TR", pl: "pl_PL", uk: "uk_UA", ar: "ar_AR"
@@ -84,14 +84,14 @@ stop();
 const version = (source.match(/<span id="ver">([^<]*)</) || [])[1] || "";
 const size = (source.match(/<b id="apkSize">~?([^<]*)</) || [])[1];
 const apk = /^v\d+(\.\d+)+$/.test(version)
-  ? `${REPO}/releases/download/${version}/OpenManager-${version}-release.apk`
+  ? `${REPO}/releases/download/${version}/FM-${version}-release.apk`
   : `${REPO}/releases/latest`;
 
 function structuredData(lang, t) {
   const software = {
     "@type": "SoftwareApplication",
     "@id": SITE + "#app",
-    name: "OpenManager",
+    name: "FM",
     description: plain(t.desc),
     url: url(lang),
     image: SITE + "icons/icon-512.png",
@@ -108,11 +108,11 @@ function structuredData(lang, t) {
     featureList: [...source.matchAll(/data-i18n="(f\w+_t)"/g)].map((m) => plain(t[m[1]])),
     screenshot: ["01_home_dark", "13_apk_dialog", "65_smali", "60_plugins", "61_opencode", "62_mcp", "64_connections"]
       .map((n) => `${SITE}screenshots/${n}.webp`),
-    author: { "@type": "Person", name: "uamo11", url: "https://github.com/uamo11" },
+    author: { "@type": "Person", name: "a737812", url: "https://github.com/a737812" },
     sameAs: REPO
   };
   const site = {
-    "@type": "WebSite", "@id": SITE + "#website", name: "OpenManager", url: SITE, inLanguage: langs.map((l) => l.code)
+    "@type": "WebSite", "@id": SITE + "#website", name: "FM", url: SITE, inLanguage: langs.map((l) => l.code)
   };
   const faq = {
     "@type": "FAQPage", "@id": url(lang) + "#faq", inLanguage: lang.code,
@@ -145,7 +145,7 @@ function head(lang, t) {
     ...langs.map((l) => alternate(l.code, l)),
     alternate("x-default", langs.find((l) => l.key === X_DEFAULT)),
     meta("property", "og:type", "website"),
-    meta("property", "og:site_name", "OpenManager"),
+    meta("property", "og:site_name", "FM"),
     meta("property", "og:locale", LOCALES[lang.key]),
     ...langs.filter((l) => l !== lang).map((l) => meta("property", "og:locale:alternate", LOCALES[l.key])),
     meta("property", "og:url", url(lang)),

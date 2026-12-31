@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -29,7 +29,7 @@ import me.zhanghai.android.files.theme.night.NightModeHelper
 import me.zhanghai.android.files.util.valueCompat
 
 /**
- * Semantic color palette for OpenManager across Light Mode, Default Dark Mode (MT style),
+ * Semantic color palette for FM across Light Mode, Default Dark Mode (MT style),
  * and True Black AMOLED Mode, combined with user accent color and dual-panel contrast settings.
  */
 data class OpenManagerPalette(

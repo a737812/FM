@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -8,7 +8,7 @@ package me.zhanghai.android.files.appmanager.settingsdb
 /** What can be changed in Android's settings tables, and how; apart from the phone so that it can be tested. */
 object SettingsAccess {
 
-    /** [COMMAND]: Android's `settings` with root or Shizuku. [APP]: OpenManager itself, by a permission it was given. */
+    /** [COMMAND]: Android's `settings` with root or Shizuku. [APP]: FM itself, by a permission it was given. */
     enum class Via { COMMAND, APP, NONE }
 
     enum class Notice { READ_ONLY, PARTIAL, NONE }

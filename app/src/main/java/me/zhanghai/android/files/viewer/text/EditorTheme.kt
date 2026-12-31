@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -10,7 +10,7 @@ import me.zhanghai.android.files.R
 
 /**
  * The editor's colors. The fixed themes are below; [APP_ID] is built at run time from the app's
- * own theme ([forApp]), so the editor looks like the rest of OpenManager in light, dark and black.
+ * own theme ([forApp]), so the editor looks like the rest of FM in light, dark and black.
  */
 class EditorTheme(
     val id: String,

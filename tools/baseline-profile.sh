@@ -4,7 +4,7 @@
 # a profile on the same APK. Runs on the CI emulator (baseline-profile.yml); the result is
 # filtered by tools/baseline-profile-filter.py into app/src/main/baseline-prof.txt.
 set -u
-PKG=com.y.om
+PKG=io.fm
 MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 OUT=baseline-profile
 mkdir -p "$OUT"
@@ -66,7 +66,7 @@ launch_ms() {
     t=$(echo "$out" | awk -F': ' '/TotalTime/{print $2}')
     if [ -z "$t" ] || [ "$t" = 0 ]; then
         sleep 2
-        # "Displayed com.y.om/...: +1s234ms"
+        # "Displayed io.fm/...: +1s234ms"
         t=$(adb logcat -d -s ActivityTaskManager 2>/dev/null | tr -d '\r' | grep -m1 "Displayed $PKG" | sed -E 's/.*: \+//; s/ .*//' |
             awk '{ s=0; if (match($0, /[0-9]+s/)) { s=substr($0, RSTART, RLENGTH-1)*1000 } if (match($0, /[0-9]+ms/)) { s+=substr($0, RSTART, RLENGTH-2) } print s }')
     fi
@@ -107,5 +107,5 @@ measure_apk() {
 }
 WITHOUT=$(find apk-to-test -name 'without*.apk' | head -1)
 [ -n "$WITHOUT" ] && measure_apk "$WITHOUT" "libraries' profile only:"
-measure_apk "$APK" "with OpenManager's profile:"
+measure_apk "$APK" "with FM's profile:"
 adb shell am force-stop $PKG

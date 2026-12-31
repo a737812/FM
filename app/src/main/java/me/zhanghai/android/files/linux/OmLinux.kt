@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -204,7 +204,7 @@ object OmLinux {
 
     private val OPENER = """
         #!/bin/sh
-        # Asks OpenManager to open an address in the phone's browser, or a file or folder of its storage.
+        # Asks FM to open an address in the phone's browser, or a file or folder of its storage.
         for a in "${'$'}@"; do
             case "${'$'}a" in
                 http://*|https://*) ;;
@@ -424,7 +424,7 @@ object OmLinux {
         val connection = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 20_000
             readTimeout = 30_000
-            setRequestProperty("User-Agent", "OpenManager-Store")
+            setRequestProperty("User-Agent", "FM-Store")
         }
         val digest = MessageDigest.getInstance(algorithm)
         try {

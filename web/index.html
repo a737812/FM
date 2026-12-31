@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title data-i18n="title">OpenManager: gestor de archivos y editor de APK Android</title>
+  <title data-i18n="title">FM: gestor de archivos y editor de APK Android</title>
   <meta name="description" data-i18n-content="desc" content="Gestor de archivos Android de doble panel, alternativa de código abierto a MT Manager. Editor APK y DEX/Smali, SMB, SFTP, WebDAV, root y Shizuku. Sin anuncios.">
-  <meta property="og:image:alt" data-i18n-content="og_alt" content="Logo de OpenManager junto a dos móviles con el editor Smali y el menú de herramientas">
+  <meta property="og:image:alt" data-i18n-content="og_alt" content="Logo de FM junto a dos móviles con el editor Smali y el menú de herramientas">
   <!-- build:head (tools/web-build.mjs adds the canonical, the languages, the social tags and the structured data) -->
   <meta name="theme-color" content="#0b0d11">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -45,10 +45,9 @@
   <div class="wrap nav-in">
     <a href="#" class="brand">
       <img src="icons/om-icon-64.webp" alt="" width="32" height="32">
-      <span>OpenManager</span>
+      <span>FM</span>
     </a>
     <nav class="links" id="links">
-      <a href="#video" data-i18n="nav_video">Vídeo</a>
       <a href="#temas" data-i18n="nav_themes">Temas</a>
       <a href="#funciones" data-i18n="nav_features">Funciones</a>
       <a href="#novedades" data-i18n="nav_new">Novedades</a>
@@ -88,18 +87,18 @@
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-text">
-      <p class="tag"><span id="ver">v3.8.37</span> · <span data-i18n="hero_tag">Libre · Sin anuncios · GPLv3</span></p>
+      <p class="tag"><span id="ver">v1.0.0</span> · <span data-i18n="hero_tag">Libre · Sin anuncios · GPLv3</span></p>
       <h1 data-i18n="hero_title">Gestor de archivos de doble panel y editor de APK para Android</h1>
       <p class="lead" data-i18n="hero_lead">La alternativa de código abierto a MT Manager: tus archivos, tu servidor y tus APK en una sola app, con editor DEX/Smali, terminal SSH, lector de PDF y, si quieres, root o Shizuku.</p>
       <ul class="chips">
         <li>APK</li><li>DEX/Smali</li><li>Apktool</li><li>SMB · SFTP · WebDAV</li><li>SSH</li><li>Root · Shizuku</li><li>MCP</li>
       </ul>
       <div class="cta">
-        <a class="btn big" href="https://github.com/uamo11/OpenManager/releases/latest"><svg width="24" height="24" aria-hidden="true"><use href="#dl"/></svg><span data-i18n="btn_download">Descargar APK</span></a>
-        <a class="btn ghost icon" href="https://github.com/uamo11/OpenManager" data-i18n-label="btn_source" aria-label="Código fuente en GitHub" title="Código fuente en GitHub"><svg width="24" height="24" aria-hidden="true"><use href="#gh"/></svg></a>
+        <a class="btn big" href="https://github.com/a737812/FM/releases/latest"><svg width="24" height="24" aria-hidden="true"><use href="#dl"/></svg><span data-i18n="btn_download">Descargar APK</span></a>
+        <a class="btn ghost icon" href="https://github.com/a737812/FM" data-i18n-label="btn_source" aria-label="Código fuente en GitHub" title="Código fuente en GitHub"><svg width="24" height="24" aria-hidden="true"><use href="#gh"/></svg></a>
       </div>
       <ul class="facts">
-        <li><b id="apkSize">~32 MB</b> <span data-i18n="fact_size">APK</span></li>
+        <li><b id="apkSize">~30 MB</b> <span data-i18n="fact_size">APK</span></li>
         <li><b>7</b> <span data-i18n="fact_langs">idiomas</span></li>
         <li><b>8</b> <span data-i18n="fact_icons">estilos de iconos</span></li>
         <li><b>0</b> <span data-i18n="fact_ads">anuncios</span></li>
@@ -108,28 +107,12 @@
     </div>
     <div class="hero-shots">
     <figure class="phone hero-phone">
-      <img src="screenshots/01_home_dark.webp" srcset="screenshots/01_home_dark.webp 540w, screenshots/hd/01_home_dark.webp 1080w" sizes="300px" width="540" height="1200" data-i18n-alt="a_hero" alt="OpenManager con dos carpetas abiertas a la vez, en tema oscuro" fetchpriority="high" decoding="async">
+      <img src="screenshots/01_home_dark.webp" srcset="screenshots/01_home_dark.webp 540w, screenshots/hd/01_home_dark.webp 1080w" sizes="300px" width="540" height="1200" data-i18n-alt="a_hero" alt="FM con dos carpetas abiertas a la vez, en tema oscuro" fetchpriority="high" decoding="async">
     </figure>
     <figure class="phone hero-back">
-      <img src="screenshots/65_smali.webp" srcset="screenshots/65_smali.webp 540w, screenshots/hd/65_smali.webp 720w" sizes="240px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="a_smali" alt="Código Smali con colores en el editor de OpenManager">
+      <img src="screenshots/65_smali.webp" srcset="screenshots/65_smali.webp 540w, screenshots/hd/65_smali.webp 720w" sizes="240px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="a_smali" alt="Código Smali con colores en el editor de FM">
     </figure>
     </div>
-  </div>
-</section>
-
-<section id="video" class="sec alt">
-  <div class="wrap vid-sec">
-    <h2 data-i18n="video_title">Míralo en acción</h2>
-    <p class="sub" data-i18n="video_sub">Un minuto con el doble panel, la edición de APK, el root seguro, la terminal y la bóveda .om4.</p>
-    <div class="seg" role="tablist" id="vidFmt"><span class="pill" aria-hidden="true"></span>
-      <button type="button" role="tab" aria-selected="true" data-fmt="16x9" data-i18n="v_wide">Horizontal</button>
-      <button type="button" role="tab" aria-selected="false" data-fmt="9x16" data-i18n="v_tall">Vertical</button>
-    </div>
-    <div class="vid" id="vid">
-      <img src="video/poster-es-16x9.webp" width="1280" height="720" data-i18n-alt="video_sub" alt="Un minuto con el doble panel, la edición de APK, el root seguro, la terminal y la bóveda .om4." loading="lazy" decoding="async">
-      <button type="button" class="play" data-i18n-label="video_play" aria-label="Reproducir el vídeo" title="Reproducir el vídeo"><span><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
-    </div>
-    <p class="vid-dl"><a id="vidDl" href="video/OpenManager-promo-es-16x9.mp4" download><svg width="18" height="18" aria-hidden="true"><use href="#dl"/></svg><span data-i18n="video_dl">Descargar MP4</span></a></p>
   </div>
 </section>
 
@@ -151,7 +134,7 @@
         <button type="button" role="tab" aria-selected="false" class="sw" style="--c:#512da8" data-src="screenshots/07_md3_purple.webp" data-i18n-label="c_purple" aria-label="Material 3 morado"></button>
       </div>
     </div>
-    <figure class="phone rv"><img id="themeShot" src="screenshots/02_home_amoled.webp" srcset="screenshots/02_home_amoled.webp 540w, screenshots/hd/02_home_amoled.webp 1080w" sizes="280px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="a_theme" alt="OpenManager con el tema elegido"></figure>
+    <figure class="phone rv"><img id="themeShot" src="screenshots/02_home_amoled.webp" srcset="screenshots/02_home_amoled.webp 540w, screenshots/hd/02_home_amoled.webp 1080w" sizes="280px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="a_theme" alt="FM con el tema elegido"></figure>
   </div>
 </section>
 
@@ -160,7 +143,7 @@
     <figure class="phone rv"><img id="iconShot" src="screenshots/41_icons_3d.webp" srcset="screenshots/41_icons_3d.webp 540w, screenshots/hd/41_icons_3d.webp 1080w" sizes="280px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="a_icon" alt="Lista de archivos con el estilo de iconos elegido"></figure>
     <div class="rv">
       <h2 data-i18n="icons_title">Ocho estilos de iconos</h2>
-      <p class="sub" data-i18n="icons_sub">Cada tipo de archivo tiene su propio icono dibujado para OpenManager: APK, DEX, .so, bases de datos, fuentes, libros, hojas de cálculo… Elige el estilo y la barra inferior y el menú lateral lo siguen.</p>
+      <p class="sub" data-i18n="icons_sub">Cada tipo de archivo tiene su propio icono dibujado para FM: APK, DEX, .so, bases de datos, fuentes, libros, hojas de cálculo… Elige el estilo y la barra inferior y el menú lateral lo siguen.</p>
         <div class="seg wide" role="tablist" data-target="iconShot"><span class="pill" aria-hidden="true"></span>
           <button type="button" role="tab" aria-selected="false" data-src="screenshots/40_icons_classic.webp" data-i18n="is_classic">Clásico</button>
           <button type="button" role="tab" aria-selected="true" data-src="screenshots/41_icons_3d.webp">3D</button>
@@ -218,12 +201,12 @@
         <div class="show-t"><div class="card-h"><h3 data-i18n="x1_t">Plugins y temas</h3></div><p data-i18n="x1_d">Linux (Alpine o Ubuntu) con git, FFmpeg, OCR, yt-dlp, nubes y más, desde la tienda de la app. Sin root y sin Termux, en móviles de 64 bits.</p></div>
       </article>
       <article class="show-c rv">
-        <figure class="shot"><img src="screenshots/61_opencode.webp" srcset="screenshots/61_opencode.webp 540w, screenshots/hd/61_opencode.webp 720w" sizes="270px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="x2_a" alt="OpenCode responde a un saludo en la terminal de OpenManager"></figure>
+        <figure class="shot"><img src="screenshots/61_opencode.webp" srcset="screenshots/61_opencode.webp 540w, screenshots/hd/61_opencode.webp 720w" sizes="270px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="x2_a" alt="OpenCode responde a un saludo en la terminal de FM"></figure>
         <div class="show-t"><div class="card-h"><h3 data-i18n="x2_t">Agentes de IA en la terminal</h3></div><p data-i18n="x2_d">OpenCode, Antigravity y Claude Code se instalan como plugins y programan contigo desde el teléfono.</p></div>
       </article>
       <article class="show-c rv">
         <figure class="shot"><img src="screenshots/62_mcp.webp" srcset="screenshots/62_mcp.webp 540w, screenshots/hd/62_mcp.webp 720w" sizes="270px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="x3_a" alt="Pantalla del servidor MCP, en español, con el acceso por Wi-Fi y los permisos de un asistente"></figure>
-        <div class="show-t"><div class="card-h"><h3 data-i18n="x3_t">Servidor MCP</h3><span class="new" data-i18n="badge_new">Nuevo</span></div><p data-i18n="x3_d">Un asistente de IA que tú elijas trabaja con el teléfono usando las herramientas de OpenManager, solo con los permisos que le des.</p></div>
+        <div class="show-t"><div class="card-h"><h3 data-i18n="x3_t">Servidor MCP</h3><span class="new" data-i18n="badge_new">Nuevo</span></div><p data-i18n="x3_d">Un asistente de IA que tú elijas trabaja con el teléfono usando las herramientas de FM, solo con los permisos que le des.</p></div>
       </article>
       <article class="show-c rv">
         <figure class="shot"><img src="screenshots/63_app_memory.webp" srcset="screenshots/63_app_memory.webp 540w, screenshots/hd/63_app_memory.webp 720w" sizes="270px" width="540" height="1230" loading="lazy" decoding="async" data-i18n-alt="x4_a" alt="Mapa de memoria de una app, en español, con sus regiones y tamaños"></figure>
@@ -286,7 +269,7 @@
         <li data-i18n="s7">Avisos, errores y notificaciones también traducidos, no solo los menús.</li>
       </ul>
     </div>
-    <figure class="phone rv"><img id="langShot" src="screenshots/23_lang_es.webp" srcset="screenshots/23_lang_es.webp 540w, screenshots/hd/23_lang_es.webp 1080w" sizes="280px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="a_lang" alt="El menú de OpenManager en el idioma elegido"></figure>
+    <figure class="phone rv"><img id="langShot" src="screenshots/23_lang_es.webp" srcset="screenshots/23_lang_es.webp 540w, screenshots/hd/23_lang_es.webp 1080w" sizes="280px" width="540" height="1200" loading="lazy" decoding="async" data-i18n-alt="a_lang" alt="El menú de FM en el idioma elegido"></figure>
   </div>
 </section>
 
@@ -294,7 +277,7 @@
   <div class="wrap">
     <h2 class="rv" data-i18n="faq_title">Preguntas frecuentes</h2>
     <div class="faq">
-      <details class="rv" open><summary><h3 data-i18n="q1">¿OpenManager es gratis?</h3></summary><p data-i18n="a1">Sí. Es software libre con licencia GPLv3: no tiene anuncios, funciones de pago ni cuentas.</p></details>
+      <details class="rv" open><summary><h3 data-i18n="q1">¿FM es gratis?</h3></summary><p data-i18n="a1">Sí. Es software libre con licencia GPLv3: no tiene anuncios, funciones de pago ni cuentas.</p></details>
       <details class="rv"><summary><h3 data-i18n="q2">¿Necesita root?</h3></summary><p data-i18n="a2">No. Los archivos, comprimidos, editores, APK, red y plugins funcionan sin root. Con Shizuku puedes además entrar en Android/data en cualquier versión y quitar bloatware. El root añade /data, /system y la copia de apps con sus datos.</p></details>
       <details class="rv"><summary><h3 data-i18n="q3">¿Qué versión de Android necesita?</h3></summary><p data-i18n="a3">Android 6.0 o posterior. Algunas herramientas piden más: descompilar a Java necesita Android 7, y pasar de JAR a DEX, Android 8. Los plugins que traen programas necesitan un móvil de 64 bits.</p></details>
       <details class="rv"><summary><h3 data-i18n="q4">¿Qué APK descargo, release o debug?</h3></summary><p data-i18n="a4">El que termina en <b>-release.apk</b>. El debug es solo para desarrollo.</p></details>
@@ -306,21 +289,21 @@
 
 <section id="descargar" class="sec alt">
   <div class="wrap">
-    <h2 class="rv" data-i18n="dl_title">Descargar OpenManager para Android</h2>
+    <h2 class="rv" data-i18n="dl_title">Descargar FM para Android</h2>
     <ol class="steps">
-      <li class="rv" data-i18n="d1">Abre la página de la última versión y descarga <b>OpenManager-…-release.apk</b>.</li>
+      <li class="rv" data-i18n="d1">Abre la página de la última versión y descarga <b>FM-…-release.apk</b>.</li>
       <li class="rv" data-i18n="d2">Instálalo (permite instalar desde tu navegador si Android lo pide).</li>
       <li class="rv" data-i18n="d3">Las siguientes versiones se ofrecen dentro de la app: Ajustes → Buscar actualizaciones.</li>
     </ol>
     <div class="dl-row rv">
-      <a class="btn" href="https://github.com/uamo11/OpenManager/releases/latest"><svg width="20" height="20" aria-hidden="true"><use href="#dl"/></svg><span data-i18n="btn_download">Descargar APK</span></a>
-      <a class="btn ghost" href="https://github.com/uamo11/OpenManager"><svg width="20" height="20" aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a>
-      <a class="btn ghost" href="https://github.com/uamo11/OpenManager/issues"><svg width="20" height="20" aria-hidden="true"><use href="#bug"/></svg><span data-i18n="btn_issue">Reportar</span></a>
+      <a class="btn" href="https://github.com/a737812/FM/releases/latest"><svg width="20" height="20" aria-hidden="true"><use href="#dl"/></svg><span data-i18n="btn_download">Descargar APK</span></a>
+      <a class="btn ghost" href="https://github.com/a737812/FM"><svg width="20" height="20" aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a>
+      <a class="btn ghost" href="https://github.com/a737812/FM/issues"><svg width="20" height="20" aria-hidden="true"><use href="#bug"/></svg><span data-i18n="btn_issue">Reportar</span></a>
     </div>
     <details class="build rv">
       <summary data-i18n="build_title">Compilar desde el código</summary>
-      <pre><code>git clone --recursive https://github.com/uamo11/OpenManager.git
-cd OpenManager
+      <pre><code>git clone --recursive https://github.com/a737812/FM.git
+cd FM
 ./gradlew assembleRelease</code></pre>
     </details>
   </div>
@@ -329,7 +312,7 @@ cd OpenManager
 
 <footer class="foot">
   <div class="wrap">
-    <p><span data-i18n="foot">OpenManager es software libre (GPLv3). No recopila datos.</span> · <a class="ghlink" href="https://github.com/uamo11/OpenManager"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>GitHub</a> · <a href="https://t.me/yOpenManager">Telegram</a> · <a href="#faq" data-i18n="faq_title">Preguntas frecuentes</a> · <a href="https://github.com/uamo11/OpenManager/blob/main/PRIVACY.md" data-i18n="privacy">Privacidad</a></p>
+    <p><span data-i18n="foot">FM es software libre (GPLv3). No recopila datos.</span> · <a class="ghlink" href="https://github.com/a737812/FM"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>GitHub</a> · <a href="https://t.me/yFM">Telegram</a> · <a href="#faq" data-i18n="faq_title">Preguntas frecuentes</a> · <a href="https://github.com/a737812/FM/blob/main/PRIVACY.md" data-i18n="privacy">Privacidad</a></p>
   </div>
 </footer>
 

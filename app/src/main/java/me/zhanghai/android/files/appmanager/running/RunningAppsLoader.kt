@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -252,7 +252,7 @@ object RunningAppsLoader {
         if (me.zhanghai.android.files.BuildConfig.DEBUG) debugCheckRecordedPss(context)
         val pm = context.packageManager
         // Querying every installed package costs 100-300 ms of binder work; doing it on every
-        // 2.5 s refresh is what made this screen report OpenManager itself at 50%+ CPU.
+        // 2.5 s refresh is what made this screen report FM itself at 50%+ CPU.
         val index = packageIndex(pm)
         val installedMap = index.installed
         val uidPackageMap = index.byUid
@@ -1016,7 +1016,7 @@ object RunningAppsLoader {
     internal fun parseKb(line: String): Long =
         line.substringAfter(':').trim().substringBefore(' ').toLongOrNull() ?: 0L
 
-    /** What OpenManager itself uses: the app's processes and the scripts it runs (pure). */
+    /** What FM itself uses: the app's processes and the scripts it runs (pure). */
     data class SelfUsage(val appBytes: Long, val scriptBytes: Long, val scriptCount: Int) {
         val totalBytes: Long get() = appBytes + scriptBytes
     }
@@ -1343,7 +1343,7 @@ object RunningAppsLoader {
             return shellInfo.fdScript
         }
 
-        // 3. Environment variable exported by OpenManager's TerminalExpansionManager
+        // 3. Environment variable exported by FM's TerminalExpansionManager
         if (shellInfo != null && shellInfo.environScript.isNotEmpty() &&
             !shellInfo.environScript.endsWith("om_shell_init.sh", ignoreCase = true)
         ) {

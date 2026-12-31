@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -1089,7 +1089,7 @@ class PdfViewerActivity : AppActivity(), PdfSearchController.Host, PdfAnnotation
                 val intent = path.fileProviderUri.createViewIntent(MimeType.PDF)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     .withChooser()
-                    .excludingOpenManager()
+                    .excludingFM()
                 startActivitySafe(intent)
                 return
             } catch (e: Exception) {
@@ -1105,7 +1105,7 @@ class PdfViewerActivity : AppActivity(), PdfSearchController.Host, PdfAnnotation
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 startActivitySafe(
-                    Intent.createChooser(intent, getString(R.string.file_item_action_open_with)).excludingOpenManager()
+                    Intent.createChooser(intent, getString(R.string.file_item_action_open_with)).excludingFM()
                 )
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -1114,8 +1114,8 @@ class PdfViewerActivity : AppActivity(), PdfSearchController.Host, PdfAnnotation
         }
     }
 
-    /** "Open with another app" must not offer OpenManager's own "View PDF" entry. */
-    private fun Intent.excludingOpenManager(): Intent = putExtra(
+    /** "Open with another app" must not offer FM's own "View PDF" entry. */
+    private fun Intent.excludingFM(): Intent = putExtra(
         Intent.EXTRA_EXCLUDE_COMPONENTS,
         arrayOf(
             android.content.ComponentName(

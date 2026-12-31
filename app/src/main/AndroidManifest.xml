@@ -75,7 +75,7 @@
     <!-- Shizuku and Dhizuku require API 24. -->
     <uses-sdk tools:overrideLibrary="rikka.shizuku.aidl,rikka.shizuku.api,rikka.shizuku.shared,com.rosan.dhizuku.api" />
 
-    <!-- Requested by the library of Dhizuku, for what OpenManager doesn't do with it. -->
+    <!-- Requested by the library of Dhizuku, for what FM doesn't do with it. -->
     <uses-permission
         android:name="com.rosan.dhizuku.permission.BUGREPORT"
         tools:node="remove" />
@@ -211,7 +211,7 @@
             android:label="@string/app_name"
             android:theme="@style/Theme.MaterialFiles.Translucent">
             <!--
-              ~ PDFs get their own filter so Android lists a single "View PDF" entry for OpenManager
+              ~ PDFs get their own filter so Android lists a single "View PDF" entry for FM
               ~ (the activity opens the viewer directly; back then shows the file in the explorer).
               -->
             <intent-filter
@@ -995,7 +995,7 @@
             android:authorities="@string/app_provider_authority"
             android:exported="false" />
 
-        <!-- OpenManager in the system file picker ("Open from…") of every app. -->
+        <!-- FM in the system file picker ("Open from…") of every app. -->
         <provider
             android:name="me.zhanghai.android.files.provider.saf.StorageDocumentsProvider"
             android:authorities="${applicationId}.documents"

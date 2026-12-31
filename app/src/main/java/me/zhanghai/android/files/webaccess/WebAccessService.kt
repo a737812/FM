@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -330,7 +330,7 @@ class WebAccessService : Service() {
         @Suppress("DEPRECATION")
         val receivedFolder: File
             get() = File(
-                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "OpenManager"
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "FM"
             )
 
         private const val EXTRA_SHARED = "me.zhanghai.android.files.webaccess.extra.SHARED"

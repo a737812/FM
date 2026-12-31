@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -40,7 +40,7 @@ class AboutFragment : Fragment() {
         activity.setSupportActionBar(binding.toolbar)
         activity.supportActionBar!!.setDisplayHomeAsUpEnabled(true)
 
-        // Card 1: OpenManager repository, updates & licenses
+        // Card 1: FM repository, updates & licenses
         binding.versionLayout.setOnClickListener {
             me.zhanghai.android.files.update.UpdateChecker.checkUpdate(requireActivity(), isManual = true)
         }
@@ -62,7 +62,7 @@ class AboutFragment : Fragment() {
             startActivitySafe(PRIVACY_POLICY_URI.createViewIntent())
         }
 
-        // Card 2: Author of OpenManager (Uamo11)
+        // Card 2: Author of FM (a737812)
         binding.authorNameLayout.setOnClickListener {
             startActivitySafe(AUTHOR_WEB_URI.createViewIntent())
         }
@@ -72,6 +72,9 @@ class AboutFragment : Fragment() {
         binding.authorGitHubLayout.setOnClickListener {
             startActivitySafe(AUTHOR_GITHUB_URI.createViewIntent())
         }
+
+        // FM: the donation card points at the upstream author's accounts, so it is not shown.
+        binding.cardDonate.visibility = View.GONE
 
         // Card 3: donations (Binance app-first, PayPal, and Crypto modal).
         binding.donateBinanceButton.setOnClickListener {
@@ -84,7 +87,7 @@ class AboutFragment : Fragment() {
             CryptoDonateDialogFragment.show(childFragmentManager)
         }
 
-        // Material Files, the project OpenManager started from: one line at the bottom.
+        // Material Files, the project FM started from: one line at the bottom.
         binding.baseProjectNote.setOnClickListener {
             startActivitySafe(BASE_PROJECT_GITHUB_URI.createViewIntent())
         }
@@ -128,13 +131,13 @@ class AboutFragment : Fragment() {
     }
 
     companion object {
-        private val GITHUB_URI by lazy { Uri.parse("https://github.com/uamo11/OpenManager") }
-        private val TELEGRAM_URI by lazy { Uri.parse("https://t.me/yOpenManager") }
+        private val GITHUB_URI by lazy { Uri.parse("https://github.com/a737812/FM") }
+        private val TELEGRAM_URI by lazy { Uri.parse("https://a737812.github.io/FM") }
         private val PRIVACY_POLICY_URI by lazy {
-            Uri.parse("https://github.com/uamo11/OpenManager/blob/main/PRIVACY.md")
+            Uri.parse("https://github.com/a737812/FM/blob/main/PRIVACY.md")
         }
-        private val AUTHOR_WEB_URI by lazy { Uri.parse("https://uam.lol") }
-        private val AUTHOR_GITHUB_URI by lazy { Uri.parse("https://github.com/uamo11") }
+        private val AUTHOR_WEB_URI by lazy { Uri.parse("https://a737812.github.io/FM") }
+        private val AUTHOR_GITHUB_URI by lazy { Uri.parse("https://github.com/a737812") }
         internal const val DONATE_BINANCE_URL = "https://app.binance.com/uni-qr/EVqNr5tY"
         internal const val DONATE_BINANCE_SCHEME_URL = "bnc://app.binance.com/uni-qr/EVqNr5tY"
         internal val BINANCE_PACKAGES = listOf("com.binance.dev", "com.binance.uk", "com.binance.us")

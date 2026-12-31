@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -120,7 +120,7 @@ class WebAccessActivity : AppActivity() {
             setOnClickListener {
                 val link = shownLink ?: return@setOnClickListener
                 val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(ClipData.newPlainText("OpenManager", link))
+                clipboard.setPrimaryClip(ClipData.newPlainText("FM", link))
                 Toast.makeText(this@WebAccessActivity, R.string.om_web_access_link_copied, Toast.LENGTH_SHORT).show()
             }
         }

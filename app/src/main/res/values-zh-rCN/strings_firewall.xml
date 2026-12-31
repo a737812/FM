@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (c) 2026 OpenManager
+  ~ Copyright (c) 2026 FM
   ~ All Rights Reserved.
   -->
 <resources>
@@ -33,7 +33,7 @@
     <string name="om_fw_wifi_blocked">已拦截 Wi-Fi</string>
     <string name="om_fw_mobile_allowed">允许使用移动数据</string>
     <string name="om_fw_mobile_blocked">已拦截移动数据</string>
-    <string name="om_fw_protected_self">OpenManager 不会被自己的防火墙拦截</string>
+    <string name="om_fw_protected_self">FM 不会被自己的防火墙拦截</string>
     <string name="om_fw_protected_system">这是 Android 的服务。如需更改，请在菜单中关闭“%1$s”</string>
     <string name="om_fw_block_wifi_all">全部拦截 Wi-Fi</string>
     <string name="om_fw_block_mobile_all">全部拦截移动数据</string>
@@ -50,7 +50,7 @@
     <string name="om_fw_kill_done">已关闭的连接：%1$d</string>
     <string name="om_fw_kill_none">没有打开的连接</string>
     <string name="om_fw_kill_failed">无法关闭连接。需要 root 和支持此功能的内核</string>
-    <string name="om_fw_vpn_label">OpenManager 防火墙</string>
+    <string name="om_fw_vpn_label">FM 防火墙</string>
     <string name="om_fw_vpn_notification">当前无法联网的应用：%1$d</string>
     <string name="om_fw_empty">这里没有应用</string>
     <string name="om_net_title">网络统计</string>

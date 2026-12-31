@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -147,7 +147,7 @@ class DataTools(private val context: Context, private val paths: McpPaths) {
             McpSchema(path, McpSchema.Property("sql", "string", "The statements, with ; between them", true)), summary = { "${it.optString("path")}: ${it.optString("sql")}" }
         ) { call ->
             val file = paths.file(call.client, call.string("path"), McpPaths.Use.WRITE)
-            if (!file.canWrite()) throw McpToolException("It has to be a file that OpenManager can write without root: copy it, change it and put it back")
+            if (!file.canWrite()) throw McpToolException("It has to be a file that FM can write without root: copy it, change it and put it back")
             val statements = SqliteTableHelper.splitSqlStatements(call.string("sql")).map { checked(it) }
             database(file, SQLiteDatabase.OPEN_READWRITE).use { database ->
                 database.beginTransaction()

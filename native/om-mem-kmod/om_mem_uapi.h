@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
 /*
- * Stable binary UAPI for the read-only OpenManager GKI memory & process reader (om_mem_kmod).
+ * Stable binary UAPI for the read-only FM GKI memory & process reader (om_mem_kmod).
  *
  * Strictly read-only: there are NO write, patch, inject, or hook commands.
  */

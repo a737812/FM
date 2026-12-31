@@ -35,81 +35,81 @@
 
                 <RadioButton
                     android:id="@+id/zipRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/file_create_archive_type_zip" />
 
                 <RadioButton
                     android:id="@+id/sevenZRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/file_create_archive_type_7z"
                     android:visibility="@integer/create_archive_type_seven_z_visibility" />
 
                 <!-- A 7z too: it needs what that one does. -->
                 <RadioButton
                     android:id="@+id/omRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_om"
                     android:visibility="@integer/create_archive_type_seven_z_visibility" />
 
                 <RadioButton
                     android:id="@+id/tarRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_tar" />
 
                 <RadioButton
                     android:id="@+id/tarGzRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_tar_gz" />
 
                 <RadioButton
                     android:id="@+id/tarXzRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/file_create_archive_type_tar_xz" />
 
                 <RadioButton
                     android:id="@+id/tarZstRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_tar_zst" />
 
                 <RadioButton
                     android:id="@+id/tarBz2Radio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_tar_bz2" />
 
                 <RadioButton
                     android:id="@+id/tarLz4Radio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_tar_lz4" />
 
                 <!-- These hold one file: shown when only one is being compressed. -->
                 <RadioButton
                     android:id="@+id/gzRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_gz" />
 
                 <RadioButton
                     android:id="@+id/xzRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_xz" />
 
                 <RadioButton
                     android:id="@+id/zstRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_zst" />
 
                 <RadioButton
                     android:id="@+id/bz2Radio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_bz2" />
 
                 <RadioButton
                     android:id="@+id/lz4Radio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/om_archive_type_lz4" />
 
                 <RadioButton
                     android:id="@+id/mdictRadio"
-                    style="@style/Widget.OpenManager.CreateArchiveType"
+                    style="@style/Widget.FM.CreateArchiveType"
                     android:text="@string/file_create_archive_type_mdict" />
 
                 <!-- Always the last cell of the first row, whatever is shown below. -->

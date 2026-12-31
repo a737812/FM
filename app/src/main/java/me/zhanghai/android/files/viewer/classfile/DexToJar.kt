@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -28,7 +28,7 @@ object DexToJar {
         var failedClasses = 0
         ZipOutputStream(output).use { zip ->
             zip.putNextEntry(ZipEntry("META-INF/MANIFEST.MF"))
-            zip.write("Manifest-Version: 1.0\r\nCreated-By: OpenManager\r\n\r\n".toByteArray())
+            zip.write("Manifest-Version: 1.0\r\nCreated-By: FM\r\n\r\n".toByteArray())
             zip.closeEntry()
             for ((done, name) in names.withIndex()) {
                 onProgress(done, names.size, name)

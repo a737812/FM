@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -385,7 +385,7 @@ open class OmStoreActivity : AppActivity() {
     }
 
     /**
-     * The badge of the plugins published by OpenManager itself. It looks at where they come from and
+     * The badge of the plugins published by FM itself. It looks at where they come from and
      * not at the author's name, which any repository can write.
      */
     private fun TextView.withVerified(isVerified: Boolean): TextView = apply {

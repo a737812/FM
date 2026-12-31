@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 OpenManager
+ * Copyright (c) 2026 FM
  * All Rights Reserved.
  */
 
@@ -124,7 +124,7 @@ class MemoryRulesTest {
 
     @Test
     fun `our own memory is not read`() {
-        val ours = "The memory of OpenManager is not available"
+        val ours = "The memory of FM is not available"
         assertEquals(ours, refused { MemoryRules.answer(shell(self, uid, "not.this.one", "read").joinToString("\n")) })
         // As the one of root that works for us: another user, with our name.
         assertEquals(ours, refused { MemoryRules.answer(shell(self, 999_999, "java", "read").joinToString("\n")) })

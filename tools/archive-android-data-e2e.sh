@@ -2,11 +2,11 @@
 # An archive in Android/data of another app, seen only through Shizuku in adb mode (#53): it is
 # opened, one of its folders too, an entry is shown and everything is extracted. Then the archive is
 # deleted, and the app has to notice. Needs an emulator with adb root (google_apis), Android 11+.
-#   bash tools/archive-android-data-e2e.sh <OpenManager debug APK> <Shizuku APK> [output folder]
+#   bash tools/archive-android-data-e2e.sh <FM debug APK> <Shizuku APK> [output folder]
 set -u
-[ $# -ge 2 ] || { echo "usage: $0 <OpenManager debug APK> <Shizuku APK> [output folder]" >&2; exit 2; }
+[ $# -ge 2 ] || { echo "usage: $0 <FM debug APK> <Shizuku APK> [output folder]" >&2; exit 2; }
 APK=$1; SHIZUKU_APK=$2; OUT=${3:-archive-android-data-e2e}
-PKG=com.y.om; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity; SZ=moe.shizuku.privileged.api
+PKG=io.fm; MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity; SZ=moe.shizuku.privileged.api
 OTHER=org.example.om53
 D=/storage/emulated/0/Android/data/$OTHER; R=/data/media/0/Android/data/$OTHER
 X=/storage/emulated/0/om53_out
