@@ -65,7 +65,7 @@ class OmExtensionIndexTest {
         )) {
             assertFalse(other, OmStoreClient.isOfficialRepo(other))
         }
-        assertEquals("a737812", OmStoreClient.repoOwner(OmExtensionStorage.DEFAULT_OFFICIAL_REPO))
+        assertEquals("uamo11", OmStoreClient.repoOwner(OmExtensionStorage.DEFAULT_OFFICIAL_REPO))
         assertEquals("someone", OmStoreClient.repoOwner("someone/plugins"))
         assertNull(OmStoreClient.repoOwner("https://example.com/custom/registry.json"))
     }

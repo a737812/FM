@@ -46,7 +46,7 @@ class HexBufferTest {
 
     @Test
     fun testSearchTextCaseInsensitive() {
-        val buffer = HexBuffer("FM MT Suite".toByteArray())
+        val buffer = HexBuffer("OpenManager MT Suite".toByteArray())
         assertEquals(12L, buffer.searchText("mt suite", 0, forward = true, ignoreCase = true))
         assertEquals(-1L, buffer.searchText("mt suite", 0, forward = true, ignoreCase = false))
         assertEquals(-1L, buffer.searchText("notfound", 0, forward = true, ignoreCase = true))

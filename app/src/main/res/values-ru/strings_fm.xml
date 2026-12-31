@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FM: FM-specific settings category. -->
+<resources>
+    <string name="fm_category_title">FM</string>
+    <string name="fm_website_title">Официальный сайт FM</string>
+    <string name="fm_website_summary">a737812.github.io/FM</string>
+    <string name="fm_source_title">Исходный код FM</string>
+    <string name="fm_source_summary">github.com/a737812/FM</string>
+    <string name="fm_issue_title">Сообщить о проблеме / отзыв</string>
+    <string name="fm_issue_summary">github.com/a737812/FM/issues</string>
+</resources>
