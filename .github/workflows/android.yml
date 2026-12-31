@@ -148,7 +148,6 @@ jobs:
 
   pages:
     name: Deploy Website
-    needs: [build]
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
@@ -177,15 +176,35 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        tag=$(gh api "repos/${{ github.repository }}/releases/latest" --jq .tag_name 2>/dev/null || true)
-        size=$(gh api "repos/${{ github.repository }}/releases/latest" --jq '[.assets[] | select(.name | endswith("-release.apk")) | .size][0] // 0' 2>/dev/null || echo 0)
-        if [ -n "$tag" ]; then
-          sed -i -E "s#<span id=\"ver\">[^<]*</span>#<span id=\"ver\">$tag</span>#" web/index.html
-        fi
-        if [ "${size:-0}" -gt 0 ]; then
-          sed -i -E "s#<b id=\"apkSize\">[^<]*</b>#<b id=\"apkSize\">~$(( (size + 500000) / 1000000 )) MB</b>#" web/index.html
-        fi
-        grep -oE '<span id="ver">[^<]*</span>|<b id="apkSize">[^<]*</b>' web/index.html
+        python3 - <<'PY'
+        import json, os, re, pathlib, urllib.request
+        token = os.environ.get("GH_TOKEN", "")
+        repo = os.environ.get("GITHUB_REPOSITORY", "a737812/FM")
+        tag, size = None, 0
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{repo}/releases/latest",
+            headers={"Authorization": f"Bearer {token}",
+                     "Accept": "application/vnd.github+json",
+                     "User-Agent": "fm-pages"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                rel = json.load(r)
+            tag = rel.get("tag_name") or None
+            for a in rel.get("assets", []):
+                if a.get("name", "").endswith("-release.apk"):
+                    size = int(a.get("size") or 0)
+                    break
+        except Exception as e:
+            print("no latest release yet:", e)
+        p = pathlib.Path("web/index.html")
+        t = p.read_text()
+        if tag:
+            t = re.sub(r'<span id="ver">[^<]*</span>', f'<span id="ver">{tag}</span>', t)
+        if size > 0:
+            t = re.sub(r'<b id="apkSize">[^<]*</b>', f'<b id="apkSize">~{(size + 500000) // 1000000} MB</b>', t)
+        p.write_text(t)
+        print(re.findall(r'<span id="ver">[^<]*</span>|<b id="apkSize">[^<]*</b>', t))
+        PY
 
     - name: Build the website
       run: node tools/web-build.mjs _site --strict
