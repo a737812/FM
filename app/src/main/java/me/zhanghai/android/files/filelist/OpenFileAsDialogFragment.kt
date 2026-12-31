@@ -20,8 +20,11 @@ import kotlinx.parcelize.WriteWith
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.databinding.OpenFileAsDialogBinding
 import me.zhanghai.android.files.databinding.OpenFileAsItemBinding
+import me.zhanghai.android.files.file.FileItem
 import me.zhanghai.android.files.file.asMimeType
+import me.zhanghai.android.files.file.createFallbackFileItem
 import me.zhanghai.android.files.file.fileProviderUri
+import me.zhanghai.android.files.file.loadFileItem
 import me.zhanghai.android.files.filejob.FileJobService
 import me.zhanghai.android.files.provider.archive.isArchivePath
 import me.zhanghai.android.files.provider.archive.createArchiveRootPath
@@ -45,7 +48,7 @@ import me.zhanghai.android.files.viewer.video.VideoPlayerActivity
 import me.zhanghai.android.files.viewer.pdf.PdfViewerActivity
 import me.zhanghai.android.files.viewer.docx.DocxViewerActivity
 
-class OpenFileAsDialogFragment : AppCompatDialogFragment() {
+class OpenFileAsDialogFragment : AppCompatDialogFragment(), OpenApkDialogFragment.Listener {
     private val args by args<Args>()
     private lateinit var binding: OpenFileAsDialogBinding
     private lateinit var adapter: ToolAdapter
@@ -312,11 +315,29 @@ class OpenFileAsDialogFragment : AppCompatDialogFragment() {
 
             // 10. APK Viewer
             ToolItem("apk_viewer", R.string.open_as_apk_viewer, R.drawable.ic_open_as_apk) {
-                val intent = path.fileProviderUri.createViewIntent("application/vnd.android.package-archive".asMimeType())
-                    .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-                    .apply { extraPath = path }
-                startActivitySafe(intent)
-                dismissOrFinishActivity()
+                // FM: the APK viewer opens FM's own APK analyzer dialog, whatever the file is
+                // called. It used to start an ACTION_VIEW intent with the package-archive MIME,
+                // which handed renamed .apk files (e.g. foo.zip that is really an APK) straight
+                // to the system package installer.
+                val apkFile = try {
+                    path.loadFileItem()
+                } catch (_: Throwable) {
+                    path.createFallbackFileItem()
+                }
+                if (apkFile == null) {
+                    Toast.makeText(requireContext(), R.string.error, Toast.LENGTH_SHORT).show()
+                    dismissOrFinishActivity()
+                } else {
+                    val host = parentFragment
+                    if (host is OpenApkDialogFragment.Listener) {
+                        OpenApkDialogFragment.show(apkFile, host)
+                        dismissOrFinishActivity()
+                    } else {
+                        // Hosted by OpenFileAsDialogActivity (no file list behind): show the
+                        // analyzer as our child dialog and stay alive until it closes.
+                        OpenApkDialogFragment.show(apkFile, this)
+                    }
+                }
             },
 
             // 11. APKS Functions
@@ -395,6 +416,27 @@ class OpenFileAsDialogFragment : AppCompatDialogFragment() {
     override fun onCancel(dialog: DialogInterface) {
         super.onCancel(dialog)
         dismissOrFinishActivity()
+    }
+
+    // OpenApkDialogFragment needs a listener for its install / view buttons: pass them to the
+    // fragment that opened this dialog (FileListFragment) and do nothing when there is none.
+    private val apkListener: OpenApkDialogFragment.Listener?
+        get() = parentFragment as? OpenApkDialogFragment.Listener
+
+    override fun installApk(file: FileItem) {
+        apkListener?.installApk(file)
+    }
+
+    override fun installApkWithRoot(file: FileItem) {
+        apkListener?.installApkWithRoot(file)
+    }
+
+    override fun uninstallAndInstallApk(packageName: String, file: FileItem) {
+        apkListener?.uninstallAndInstallApk(packageName, file)
+    }
+
+    override fun viewApk(file: FileItem) {
+        apkListener?.viewApk(file)
     }
 
     private fun dismissOrFinishActivity() {
