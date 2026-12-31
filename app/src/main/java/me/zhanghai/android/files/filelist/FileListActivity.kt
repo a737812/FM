@@ -2582,7 +2582,7 @@ open class FileListActivity : AppActivity() {
 
     private fun showMTMoreMenu(anchor: View) {
         val popup = PopupMenu(
-            androidx.appcompat.view.ContextThemeWrapper(this, R.style.ThemeOverlay_OpenManager_CompactPopupMenu),
+            androidx.appcompat.view.ContextThemeWrapper(this, R.style.ThemeOverlay_FM_CompactPopupMenu),
             anchor, GravityCompat.END
         )
         popup.inflate(R.menu.mt_overflow_menu)
