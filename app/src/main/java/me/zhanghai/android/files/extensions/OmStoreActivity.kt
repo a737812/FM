@@ -1551,6 +1551,29 @@ open class OmStoreActivity : AppActivity() {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = dp(10) }
         })
+        // FM: one tap switches the official repository between FM's own (default) and the official
+        // upstream OpenManager one. Both are kept, other repositories are left alone.
+        val onUpstream = OmExtensionStorage.UPSTREAM_OFFICIAL_REPO in repos
+        listContainer.addView(makePill(
+            getString(if (onUpstream) R.string.om_ext_switch_to_fm_repo else R.string.om_ext_switch_to_upstream_repo), true
+        ) {
+            val fmRepo = OmExtensionStorage.DEFAULT_OFFICIAL_REPO
+            val upstreamRepo = OmExtensionStorage.UPSTREAM_OFFICIAL_REPO
+            if (onUpstream) {
+                repos.remove(upstreamRepo)
+                if (fmRepo !in repos) repos.add(0, fmRepo)
+            } else {
+                repos.remove(fmRepo)
+                if (upstreamRepo !in repos) repos.add(0, upstreamRepo)
+            }
+            OmExtensionStorage.saveRepos(filesDir, repos)
+            render()
+            refreshAllRepos()
+        }.apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(10) }
+        })
         for (repoUrl in repos) {
             val card = makeCard()
             val reg = catalogs[repoUrl]
