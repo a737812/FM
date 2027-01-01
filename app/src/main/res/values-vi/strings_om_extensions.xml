@@ -8,8 +8,6 @@
     <string name="om_ext_search_hint">Tìm plugin hoặc giao diện…</string>
     <string name="om_ext_import_file">Nhập .omplugin / .omtheme…</string>
     <string name="om_ext_add_repo">Thêm kho GitHub</string>
-    <string name="om_ext_switch_to_upstream_repo">Chuyển sang kho chính thức gốc</string>
-    <string name="om_ext_switch_to_fm_repo">Chuyển sang kho chính thức của FM</string>
     <string name="om_ext_refresh">Làm mới</string>
     <string name="om_ext_section_plugins">PLUGIN (%1$d)</string>
     <string name="om_ext_section_themes">GIAO DIỆN (%1$d)</string>

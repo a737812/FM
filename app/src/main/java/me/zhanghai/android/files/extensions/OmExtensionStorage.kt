@@ -21,6 +21,9 @@ object OmExtensionStorage {
     /** The official repository of upstream OpenManager, kept so the user can switch to it freely. */
     const val UPSTREAM_OFFICIAL_REPO = "https://github.com/uamo11/OpenManager-Plugins"
 
+    /** The repositories in the default list: FM's own first, then the official upstream one. */
+    private val DEFAULT_REPOS = listOf(DEFAULT_OFFICIAL_REPO, UPSTREAM_OFFICIAL_REPO)
+
     private const val ROOT_DIR = "om_extensions"
     private const val PLUGINS_DIR = "plugins"
     private const val THEMES_DIR = "themes"
@@ -133,7 +136,7 @@ object OmExtensionStorage {
 
     fun loadRepos(filesDir: File): List<String> {
         val file = File(rootDir(filesDir), REPOS_FILE)
-        if (!file.isFile) return listOf(DEFAULT_OFFICIAL_REPO)
+        if (!file.isFile) return DEFAULT_REPOS
         return runCatching {
             val arr = JSONArray(file.readText(Charsets.UTF_8))
             val list = ArrayList<String>(arr.length())
@@ -141,8 +144,8 @@ object OmExtensionStorage {
                 val url = arr.optString(i).trim()
                 if (url.isNotEmpty() && url !in list) list.add(url)
             }
-            if (list.isEmpty()) listOf(DEFAULT_OFFICIAL_REPO) else list
-        }.getOrDefault(listOf(DEFAULT_OFFICIAL_REPO))
+            if (list.isEmpty()) DEFAULT_REPOS else list
+        }.getOrDefault(DEFAULT_REPOS)
     }
 
     fun saveRepos(filesDir: File, repos: List<String>) {

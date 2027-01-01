@@ -8,8 +8,6 @@
     <string name="om_ext_search_hint">搜索插件或主题…</string>
     <string name="om_ext_import_file">导入 .omplugin / .omtheme…</string>
     <string name="om_ext_add_repo">添加 GitHub 仓库</string>
-    <string name="om_ext_switch_to_upstream_repo">切换到官方原版仓库</string>
-    <string name="om_ext_switch_to_fm_repo">切换到 FM 官方仓库</string>
     <string name="om_ext_refresh">刷新</string>
     <string name="om_ext_section_plugins">插件 (%1$d)</string>
     <string name="om_ext_section_themes">主题 (%1$d)</string>
