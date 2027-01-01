@@ -8,4 +8,5 @@
     <string name="fm_source_summary">github.com/a737812/FM</string>
     <string name="fm_issue_title">Informar de un problema / sugerencias</string>
     <string name="fm_issue_summary">github.com/a737812/FM/issues</string>
+    <string name="om_apks_not_bundle">No es un paquete APKS / XAPK / APKM</string>
 </resources>

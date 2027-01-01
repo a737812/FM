@@ -8,4 +8,5 @@
     <string name="fm_source_summary">github.com/a737812/FM</string>
     <string name="fm_issue_title">问题反馈 / 建议</string>
     <string name="fm_issue_summary">github.com/a737812/FM/issues</string>
+    <string name="om_apks_not_bundle">不是 APKS / XAPK / APKM 拆分安装包</string>
 </resources>

@@ -342,12 +342,27 @@ class OpenFileAsDialogFragment : AppCompatDialogFragment(), OpenApkDialogFragmen
 
             // 11. APKS Functions
             ToolItem("apks_functions", R.string.open_as_apks_functions, R.drawable.ic_open_as_apks) {
-                MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.open_as_apks_functions)
-                    .setMessage(getString(R.string.om_open_apks_msg_format, path.fileName.toString()))
-                    .setPositiveButton(R.string.om_apks_convert) { _, _ -> }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
+                // FM: open the built-in split-package analyzer for .apks / .xapk / .apkm bundles.
+                // The old dialog's "Convert" button did nothing at all.
+                val lowerName = path.fileName?.toString().orEmpty().lowercase()
+                val isBundle = lowerName.endsWith(".apks") || lowerName.endsWith(".xapk") ||
+                    lowerName.endsWith(".apkm")
+                val host = parentFragment
+                val apkFile = if (isBundle && host is SplitApkDialogFragment.Listener) {
+                    try {
+                        path.loadFileItem()
+                    } catch (_: Throwable) {
+                        path.createFallbackFileItem()
+                    }
+                } else {
+                    null
+                }
+                if (apkFile != null && host is SplitApkDialogFragment.Listener) {
+                    SplitApkDialogFragment.show(apkFile, host)
+                } else {
+                    Toast.makeText(requireContext(), R.string.om_apks_not_bundle, Toast.LENGTH_SHORT).show()
+                }
+                dismissOrFinishActivity()
             },
 
             // 12. Script Executor
@@ -391,13 +406,22 @@ class OpenFileAsDialogFragment : AppCompatDialogFragment(), OpenApkDialogFragmen
 
             // 18. 9-Patch Editor
             ToolItem("nine_patch_editor", R.string.open_as_nine_patch_editor, R.drawable.ic_open_as_nine_patch) {
-                val intent = path.fileProviderUri.createViewIntent("image/*".asMimeType())
-                    .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-                    .apply { extraPath = path }
-                startActivitySafe(intent)
+                // FM: open it in the built-in image viewer; it used to start an implicit image/*
+                // intent, which landed in the system gallery (or nowhere).
+                if (path.isArchivePath) {
+                    FileJobService.open(path, "image/*".asMimeType(), false, requireContext())
+                } else {
+                    val intent = Intent(
+                        requireContext(),
+                        me.zhanghai.android.files.viewer.image.ImageViewerActivity::class.java
+                    ).apply {
+                        extraPath = path
+                        me.zhanghai.android.files.viewer.image.ImageViewerActivity.putExtras(this, listOf(path), 0)
+                    }
+                    startActivitySafe(intent)
+                }
                 dismissOrFinishActivity()
-            }
-            ,
+            },
             // Last: any app on the phone, through the system chooser (as MT's "Other apps").
             ToolItem("other_apps", R.string.open_as_other_apps, R.drawable.ic_apps_white_24dp) {
                 val ext = fileName.substringAfterLast('.', "").lowercase()
